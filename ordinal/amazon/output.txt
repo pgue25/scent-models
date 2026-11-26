@@ -1,0 +1,124 @@
+=== 1. Data (REAL) ===
+source: Amazon Reviews 2023 (McAuley Lab), fragrance reviews 2003-2023, filtered to reviews about
+the smell and matched to Fragrantica accords (Kaggle). See data/README.md.
+one row per (person, perfume): 2,789 ratings, 264 people, 1,725 perfumes
+outcome: rating, 1-5 stars, treated as ORDERED categories  <- OUTCOME  (liked = 4-5 for the app)
+inputs (all built from TRAINING ratings only; a training row's own rating is left out):
+  person_avg     the person's average stars (generosity)
+  match_total    sum over the perfume's accords of the person's taste for that accord
+                 (taste = their average stars on that accord minus their own average)
+  match_<acc>    the 20 terms of that sum separately
+  pmatch_total   same, using the taste of the person's persona (k-means, k=2; the row's own rating
+                 is left out when picking the persona, and the person is left out of the persona's taste)
+  fra_rating, fra_log_count   the perfume's Fragrantica average rating and log number of ratings
+stars, share of all ratings: 1: 5%, 2: 5%, 3: 12%, 4: 19%, 5: 58%
+
+=== 2. Split ===
+30% of each person's ratings held out (seed 0): 1,969 train / 820 test
+person features for test rows use all of that person's training ratings and no test rating.
+personas: k-means on 264 training taste profiles; elbow train k = 2, test k = 7 -> DIFFERENT (elbow.png)
+
+=== 3. Fit (ordered logit, maximum likelihood) ===
+A. generosity + product (no scent): log-likelihood -2258.6, AIC 4531.2, 3 slopes + 4 cut points
+B. + scent match (total): log-likelihood -2256.3, AIC 4528.7, 4 slopes + 4 cut points
+C. + scent match (20 accords): log-likelihood -2240.6, AIC 4535.2, 23 slopes + 4 cut points
+D. + persona match (k=2): log-likelihood -2252.6, AIC 4521.1, 4 slopes + 4 cut points
+
+model B. + scent match (total): coefficients (log-odds of a higher star per unit of the input)
+                 coef  std err        z       p
+person_avg     1.0999   0.0683  16.1018  0.0000
+fra_rating     0.3863   0.1925   2.0066  0.0448
+fra_log_count  0.0807   0.0241   3.3511  0.0008
+match_total    0.0794   0.0372   2.1310  0.0331
+cut points c1..c4: [3.53 4.4  5.4  6.37]
+read: +1 star of personal average -> odds of a higher rating x3.00; +1 Fragrantica star -> x1.47;
+      +1 point of scent match (e.g. 1 star of extra liking on one accord) -> x1.08 (p = 0.033)
+KEY TEST beta(scent match) = 0.079, 95% CI 0.006 to 0.152
+  likelihood-ratio test, B. + scent match (total) vs A: chi2 = 4.54, df = 1, p = 0.033
+  likelihood-ratio test, C. + scent match (20 accords) vs A: chi2 = 36.07, df = 20, p = 0.015
+  likelihood-ratio test, D. + persona match (k=2) vs A: chi2 = 12.09, df = 1, p = 0.001
+  (all p-values here are in-sample; section 4 is the held-out check)
+  persona model: beta(pmatch_total) = 0.376 (z = 3.47, p = 0.001)
+  personas, top accords by average training taste:
+    persona 0 (204 people): likes fresh spicy, green, aromatic; dislikes sweet, musky, vanilla
+    persona 1 (60 people): likes sweet, powdery, musky; dislikes fresh spicy, green, lavender
+
+=== 4. Held-out 30%: baselines vs model ===
+predicted stars = sum of k * P(k); P(liked) = P(4) + P(5). Lower RMSE / MAE / log-loss is better, higher AUC.
+MAE (median star): predict a whole star, the median (what minimises absolute error). For the baselines
+  that is the overall median and the person's median training rating.
+                                     RMSE    MAE  MAE (median star)  log-loss (liked)  AUC (liked)
+baseline: overall average           1.095  0.891              0.732             0.505        0.500
+baseline: person's own average      1.052  0.777              0.661             0.457        0.714
+A. generosity + product (no scent)  1.002  0.793              0.655             0.447        0.726
+B. + scent match (total)            1.003  0.793              0.646             0.448        0.723
+C. + scent match (20 accords)       1.017  0.800              0.670             0.453        0.706
+D. + persona match (k=2)            1.005  0.794              0.659             0.448        0.722
+test rows 820, people 264. 95% bootstrap intervals, resampling people:
+  squared error B. minus baseline: person's own average: -0.1179 (95% CI -0.1747 to -0.0615)
+  abs error     B. minus baseline: person's own average: +0.0108 (95% CI -0.0134 to +0.0352)
+  abs err (med) B. minus baseline: person's own average: -0.0030 (95% CI -0.0445 to +0.0380)
+  log-loss      B. minus baseline: person's own average: -0.0131 (95% CI -0.0264 to -0.0001)
+  squared error B. minus baseline: overall average: -0.2225 (95% CI -0.3442 to -0.0992)
+  abs error     B. minus baseline: overall average: -0.1026 (95% CI -0.1432 to -0.0628)
+  abs err (med) B. minus baseline: overall average: -0.0877 (95% CI -0.1558 to -0.0242)
+  log-loss      B. minus baseline: overall average: -0.0611 (95% CI -0.0886 to -0.0322)
+  squared error B. minus A. generosity + product (no scent): +0.0017 (95% CI -0.0099 to +0.0132)
+  abs error     B. minus A. generosity + product (no scent): -0.0002 (95% CI -0.0050 to +0.0044)
+  abs err (med) B. minus A. generosity + product (no scent): -0.0063 (95% CI -0.0250 to +0.0110)
+  log-loss      B. minus A. generosity + product (no scent): +0.0012 (95% CI -0.0015 to +0.0041)
+  squared error D. minus A. generosity + product (no scent): +0.0030 (95% CI -0.0103 to +0.0162)
+  abs error     D. minus A. generosity + product (no scent): -0.0020 (95% CI -0.0081 to +0.0038)
+  abs err (med) D. minus A. generosity + product (no scent): +0.0082 (95% CI -0.0108 to +0.0260)
+  log-loss      D. minus A. generosity + product (no scent): +0.0007 (95% CI -0.0032 to +0.0044)
+
+ranking each person's held-out perfumes (what the app does), by expected stars:
+                                    top_is_best  top_liked  spearman
+baseline: perfume's average rating        0.597      0.731     0.198
+A. no scent                               0.679      0.792     0.261
+B. with scent match                       0.660      0.760     0.255
+people scored: 154 (2+ held-out perfumes with different stars). Person's own average cannot rank (same number for all their perfumes).
+  top_is_best: B minus baseline +0.063 (95% CI -0.024 to +0.144)
+  top_liked: B minus baseline +0.029 (95% CI -0.044 to +0.099)
+  spearman: B minus baseline +0.057 (95% CI -0.067 to +0.180)
+
+charts: pred_vs_actual.png (distribution), example_person.png (skewed curve per person), elbow.png
+
+=== 5. Decision: for a new person, show the 3 catalogue perfumes with the highest P(liked) ===
+new input: a made-up person who rated 6 perfumes:
+    5 stars  one-heart (floral;fresh;musky;powdery;citrus)
+    5 stars  elixir-of-love (aromatic;lavender;musky;herbal;white floral)
+    4 stars  chai (green;aromatic;woody;beeswax;fresh spicy)
+    2 stars  shaghaf-oud (sweet;oud;vanilla;rose;warm spicy)
+    3 stars  inara (fruity;musky;powdery;woody;citrus)
+    2 stars  sunkissed-glow (white floral;floral;musky;amber;sweet)
+show these 3 (highest P(liked)):
+              perfume                                    accords  fra_rating  match  E[stars]  P(liked)                        P(1..5)
+acqua-di-gio-profondo   marine;aromatic;citrus;fresh spicy;fresh        4.33    3.5      4.14     0.755 [0.05, 0.06, 0.14, 0.22, 0.54]
+           luna-rossa aromatic;lavender;green;fresh spicy;citrus        4.13    4.0      4.08     0.737 [0.05, 0.06, 0.15, 0.22, 0.52]
+ acqua-di-gio-essenza  fresh spicy;aromatic;citrus;fresh;aquatic        4.31    3.5      4.08     0.737 [0.05, 0.06, 0.15, 0.22, 0.52]
+for contrast, the 3 lowest:
+                    perfume                                accords  fra_rating  match  E[stars]  P(liked)                        P(1..5)
+                   serenity woody;amber;vanilla;warm spicy;whiskey        3.45   -4.5      3.21     0.448 [0.16, 0.15, 0.24, 0.21, 0.24]
+                 dirham-oud      woody;citrus;powdery;amber;fruity        3.20   -1.0      3.18     0.438 [0.17, 0.15, 0.24, 0.21, 0.23]
+sparkling-star-passionfruit      sweet;tropical;fruity;fresh;amber        3.00   -2.0      3.17     0.433 [0.17, 0.16, 0.24, 0.21, 0.23]
+P(liked) across the catalogue for this person: 0.43 to 0.76
+
+=== 6. Value per month, baseline vs model ===
+Each test person's held-out perfumes are ranked; is the top one liked (4-5 stars)?
+top pick liked: no-model product (show the best-rated perfume) 0.807, ordered logit 0.826 (264 people)
+  ASSUMPTIONS ARE MADE UP:
+    quiz users per month = 5000
+    products shown per user = 3
+    P(purchase | shown product is liked) = 0.05
+    P(purchase | not liked) = 0.005
+    commission per purchase ($) = 8.0
+                                           products shown  liked products shown  purchases  commission ($)
+Baseline (best-rated)                             15000.0               12102.3      619.6          4956.8
+Ordered logit                                     15000.0               12386.4      632.4          5059.1
+Ordered logit minus Baseline (best-rated)             0.0                 284.1       12.8           102.3
+
+=== 7. Sanity check: shuffle the training stars and refit ===
+shuffled-outcome model: RMSE 1.098, MAE 0.892, log-loss 0.506, AUC 0.497
+beta(scent match) after shuffling: 0.045 (p = 0.239)
+(should be no better than the overall-average baseline, AUC near 0.5)

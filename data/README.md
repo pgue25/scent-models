@@ -33,3 +33,17 @@ Built by `build_kaggle.py` from the Kaggle Fragrantica archive (`fra_perfumes.cs
 top-5 accords, and top/middle/base notes. **No per-user data**: models on it are product-level.
 Models use perfumes with 50+ ratings (24,486). Check the Kaggle dataset's licence before
 sharing this file outside the class.
+
+## synthetic_*.csv (SYNTHETIC: fake people, real perfumes)
+
+Built by `build_synthetic.py` (no download; reads `amazon_clean.csv` to calibrate). For demo and
+development of the quiz-to-perfume flow only, never for validation. Details, knobs and which are
+MADE UP: `synthetic/README.md`.
+
+| file | rows |
+|---|---|
+| `synthetic_ratings.csv` (same columns as `amazon_clean.csv`; `split` = 30% of people) | 10,154 ratings, 1,000 people, 1,684 perfumes |
+| `synthetic_quiz.csv` (9 everyday-smell answers, 1-6) | 1,000 people |
+| `synthetic_truth_people.csv`, `synthetic_truth_ratings.csv` (ANSWER KEY, read only by `synthetic/check.py`) | 1,000 / 10,154 |
+
+`synthetic_build_output.txt` is the build script's printout (calibration and variance shares).

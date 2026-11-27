@@ -1,0 +1,48 @@
+SYNTHETIC vs REAL check
+=== 1. Distributions ===
+                                                real Amazon  synthetic
+share 5 stars                                         0.580      0.580
+share 4 stars                                         0.192      0.192
+share 3 stars                                         0.123      0.123
+share 1-2 stars                                       0.105      0.105
+sd of person averages                                 0.658      0.670
+average sd within a person                            0.919      0.875
+share of people giving only 4-5                       0.242      0.280
+ratings per person, median                            8.000      8.000
+ratings per person, mean                             10.564     10.154
+share of ratings on the 50 most-rated perfumes        0.154      0.160
+corr(stars, Fragrantica rating)                       0.039      0.043
+Calibrated: star shares, person-average spread, ratings per person, popularity, corr with Fragrantica.
+Not calibrated (no real target): quiz answers, persona structure, how much taste drives stars.
+
+quiz answers (synthetic only): mean 3.50, share of 6s 0.09, share of 1s 0.07
+strongest quiz-item correlations:
+quiz_evergreen  quiz_ginger     0.61
+quiz_rain       quiz_roses      0.56
+quiz_laundry    quiz_roses      0.56
+quiz_peaches    quiz_vanilla    0.54
+
+=== 2. Oracle ceiling on test people (ranking by the TRUE noise-free utility) ===
+                              top_is_best  top_liked  spearman
+baseline: best-rated perfume        0.564      0.749     0.032
+oracle (true utility)               0.918      0.976     0.634
+(294 test people.) No model can beat the oracle: the rest is rating noise. A model close to the
+oracle on synthetic data would suggest leakage. Compare with the top_liked numbers in
+regression/, tree/ and clustering/synthetic/output.txt.
+
+=== 3. Persona recovery (diagnostic only) ===
+generator personas: {'fresh & citrus': 277, 'floral & powdery': 273, 'sweet gourmand': 238, 'woody & spicy': 212}
+  k = 2: adjusted Rand index with the true personas 0.27  (1 = perfect, 0 = chance)
+  k = 3: adjusted Rand index with the true personas 0.54  (1 = perfect, 0 = chance)
+  k = 4: adjusted Rand index with the true personas 0.67  (1 = perfect, 0 = chance)
+  k = 5: adjusted Rand index with the true personas 0.62  (1 = perfect, 0 = chance)
+k = 3 clusters vs true personas (people):
+col_0               0    1    2
+persona                        
+floral & powdery   34  233    6
+fresh & citrus      4  227   46
+sweet gourmand    232    3    3
+woody & spicy       2    2  208
+
+=== 4. Independence: models never read the answer key or the generator ===
+files that do: none  (PASS)

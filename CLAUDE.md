@@ -5,7 +5,7 @@ The full v2 plan, with open questions, is `docs/v2_plan.md`. Results so far: `RE
 
 ## Layout rules
 - One folder per model family (`regression/`, `tree/`, `clustering/`), one subfolder per
-  dataset (`amazon/`, `kaggle/`, later `survey/`). Each subfolder has `run.py`, its `output.txt`
+  dataset (`amazon/`, `kaggle/`, `synthetic/`, later `survey/`). Each subfolder has `run.py`, its `output.txt`
   and charts.
 - Data loading and features live only in `shared/data.py`; metrics and the value calculation
   only in `shared/evaluate.py`; elbow code in `shared/clustering.py`. Model scripts import
@@ -28,8 +28,10 @@ new input, 6 value vs baseline (assumptions labelled MADE UP), 7 a shuffled-outc
   (tree), one group (clustering). For value, the no-model product is "show the best-rated perfume".
 - Report results honestly, including when a model does not beat the baseline. Give a bootstrap
   interval for small differences.
-- Synthetic data, if added later, must say SYNTHETIC on the first output line, and the
-  generator must not have the same form as any model (see `docs/v2_plan.md`).
+- Synthetic data (`data/build_synthetic.py`, `*/synthetic/`, `synthetic/`) is for demo and
+  development only. Every output says SYNTHETIC on its first line, the generator must not have
+  the same form as any model (see `docs/v2_plan.md`), and only `synthetic/check.py` may read
+  `data/synthetic_truth_*.csv`. Course validation stays on real held-out data.
 
 ## Working style
 - Run a script after changing it and update its `output.txt` and `RESULTS.md`.

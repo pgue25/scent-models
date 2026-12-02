@@ -2,8 +2,8 @@
 
 Pipeline test on fake people (data/build_synthetic.py), not validation; the course needs real data.
 Business question: should we show this perfume to this new quiz taker?
-Model: classification tree on quiz answers and perfume accords (the tree finds the interactions).
-Baseline: the most common class (as the brief defines it).
+Model: classification tree on quiz answers only (each answer, and each answer x the scent family being rated).
+No product facts. Baseline: the most common class; for ranking, the same score for everything (coin flip).
 Run from the repo root:  python tree/synthetic/run.py
 """
 import sys
@@ -30,7 +30,7 @@ print("=== 1. Data (SYNTHETIC) ===")
 print("source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings).")
 print(f"one row per (person, perfume): {len(df):,} ratings, {df.user_id.nunique()} people, {df.parent_asin.nunique():,} perfumes")
 print(f"outcome: liked = rating 4 or 5  <- OUTCOME   (share liked {df.liked.mean():.3f})")
-print(f"features ({len(X)}): same as the regression: fra_rating, fra_log_count, acc_*, quiz_mean, qc_*, qmatch_*")
+print(f"features ({len(X)}), QUIZ ONLY, same as the regression: quiz_mean, qc_*, qmatch_* (no popularity or Fragrantica rating)")
 print("  (a tree without the qmatch_* interactions mostly splits on quiz_mean and ranks perfumes little better than the baseline)")
 
 print("\n=== 2. Split ===")
@@ -62,23 +62,23 @@ print(f"The baseline is right {y.mean():.0%} of the time by always saying 'liked
 print("whether the tree tells the two classes apart (0.5 = coin).")
 
 print("\n=== 5. Decision: recommend(answers) -> the 3 perfumes with the highest P(liked) ===")
-catalog = df.drop_duplicates("parent_asin")[["parent_asin", "brand", "perfume", "accords", "fra_rating", "fra_log_count"] + [f"acc_{a}" for a in top]]
+catalog = df.drop_duplicates(["brand", "perfume"])[["parent_asin", "brand", "perfume", "accords"] + [f"acc_{a}" for a in top]]
 def recommend(answers, k=3):
     q = quiz_features(pd.DataFrame([answers]))
     cand = add_quiz_matches(catalog.assign(**{c: q[c].iloc[0] for c in q.columns}), top)
     cand["P(liked)"] = tree.predict_proba(cand[X])[:, 1].round(2)
-    cand["_tie"] = -cand.fra_rating  # many perfumes share a leaf: break ties by Fragrantica rating
-    return cand.sort_values(["P(liked)", "_tie"], ascending=[False, True]).head(k)[["brand", "perfume", "accords", "P(liked)"]]
+    # many perfumes share a leaf: break ties at random (no product facts)
+    return cand.sample(frac=1, random_state=0).sort_values("P(liked)", ascending=False, kind="stable").head(k)[["brand", "perfume", "accords", "P(liked)"]]
 print("new input (same as v1):", NEW_USER)
 print(recommend(NEW_USER).to_string(index=False))
 
 print("\n=== 6. Value per month, baseline vs tree ===")
-te = te.assign(prob=tree.predict_proba(te[X])[:, 1], base_score=te.fra_rating)
-t, ci, n = ranking_table(te, {"baseline: best-rated perfume": "base_score", "tree": "prob"})
+te = te.assign(prob=tree.predict_proba(te[X])[:, 1], base_score=0.0)
+t, ci, n = ranking_table(te, {"baseline: same score for all": "base_score", "tree": "prob"})
 print(t.to_string()); print(f"({n} test people with 2+ rated perfumes of different stars; ties broken at random)")
 print("tree minus baseline, top pick liked: %.3f (95%% CI %.3f to %.3f)" % ci["top_liked"])
 print_assumptions()
-print(value_table({"Baseline (best-rated)": t.loc["baseline: best-rated perfume", "top_liked"],
+print(value_table({"Baseline (coin flip)": t.loc["baseline: same score for all", "top_liked"],
                    "Tree": t.loc["tree", "top_liked"]}).to_string())
 
 print("\n=== 7. Sanity check: shuffled outcome ===")

@@ -41,8 +41,8 @@ def accord_scores(rows, labels, K):
 
 
 def score(rows, groups, S):
-    """perfume score for each row = sum of its accords' group scores + a small Fragrantica tie-break."""
-    return (rows[acc].to_numpy() * S.loc[groups].to_numpy()).sum(axis=1) + 0.01 * rows.fra_rating.to_numpy()
+    """perfume score for each row = sum of its accords' group scores (quiz persona only, no product facts)."""
+    return (rows[acc].to_numpy() * S.loc[groups].to_numpy()).sum(axis=1)
 
 
 print("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)")
@@ -78,14 +78,13 @@ for c in range(K):
           f"dislikes {', '.join(q.index[:2])}; rates higher: {', '.join(s.index[::-1][:3].str[4:])}")
 S1 = accord_scores(tr, pd.Series(0, index=train_ids), 1)
 lab_te = pd.Series(km.predict(Z_te), index=test_ids)
-tt = te.assign(one_group=score(te, np.zeros(len(te), int), S1), persona=score(te, te.user_id.map(lab_te).to_numpy(), S),
-               best_rated=te.fra_rating)
+tt = te.assign(one_group=score(te, np.zeros(len(te), int), S1), persona=score(te, te.user_id.map(lab_te).to_numpy(), S))
 t, ci, n = ranking_table(tt, {"baseline: one group": "one_group", "personas": "persona"})
 print(t.to_string()); print(f"({n} test people with 2+ rated perfumes of different stars)")
 print("personas minus one group, top pick liked: %.3f (95%% CI %.3f to %.3f)" % ci["top_liked"])
 
 print("\n=== 5. Decision: recommend(answers) -> persona -> 3 perfumes with that persona's favourite accords ===")
-catalog = df.drop_duplicates("parent_asin")
+catalog = df.drop_duplicates(["brand", "perfume"])
 def recommend(answers, k=3):
     z = scaler.transform(quiz_features(pd.DataFrame([answers]))[Q])
     c = int(km.predict(z)[0])
@@ -96,11 +95,10 @@ print("new input (same as v1):", NEW_USER)
 print(f"-> persona {c}"); print(rec.to_string(index=False))
 
 print("\n=== 6. Value per month, baseline vs personas ===")
-t2, ci2, _ = ranking_table(tt, {"baseline: best-rated perfume": "best_rated", "personas": "persona"})
-print(t2.to_string())
-print("personas minus best-rated, top pick liked: %.3f (95%% CI %.3f to %.3f)" % ci2["top_liked"])
+print("baseline: one group (everyone gets the same ranking), as in section 4")
+t2 = t
 print_assumptions()
-print(value_table({"Baseline (best-rated)": t2.loc["baseline: best-rated perfume", "top_liked"],
+print(value_table({"Baseline (one group)": t2.loc["baseline: one group", "top_liked"],
                    "Personas": t2.loc["personas", "top_liked"]}).to_string())
 
 print("\n=== 7. Sanity check: shuffle which quiz belongs to which training person, refit ===")

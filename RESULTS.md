@@ -125,13 +125,24 @@ weak link to Fragrantica rating are calibrated on the Amazon data; how much scen
 stars is MADE UP (taste weight 1.0). Split: 30% of people held out, who are seen only through
 their quiz answers. Details: `synthetic/README.md`.
 
-| ranking each test person's rated perfumes (294 people) | top pick liked | top pick is favourite |
-|---|---|---|
-| baseline: best-rated perfume | 0.75 | 0.56 |
-| regression (quiz + perfume) | 0.85 | 0.72 |
-| tree (quiz + perfume) | 0.83 | 0.65 |
-| quiz personas (k = 3) | 0.84 | 0.68 |
-| oracle (true utility, ceiling) | 0.98 | 0.92 |
+**Quiz only (2026-12-01).** The models now predict a rating from the 9 quiz answers alone: each
+answer, and each answer x the scent family being rated. No product facts (popularity, Fragrantica
+rating). Baselines are the plain ones: the average rating (regression), "always liked" (tree), one
+group (personas). For ranking, the average gives every perfume the same score, so its order is a
+coin flip.
+
+| test people (329; 294 with perfumes to rank) | error / accuracy | top pick liked | top pick is favourite |
+|---|---|---|---|
+| baseline: average rating | MAE 0.94 | 0.75 | 0.55 |
+| regression (quiz only) | MAE 0.85 (gain 0.07 to 0.10) | 0.83 (gain 0.04 to 0.11) | 0.67 |
+| baseline: always liked | accuracy 0.78, balanced 0.50 | | |
+| tree (quiz only) | accuracy 0.66, balanced 0.59 | 0.83 (gain 0.06 to 0.10) | 0.65 |
+| baseline: one group | | 0.78 | 0.61 |
+| quiz personas (k = 3) | | 0.84 (gain 0.00 to 0.11) | 0.67 |
+
+Ranges are 95% intervals on the gain over the baseline. The earlier version with product facts
+scored 0.85 / 0.83 / 0.84 top pick liked against a best-rated baseline of 0.75, so dropping the
+product facts costs almost nothing.
 
 - All three beat the baseline with 95% intervals above zero and stay well below the oracle.
 - With the taste weight set to 0 (closer to what the real Amazon data showed), all three fall to

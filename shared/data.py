@@ -188,13 +188,13 @@ def add_quiz_matches(df, top):
     return pd.concat([df, pd.DataFrame(new, index=df.index)], axis=1)
 
 
-def synthetic_feature_names(top, quiz=True, matches=True):
-    base = ["fra_rating", "fra_log_count"] + [f"acc_{a}" for a in top]
-    if not quiz:
-        return base
+def synthetic_feature_names(top):
+    """Quiz-only inputs. A rating is predicted from the person's 9 answers and which scent family
+    is being rated (answer x accord). No product facts: no popularity, no Fragrantica rating,
+    no per-perfume or per-accord average, so everything the model knows comes from the quiz."""
     q = ["quiz_mean"] + [f"qc_{s}" for s in QUIZ_ITEMS.values()]
-    m = [f"qmatch_{s}_{a}" for s in QUIZ_ITEMS.values() for a in top] if matches else []
-    return base + q + m
+    m = [f"qmatch_{s}_{a}" for s in QUIZ_ITEMS.values() for a in top]
+    return q + m
 
 # ---------------------------------------------------------------- Amazon, persona (cluster) taste
 def person_taste_profiles(df, top, split="train"):

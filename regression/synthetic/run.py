@@ -2,8 +2,8 @@
 
 Pipeline test on fake people (data/build_synthetic.py), not validation; the course needs real data.
 Business question: which 3 perfumes should we show a new quiz taker?
-Model: ridge regression on quiz answers, perfume accords and their interactions.
-Baseline: the average rating (as the brief defines it).
+Model: ridge regression on quiz answers only (each answer, and each answer x the scent family being rated).
+No product facts (popularity, Fragrantica rating). Baseline: the average rating, for both scoring and ranking.
 Run from the repo root:  python regression/synthetic/run.py
 """
 import sys
@@ -22,7 +22,7 @@ NEW_USER = {"Fresh roses": 2, "Christmas tree (Evergreen)": 5, "Air outside afte
             "Fresh peaches": 3, "Clean laundry": 6, "Orange peel": 5}
 df, top, _ = load_synthetic()
 df = add_quiz_matches(df, top)
-X, X_pop = synthetic_feature_names(top), synthetic_feature_names(top, quiz=False)
+X = synthetic_feature_names(top)
 tr, te = df[df.split == "train"], df[df.split == "test"]
 
 print("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)")
@@ -31,9 +31,9 @@ print("source: data/build_synthetic.py. Fake people with personas; real Fragrant
 print("star shares, leniency spread, ratings per person and popularity calibrated on the real Amazon data.")
 print(f"one row per (person, perfume): {len(df):,} ratings, {df.user_id.nunique()} people, {df.parent_asin.nunique():,} perfumes")
 print("outcome: rating (1-5 stars)  <- OUTCOME")
-print(f"features ({len(X)}): fra_rating, fra_log_count, acc_* (perfume has accord), quiz_mean (person's average")
-print("  answer), qc_* (answer minus own average, 9 smells), qmatch_<smell>_<accord> = qc x accord.")
-print("  No past ratings: a new user only answers the quiz.")
+print(f"features ({len(X)}), QUIZ ONLY: quiz_mean (person's average answer), qc_* (answer minus own average,")
+print("  9 smells), qmatch_<smell>_<accord> = qc x 'the rated scent has this accord'.")
+print("  No product facts (popularity, Fragrantica rating) and no past ratings: a new user only answers the quiz.")
 
 print("\n=== 2. Split ===")
 print(f"30% of PEOPLE held out (seed 0): {tr.user_id.nunique()} train people ({len(tr):,} ratings) / "
@@ -50,23 +50,21 @@ print("biggest effects (stars per 1 standard deviation of the feature):")
 print(eff.reindex(eff.abs().sort_values(ascending=False).index).head(12).round(3).to_string())
 
 print("\n=== 4. Test people: baseline vs model ===")
-reg_pop = RidgeCV(alphas=alphas, cv=cv).fit(tr[X_pop], tr.rating)
-te = te.assign(pred=reg.predict(te[X]), pred_pop=reg_pop.predict(te[X_pop]))
+te = te.assign(pred=reg.predict(te[X]))
 base = np.full(len(te), tr.rating.mean())
 print(regression_table(te.rating.to_numpy(), {"baseline: overall average": base,
-                                              "perfume only (no quiz)": te.pred_pop.to_numpy(),
-                                              "model (quiz + perfume)": te.pred.to_numpy()}).to_string())
+                                              "model (quiz only)": te.pred.to_numpy()}).to_string())
 err = te.assign(e_m=(te.pred.clip(1, 5) - te.rating).abs(), e_b=np.abs(base - te.rating)).groupby("user_id")[["e_m", "e_b"]].mean()
 print("MAE, model minus baseline, by person: %.3f (95%% CI %.3f to %.3f)" % bootstrap_diff(err.e_m, err.e_b))
 
 fig, ax = plt.subplots(figsize=(5, 3.2))
-vals = [np.abs(base - te.rating).mean(), (te.pred_pop.clip(1, 5) - te.rating).abs().mean(), (te.pred.clip(1, 5) - te.rating).abs().mean()]
-ax.bar(["Baseline\n(average)", "Perfume only\n(no quiz)", "Model\n(quiz + perfume)"], vals, color=["#bbb", "#88a", "#2a5"])
+vals = [np.abs(base - te.rating).mean(), (te.pred.clip(1, 5) - te.rating).abs().mean()]
+ax.bar(["Baseline\n(average)", "Model\n(quiz only)"], vals, color=["#bbb", "#2a5"])
 ax.set_ylabel("typical error (stars)"); ax.set_title("SYNTHETIC test people: average miss")
 fig.tight_layout(); fig.savefig(HERE / "test_mae.png", dpi=150)
 
 print("\n=== 5. Decision: recommend(answers) -> the 3 perfumes with the highest predicted rating ===")
-catalog = df.drop_duplicates("parent_asin")[["parent_asin", "brand", "perfume", "accords", "fra_rating", "fra_log_count"] + [f"acc_{a}" for a in top]]
+catalog = df.drop_duplicates(["brand", "perfume"])[["parent_asin", "brand", "perfume", "accords"] + [f"acc_{a}" for a in top]]
 def recommend(answers, k=3):
     q = quiz_features(pd.DataFrame([answers]))
     cand = catalog.assign(**{c: q[c].iloc[0] for c in q.columns})
@@ -79,12 +77,13 @@ print(recommend(NEW_USER).to_string(index=False))
 
 print("\n=== 6. Value per month, baseline vs model ===")
 print("Each test person's rated perfumes are ranked; is the top one liked (4-5 stars)?")
-te = te.assign(base_score=te.fra_rating)
-t, ci, n = ranking_table(te, {"baseline: best-rated perfume": "base_score", "regression": "pred"})
+print("Baseline: the average rating for everything, so its order is a coin flip (ties broken at random).")
+te = te.assign(base_score=tr.rating.mean())
+t, ci, n = ranking_table(te, {"baseline: average": "base_score", "regression": "pred"})
 print(t.to_string()); print(f"({n} test people with 2+ rated perfumes of different stars)")
 print("model minus baseline, top pick liked: %.3f (95%% CI %.3f to %.3f)" % ci["top_liked"])
 print_assumptions()
-print(value_table({"Baseline (best-rated)": t.loc["baseline: best-rated perfume", "top_liked"],
+print(value_table({"Baseline (average)": t.loc["baseline: average", "top_liked"],
                    "Regression": t.loc["regression", "top_liked"]}).to_string())
 
 print("\n=== 7. Sanity check: shuffle the outcome within training rows and refit ===")

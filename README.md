@@ -11,6 +11,11 @@ each dataset where it makes sense, with shared data loading and scoring.
 
 Kaggle has no per-user data, so its models are about products, not people.
 
+**Synthetic quiz takers** (`synthetic/`, `*/synthetic/`): fake people with quiz answers and ratings
+of the real perfumes, calibrated on the Amazon data, so the app flow (quiz answers in, top 3
+perfumes out) can be built and demoed. For demo and development only; validation stays on real
+data. See `synthetic/README.md`.
+
 ## Run
 
 ```bash
@@ -25,6 +30,12 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python regression/amazon/run_centered.py
 .venv/bin/python tree/amazon/run_centered.py
 .venv/bin/python clustering/amazon/run_centered.py
+# SYNTHETIC quiz takers (demo and development only)
+.venv/bin/python data/build_synthetic.py
+.venv/bin/python regression/synthetic/run.py
+.venv/bin/python tree/synthetic/run.py
+.venv/bin/python clustering/synthetic/run.py
+.venv/bin/python synthetic/check.py
 ```
 
 Each folder keeps the script's printed output (`output.txt`) and charts. The data files are
@@ -35,12 +46,13 @@ committed; `data/build_*.py` rebuild them from the public sources (see `data/REA
 ```
 data/            amazon_clean.csv, kaggle_products.csv, build scripts, README (sources and counts)
 shared/          data.py (loading + features), evaluate.py (metrics, value), clustering.py (elbow)
-regression/      amazon/run.py, kaggle/run.py
-tree/            amazon/run.py, kaggle/run.py
-clustering/      amazon/run.py, kaggle/run.py
+regression/      amazon/run.py, kaggle/run.py, synthetic/run.py
+tree/            amazon/run.py, kaggle/run.py, synthetic/run.py
+clustering/      amazon/run.py, kaggle/run.py, synthetic/run.py
+synthetic/       README (how the fake data is made), check.py (synthetic vs real, oracle, persona recovery)
 docs/            v2 plan, survey draft, Amazon data findings
 ```
 
-## Results so far (all on real data)
+## Results so far
 
-See `RESULTS.md`.
+See `RESULTS.md` (real data first; the synthetic section is labelled SYNTHETIC).

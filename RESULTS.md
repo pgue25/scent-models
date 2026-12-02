@@ -114,3 +114,29 @@ scent-based recommendations has to come from our own survey.
 12. **Shrinkage choice.** The pull toward the overall average (3 pseudo-ratings) was chosen,
     not tuned.
 13. **Time ignored.** Ratings span 2003 to 2023 and tastes change; the split is random, not by date.
+
+---
+
+# SYNTHETIC quiz takers (2026-11-27): demo and development only, NOT validation
+
+Fake people (1,000) with the 9-smell quiz and ratings of the real perfumes, from
+`data/build_synthetic.py`. Star shares, leniency spread, ratings per person, popularity and the
+weak link to Fragrantica rating are calibrated on the Amazon data; how much scent taste drives
+stars is MADE UP (taste weight 1.0). Split: 30% of people held out, who are seen only through
+their quiz answers. Details: `synthetic/README.md`.
+
+| ranking each test person's rated perfumes (294 people) | top pick liked | top pick is favourite |
+|---|---|---|
+| baseline: best-rated perfume | 0.75 | 0.56 |
+| regression (quiz + perfume) | 0.85 | 0.72 |
+| tree (quiz + perfume) | 0.83 | 0.65 |
+| quiz personas (k = 3) | 0.84 | 0.68 |
+| oracle (true utility, ceiling) | 0.98 | 0.92 |
+
+- All three beat the baseline with 95% intervals above zero and stay well below the oracle.
+- With the taste weight set to 0 (closer to what the real Amazon data showed), all three fall to
+  or below the baseline (top pick liked 0.71 to 0.74 vs 0.79), so they are not inventing signal.
+- The elbow picks k = 3 on both train and test, but the generator has 4 personas: two with similar
+  quiz tastes (fresh & citrus, floral & powdery) merge. Adjusted Rand with the true personas 0.54.
+- What this shows: the quiz-to-perfume pipeline works end to end and can find taste when it is
+  there. Whether it is there for real people is still open; only the survey can answer that.

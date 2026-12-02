@@ -1,0 +1,85 @@
+SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)
+=== 1. Data (SYNTHETIC) ===
+source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings).
+one row per (person, perfume): 10,154 ratings, 1000 people, 1,684 perfumes
+outcome: liked = rating 4 or 5  <- OUTCOME   (share liked 0.772)
+features (212): same as the regression: fra_rating, fra_log_count, acc_*, quiz_mean, qc_*, qmatch_*
+  (a tree without the qmatch_* interactions mostly splits on quiz_mean and ranks perfumes little better than the baseline)
+
+=== 2. Split ===
+30% of PEOPLE held out (seed 0): 671 train people (6,959 rows) / 329 test people (3,195 rows)
+
+=== 3. Fit (depth and leaf size by 5-fold CV grouped by person, scored on balanced accuracy) ===
+chosen: depth 6, min leaf 200 (classes weighted so 'not liked' counts as much as 'liked')
+feature importance:
+qmatch_vanilla_sweet            0.232
+qmatch_peaches_sweet            0.198
+qmatch_evergreen_aromatic       0.173
+qc_vanilla                      0.103
+qmatch_roses_aromatic           0.085
+qmatch_orange_powdery           0.083
+qmatch_ginger_sweet             0.030
+qc_orange                       0.029
+qmatch_evergreen_woody          0.021
+qmatch_evergreen_fresh spicy    0.020
+qmatch_roses_sweet              0.017
+fra_rating                      0.009
+depth-3 version (for the chart):
+|--- qmatch_vanilla_sweet <= 1.50
+|   |--- qmatch_peaches_sweet <= -0.17
+|   |   |--- qmatch_ginger_sweet <= -0.28
+|   |   |   |--- class: 0
+|   |   |--- qmatch_ginger_sweet >  -0.28
+|   |   |   |--- class: 0
+|   |--- qmatch_peaches_sweet >  -0.17
+|   |   |--- qmatch_evergreen_aromatic <= -0.06
+|   |   |   |--- class: 0
+|   |   |--- qmatch_evergreen_aromatic >  -0.06
+|   |   |   |--- class: 1
+|--- qmatch_vanilla_sweet >  1.50
+|   |--- qmatch_roses_sweet <= -0.50
+|   |   |--- class: 1
+|   |--- qmatch_roses_sweet >  -0.50
+|   |   |--- class: 1
+
+
+=== 4. Test people: baseline vs tree ===
+                                     accuracy  precision  recall  balanced acc.
+baseline: most common class (liked)     0.777      0.777   1.000          0.500
+tree                                    0.663      0.823   0.722          0.589
+tree confusion matrix (test):
+                   pred: not liked  pred: liked
+actual: not liked              325          386
+actual: liked                  691         1793
+accuracy: training 0.691 vs test 0.663
+The baseline is right 78% of the time by always saying 'liked'; balanced accuracy shows
+whether the tree tells the two classes apart (0.5 = coin).
+
+=== 5. Decision: recommend(answers) -> the 3 perfumes with the highest P(liked) ===
+new input (same as v1): {'Fresh roses': 2, 'Christmas tree (Evergreen)': 5, 'Air outside after summer rain': 6, 'Freshly baked cinnamon rolls': 3, 'Vanilla candle': 2, 'Freshly sliced ginger': 4, 'Fresh peaches': 3, 'Clean laundry': 6, 'Orange peel': 5}
+             brand           perfume                                       accords  P(liked)
+            calgon  lavender-vanilla lavender;vanilla;aromatic;fresh spicy;powdery      0.78
+jean-paul-gaultier le-male-le-parfum  warm spicy;vanilla;lavender;aromatic;powdery      0.78
+            carven             homme woody;aromatic;fresh spicy;warm spicy;powdery      0.78
+
+=== 6. Value per month, baseline vs tree ===
+                              top_is_best  top_liked  spearman
+baseline: best-rated perfume        0.564      0.749     0.032
+tree                                0.646      0.831     0.227
+(294 test people with 2+ rated perfumes of different stars; ties broken at random)
+tree minus baseline, top pick liked: 0.083 (95% CI 0.038 to 0.129)
+  ASSUMPTIONS ARE MADE UP:
+    quiz users per month = 5000
+    products shown per user = 3
+    P(purchase | shown product is liked) = 0.05
+    P(purchase | not liked) = 0.005
+    commission per purchase ($) = 8.0
+                                  products shown  liked products shown  purchases  commission ($)
+Baseline (best-rated)                    15000.0               11235.0      580.6          4644.6
+Tree                                     15000.0               12465.0      635.9          5087.4
+Tree minus Baseline (best-rated)             0.0                1230.0       55.3           442.8
+
+=== 7. Sanity check: shuffled outcome ===
+                       accuracy  precision  recall  balanced acc.
+shuffled-outcome tree     0.409      0.784   0.331          0.506
+(balanced accuracy should be about 0.5)

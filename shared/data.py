@@ -142,3 +142,56 @@ def centered_feature_names(top, scent=True):
     if not scent:
         return base
     return base + [f"acc_{a}" for a in top] + [f"ctaste_{a}" for a in top] + [f"cmatch_{a}" for a in top] + ["cmatch_total"]
+
+
+# ---------------------------------------------------------------- SYNTHETIC (quiz + ratings)
+# The 9 everyday smells of the quiz (1-6 scale) and the short names models use for them.
+QUIZ_ITEMS = {"Fresh roses": "roses", "Christmas tree (Evergreen)": "evergreen",
+              "Air outside after summer rain": "rain", "Freshly baked cinnamon rolls": "cinnamon",
+              "Vanilla candle": "vanilla", "Freshly sliced ginger": "ginger", "Fresh peaches": "peaches",
+              "Clean laundry": "laundry", "Orange peel": "orange"}
+
+
+def quiz_features(quiz):
+    """Quiz answers -> features. quiz_<smell> is the raw 1-6 answer; qc_<smell> is the answer minus
+    the person's own average answer (removes "says 6 to everything"); quiz_mean is that average."""
+    q = quiz.rename(columns=QUIZ_ITEMS)
+    items = list(QUIZ_ITEMS.values())
+    out = pd.DataFrame(index=q.index)
+    out["quiz_mean"] = q[items].mean(axis=1)
+    for s in items:
+        out[f"quiz_{s}"] = q[s]
+        out[f"qc_{s}"] = q[s] - out.quiz_mean
+    if "user_id" in q:
+        out.insert(0, "user_id", q.user_id)
+    return out
+
+
+def load_synthetic():
+    """SYNTHETIC people (data/build_synthetic.py): quiz answers + 1-5 ratings of real perfumes.
+    One row per (person, perfume). `split` holds out 30% of PEOPLE: test people are new users,
+    the model sees only their quiz answers. Never reads the answer-key (truth) files."""
+    df = pd.read_csv(DATA / "synthetic_ratings.csv")
+    df["fra_rating"] = df.fra_rating.fillna(df.fra_rating.median())
+    df["fra_log_count"] = np.log1p(df.fra_count.fillna(df.fra_count.median()))
+    df["liked"] = (df.rating >= 4).astype(int)
+    top = top_accords(df.drop_duplicates("parent_asin").accords)
+    quiz = quiz_features(pd.read_csv(DATA / "synthetic_quiz.csv"))
+    df = pd.concat([df, accord_matrix(df.accords, top)], axis=1).merge(quiz, on="user_id")
+    return df, top, quiz
+
+
+def add_quiz_matches(df, top):
+    """qmatch_<smell>_<accord> = centered quiz answer x perfume has accord: lets a linear model learn
+    which everyday smells go with which accords."""
+    new = {f"qmatch_{s}_{a}": df[f"qc_{s}"] * df[f"acc_{a}"] for s in QUIZ_ITEMS.values() for a in top}
+    return pd.concat([df, pd.DataFrame(new, index=df.index)], axis=1)
+
+
+def synthetic_feature_names(top, quiz=True, matches=True):
+    base = ["fra_rating", "fra_log_count"] + [f"acc_{a}" for a in top]
+    if not quiz:
+        return base
+    q = ["quiz_mean"] + [f"qc_{s}" for s in QUIZ_ITEMS.values()]
+    m = [f"qmatch_{s}_{a}" for s in QUIZ_ITEMS.values() for a in top] if matches else []
+    return base + q + m

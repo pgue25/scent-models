@@ -1,0 +1,21 @@
+SYNTHETIC data written: data/synthetic_ratings.csv, synthetic_quiz.csv, synthetic_truth_*.csv
+1000 people (329 test), 10,154 ratings of 1,684 real perfumes, seed 0
+
+CALIBRATED on real Amazon ratings:
+  star shares 1-5 (real = synthetic by construction): [0.051, 0.054, 0.123, 0.192, 0.58]
+  ratings per person and perfume popularity: resampled from the real data
+  leniency sd 1.2 -> sd of person averages 0.67 (real 0.71)
+  quality weight 0.15 -> corr(stars, Fragrantica rating) 0.043 (real 0.039)
+  scent space: PCA of real accords; persona centres from real perfumes with the anchor accords
+
+MADE UP:
+  taste weight 1.0, hidden-trait weight 0.5, person spread 0.2, choice tilt 0.5
+  personas and shares: fresh & citrus 30%, sweet gourmand 25%, floral & powdery 25%, woody & spicy 20%
+  quiz: answer = 3.5 + 1.0 x closeness + 0.6 x style + noise sd 0.8, rounded to 1-6
+
+Share of the latent score's variance from each part (before cutting into stars):
+  leniency (person)              39%
+  quality (Fragrantica rating)   1%
+  scent taste                    27%
+  hidden trait                   7%
+  noise                          27%

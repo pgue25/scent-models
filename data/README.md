@@ -33,3 +33,34 @@ Built by `build_kaggle.py` from the Kaggle Fragrantica archive (`fra_perfumes.cs
 top-5 accords, and top/middle/base notes. **No per-user data**: models on it are product-level.
 Models use perfumes with 50+ ratings (24,486). Check the Kaggle dataset's licence before
 sharing this file outside the class.
+
+## amazon_candles.csv (REAL people x scented candles)
+
+Built by `build_candles.py` from Amazon Reviews 2023, Home_and_Kitchen (streamed, ~11 GB, once).
+Same smell / junk / flat-rater filters as the perfume file, so the counts compare directly.
+
+| step | reviews | reviewers |
+|---|---|---|
+| products in the "Candles & Holders > Candles" tree | 39,950 products | |
+| minus birthday / flameless / LED / unscented | 31,433 products | |
+| their reviews | 351,155 | 303,433 |
+| talks about the smell | 215,171 | 185,683 |
+| no shipping / price / damage / fake words | 168,040 | 147,682 |
+| reviewers with 3+ such reviews, not all the same stars | 8,163 | 1,960 |
+| ... of which 7+ reviews | 1,705 | 165 |
+| candle title names a scent (then 3+ again, not all same stars) | **4,921** | **1,230** |
+| ... of which 7+ reviews | **884** | **93** |
+
+One row per (person, candle). Columns: `user_id`, `parent_asin`, `split` (30% of each person's
+ratings are `test`, seed 0), `rating` (1-5, the outcome), `n_ratings` (the person's count;
+filter `>= 7` to match the perfume rule), `product` (title), `tags` (`;`-separated).
+Stars: 49% 5, 16% 4, 14% 3, 10% 2, 11% 1 (harsher than perfumes).
+
+Scent tags come from the candle's **title only**, using 18 keyword groups named like
+Fragrantica accords (citrus, aquatic, fresh, green, aromatic, floral, fruity, coconut, vanilla,
+sweet, warm spicy, woody, smoky, earthy, amber, musky, powdery, coffee). Material words
+(coconut wax, wood wick, WoodWick, cotton wick) are ignored. Hand check of 30 random candles:
+about 25 fully right, the rest miss a note or pick up a wrong one (e.g. "Red Maple" tagged sweet).
+Candle titles usually name the scent, which is why this works far better than the 43% for
+perfume text. Using the bullet points as well would keep 1,744 people (144 with 7+), but the
+hand check found those tags wrong 4 times out of 4, so they are not used.

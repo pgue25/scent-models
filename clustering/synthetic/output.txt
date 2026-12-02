@@ -1,5 +1,5 @@
 SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)
-=== 1. Data (SYNTHETIC) ===
+=== 1. Data ===
 source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings).
 one row per person for clustering: 1000 people x 9 quiz answers (1-6), each minus the
 person's own average answer, standardized. No outcome for clustering itself; the ratings

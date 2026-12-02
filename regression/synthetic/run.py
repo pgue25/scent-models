@@ -4,7 +4,7 @@ Pipeline test on fake people (data/build_synthetic.py), not validation; the cour
 Business question: which 3 perfumes should we show a new quiz taker?
 Model: ridge regression on quiz answers only (each answer, and each answer x the scent family being rated).
 No product facts (popularity, Fragrantica rating). Baseline: the average rating, for both scoring and ranking.
-Run from the repo root:  python regression/synthetic/run.py
+Run from the repo root:  python regression/synthetic/run.py   (add "reviewquiz" for real reviewers with inferred quiz answers)
 """
 import sys
 from pathlib import Path
@@ -17,18 +17,26 @@ from shared.data import load_synthetic, add_quiz_matches, synthetic_feature_name
 from shared.evaluate import regression_table, adj_r2, ranking_table, value_table, print_assumptions, bootstrap_diff
 
 HERE = Path(__file__).parent
+DATASET = sys.argv[1] if len(sys.argv) > 1 else "synthetic"   # or "reviewquiz"
+SUFFIX = "" if DATASET == "synthetic" else "_reviews"
+HEADLINE = ("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)"
+            if DATASET == "synthetic" else
+            "REAL Amazon people and stars; quiz answers INFERRED from their other reviews (see data/README.md)")
+SOURCE = ("source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings)."
+          if DATASET == "synthetic" else
+          "source: data/build_review_quiz.py. Real Amazon perfume and candle reviewers and their real stars.\n"
+          "Quiz answers are INFERRED from half of each person's reviews; the other half are the ratings predicted.")
 NEW_USER = {"Fresh roses": 2, "Christmas tree (Evergreen)": 5, "Air outside after summer rain": 6,
             "Freshly baked cinnamon rolls": 3, "Vanilla candle": 2, "Freshly sliced ginger": 4,
             "Fresh peaches": 3, "Clean laundry": 6, "Orange peel": 5}
-df, top, _ = load_synthetic()
+df, top, _ = load_synthetic(DATASET)
 df = add_quiz_matches(df, top)
 X = synthetic_feature_names(top)
 tr, te = df[df.split == "train"], df[df.split == "test"]
 
-print("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)")
-print("=== 1. Data (SYNTHETIC) ===")
-print("source: data/build_synthetic.py. Fake people with personas; real Fragrantica-matched perfumes;")
-print("star shares, leniency spread, ratings per person and popularity calibrated on the real Amazon data.")
+print(HEADLINE)
+print("=== 1. Data ===")
+print(SOURCE)
 print(f"one row per (person, perfume): {len(df):,} ratings, {df.user_id.nunique()} people, {df.parent_asin.nunique():,} perfumes")
 print("outcome: rating (1-5 stars)  <- OUTCOME")
 print(f"features ({len(X)}), QUIZ ONLY: quiz_mean (person's average answer), qc_* (answer minus own average,")
@@ -60,8 +68,8 @@ print("MAE, model minus baseline, by person: %.3f (95%% CI %.3f to %.3f)" % boot
 fig, ax = plt.subplots(figsize=(5, 3.2))
 vals = [np.abs(base - te.rating).mean(), (te.pred.clip(1, 5) - te.rating).abs().mean()]
 ax.bar(["Baseline\n(average)", "Model\n(quiz only)"], vals, color=["#bbb", "#2a5"])
-ax.set_ylabel("typical error (stars)"); ax.set_title("SYNTHETIC test people: average miss")
-fig.tight_layout(); fig.savefig(HERE / "test_mae.png", dpi=150)
+ax.set_ylabel("typical error (stars)"); ax.set_title(("SYNTHETIC" if DATASET == "synthetic" else "Real reviewers, inferred quiz") + ": average miss")
+fig.tight_layout(); fig.savefig(HERE / f"test_mae{SUFFIX}.png", dpi=150)
 
 print("\n=== 5. Decision: recommend(answers) -> the 3 perfumes with the highest predicted rating ===")
 catalog = df.drop_duplicates(["brand", "perfume"])[["parent_asin", "brand", "perfume", "accords"] + [f"acc_{a}" for a in top]]

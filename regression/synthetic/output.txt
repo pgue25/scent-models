@@ -1,7 +1,6 @@
 SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)
-=== 1. Data (SYNTHETIC) ===
-source: data/build_synthetic.py. Fake people with personas; real Fragrantica-matched perfumes;
-star shares, leniency spread, ratings per person and popularity calibrated on the real Amazon data.
+=== 1. Data ===
+source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings).
 one row per (person, perfume): 10,154 ratings, 1000 people, 1,684 perfumes
 outcome: rating (1-5 stars)  <- OUTCOME
 features (190), QUIZ ONLY: quiz_mean (person's average answer), qc_* (answer minus own average,

@@ -1,0 +1,16 @@
+REAL people and stars; quiz answers INFERRED from half of each person's reviews (MADE UP style + noise)
+perfume: 264 people; 1477 reviews read for the quiz; 1312 ratings to predict
+candle: 495 people; 1444 reviews read for the quiz; 1272 ratings to predict
+people split: 531 train / 228 test (seed 0)
+share of people with any evidence for each smell (else the answer is style + noise only):
+  Fresh roses                      52%   (named in text by 15%)
+  Christmas tree (Evergreen)       53%   (named in text by 9%)
+  Air outside after summer rain    51%   (named in text by 7%)
+  Freshly baked cinnamon rolls     76%   (named in text by 11%)
+  Vanilla candle                   72%   (named in text by 13%)
+  Freshly sliced ginger            46%   (named in text by 7%)
+  Fresh peaches                    57%   (named in text by 12%)
+  Clean laundry                    55%   (named in text by 26%)
+  Orange peel                      59%   (named in text by 17%)
+average inferred answer: roses 3.5, (Evergreen) 3.6, rain 3.6, rolls 3.5, candle 3.6, ginger 3.5, peaches 3.5, laundry 3.6, peel 3.6
+answer spread (sd across people): 1.31; same knobs as synthetic: signal 1.0, style 0.6, noise 0.8, style-generosity 0.3

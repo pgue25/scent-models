@@ -167,16 +167,18 @@ def quiz_features(quiz):
     return out
 
 
-def load_synthetic():
+def load_synthetic(name="synthetic"):
     """SYNTHETIC people (data/build_synthetic.py): quiz answers + 1-5 ratings of real perfumes.
     One row per (person, perfume). `split` holds out 30% of PEOPLE: test people are new users,
-    the model sees only their quiz answers. Never reads the answer-key (truth) files."""
-    df = pd.read_csv(DATA / "synthetic_ratings.csv")
+    the model sees only their quiz answers. Never reads the answer-key (truth) files.
+    name="reviewquiz": REAL Amazon people and stars with quiz answers inferred from their other
+    reviews (data/build_review_quiz.py)."""
+    df = pd.read_csv(DATA / f"{name}_ratings.csv")
     df["fra_rating"] = df.fra_rating.fillna(df.fra_rating.median())
     df["fra_log_count"] = np.log1p(df.fra_count.fillna(df.fra_count.median()))
     df["liked"] = (df.rating >= 4).astype(int)
     top = top_accords(df.drop_duplicates("parent_asin").accords)
-    quiz = quiz_features(pd.read_csv(DATA / "synthetic_quiz.csv"))
+    quiz = quiz_features(pd.read_csv(DATA / f"{name}_quiz.csv"))
     df = pd.concat([df, accord_matrix(df.accords, top)], axis=1).merge(quiz, on="user_id")
     return df, top, quiz
 

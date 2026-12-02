@@ -78,3 +78,27 @@ MADE UP: `synthetic/README.md`.
 | `synthetic_truth_people.csv`, `synthetic_truth_ratings.csv` (ANSWER KEY, read only by `synthetic/check.py`) | 1,000 / 10,154 |
 
 `synthetic_build_output.txt` is the build script's printout (calibration and variance shares).
+
+## reviewquiz_*.csv (REAL reviewers, quiz answers INFERRED from their reviews)
+
+Built by `build_review_quiz.py` from `amazon_clean.csv` (264 perfume reviewers) and
+`amazon_candles.csv` (495 candle reviewers with 4+ ratings), plus their review text.
+
+- **Real:** the people, the products, the stars, the review text.
+- **Inferred:** the 9 quiz answers. For each person, half of their reviews (random, seed 0) are
+  read to fill in the quiz; the other half are the ratings the models predict. A rating never
+  feeds the answers used to predict it.
+- **Made up (same knobs as the synthetic data):** answer style (0.3 from the person's real
+  generosity, rest chance) and self-report noise (sd 0.8 answer points).
+
+An answer is 3.5 + how much the person rated products of that smell above their own average,
+counting each review that names the smell (e.g. "vanilla", "pine", "laundry") once more, shrunk
+toward neutral when there is little evidence. About half of people have any evidence for a given
+smell; the rest answer from style and noise only.
+
+| file | one row per | contents |
+|---|---|---|
+| `reviewquiz_ratings.csv` | (person, product) | the outcome half; same columns as `synthetic_ratings.csv` plus `source` (perfume / candle); `split` holds out 30% of people |
+| `reviewquiz_quiz.csv` | person | the 9 inferred answers, 1-6 |
+| `reviewquiz_evidence.csv` | person | how many reviews informed each answer |
+| `reviewquiz_build_output.txt` | | counts printed by the build |

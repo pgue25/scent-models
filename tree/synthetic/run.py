@@ -4,7 +4,7 @@ Pipeline test on fake people (data/build_synthetic.py), not validation; the cour
 Business question: should we show this perfume to this new quiz taker?
 Model: classification tree on quiz answers only (each answer, and each answer x the scent family being rated).
 No product facts. Baseline: the most common class; for ranking, the same score for everything (coin flip).
-Run from the repo root:  python tree/synthetic/run.py
+Run from the repo root:  python tree/synthetic/run.py   (add "reviewquiz" for real reviewers with inferred quiz answers)
 """
 import sys
 from pathlib import Path
@@ -17,17 +17,26 @@ from shared.data import load_synthetic, add_quiz_matches, synthetic_feature_name
 from shared.evaluate import classification_table, confusion, ranking_table, value_table, print_assumptions
 
 HERE = Path(__file__).parent
+DATASET = sys.argv[1] if len(sys.argv) > 1 else "synthetic"   # or "reviewquiz"
+SUFFIX = "" if DATASET == "synthetic" else "_reviews"
+HEADLINE = ("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)"
+            if DATASET == "synthetic" else
+            "REAL Amazon people and stars; quiz answers INFERRED from their other reviews (see data/README.md)")
+SOURCE = ("source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings)."
+          if DATASET == "synthetic" else
+          "source: data/build_review_quiz.py. Real Amazon perfume and candle reviewers and their real stars.\n"
+          "Quiz answers are INFERRED from half of each person's reviews; the other half are the ratings predicted.")
 NEW_USER = {"Fresh roses": 2, "Christmas tree (Evergreen)": 5, "Air outside after summer rain": 6,
             "Freshly baked cinnamon rolls": 3, "Vanilla candle": 2, "Freshly sliced ginger": 4,
             "Fresh peaches": 3, "Clean laundry": 6, "Orange peel": 5}
-df, top, _ = load_synthetic()
+df, top, _ = load_synthetic(DATASET)
 df = add_quiz_matches(df, top)
 X = synthetic_feature_names(top)
 tr, te = df[df.split == "train"], df[df.split == "test"]
 
-print("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)")
-print("=== 1. Data (SYNTHETIC) ===")
-print("source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings).")
+print(HEADLINE)
+print("=== 1. Data ===")
+print(SOURCE)
 print(f"one row per (person, perfume): {len(df):,} ratings, {df.user_id.nunique()} people, {df.parent_asin.nunique():,} perfumes")
 print(f"outcome: liked = rating 4 or 5  <- OUTCOME   (share liked {df.liked.mean():.3f})")
 print(f"features ({len(X)}), QUIZ ONLY, same as the regression: quiz_mean, qc_*, qmatch_* (no popularity or Fragrantica rating)")
@@ -50,7 +59,7 @@ small = DecisionTreeClassifier(class_weight="balanced", max_depth=3, min_samples
 print("depth-3 version (for the chart):"); print(export_text(small, feature_names=X, decimals=2))
 fig, ax = plt.subplots(figsize=(11, 5))
 plot_tree(small, feature_names=X, class_names=["not liked", "liked"], filled=True, impurity=False, fontsize=7, ax=ax)
-fig.tight_layout(); fig.savefig(HERE / "tree.png", dpi=150)
+fig.tight_layout(); fig.savefig(HERE / f"tree{SUFFIX}.png", dpi=150)
 
 print("\n=== 4. Test people: baseline vs tree ===")
 y, p = te.liked.to_numpy(), tree.predict(te[X])

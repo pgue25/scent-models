@@ -1,0 +1,63 @@
+REAL Amazon people and stars; quiz answers INFERRED from their other reviews (see data/README.md)
+=== 1. Data ===
+source: data/build_review_quiz.py. Real Amazon perfume and candle reviewers and their real stars.
+Quiz answers are INFERRED from half of each person's reviews; the other half are the ratings predicted.
+one row per person for clustering: 759 people x 9 quiz answers (1-6), each minus the
+person's own average answer, standardized. No outcome for clustering itself; the ratings
+(2,584, 1-5 stars) are used afterwards to learn what each persona likes and to score it.
+
+=== 2. Split ===
+30% of PEOPLE held out (seed 0): 531 train / 228 test people
+
+=== 3. Elbow: train, and test recomputed from the trained centers ===
+   train   test
+1  9.000  8.670
+2  7.937  7.906
+3  7.370  7.377
+4  6.909  7.011
+5  6.587  6.723
+6  6.309  6.582
+7  6.089  6.389
+8  5.869  6.269
+elbow: train k = 2, test k = 2 -> SAME
+  silhouette k=2: 0.108  (near 0 = groups overlap; above 0.25 = real structure)
+  silhouette k=3: 0.094  (near 0 = groups overlap; above 0.25 = real structure)
+  silhouette k=4: 0.091  (near 0 = groups overlap; above 0.25 = real structure)
+  silhouette k=5: 0.086  (near 0 = groups overlap; above 0.25 = real structure)
+  silhouette k=6: 0.093  (near 0 = groups overlap; above 0.25 = real structure)
+
+=== 4. Personas (k = 2) and test people: one group vs personas ===
+  persona 0: 240 people; quiz likes Air outside after summer rain, Clean laundry; dislikes Freshly baked cinnamon rolls, Vanilla candle; rates higher: patchouli, powdery, floral
+  persona 1: 291 people; quiz likes Vanilla candle, Freshly baked cinnamon rolls; dislikes Air outside after summer rain, Clean laundry; rates higher: lavender, green, warm spicy
+                     top_is_best  top_liked  spearman
+baseline: one group        0.534      0.658     0.009
+personas                   0.473      0.656    -0.027
+(167 test people with 2+ rated perfumes of different stars)
+personas minus one group, top pick liked: -0.003 (95% CI -0.062 to 0.055)
+
+=== 5. Decision: recommend(answers) -> persona -> 3 perfumes with that persona's favourite accords ===
+new input (same as v1): {'Fresh roses': 2, 'Christmas tree (Evergreen)': 5, 'Air outside after summer rain': 6, 'Freshly baked cinnamon rolls': 3, 'Vanilla candle': 2, 'Freshly sliced ginger': 4, 'Fresh peaches': 3, 'Clean laundry': 6, 'Orange peel': 5}
+-> persona 0
+              brand            perfume                                accords
+       estee-lauder  pleasures-delight sweet;fruity;vanilla;patchouli;powdery
+salvatore-ferragamo signorina-eleganza  fruity;patchouli;floral;sweet;leather
+        ted-lapidus           orissima  caramel;patchouli;sweet;woody;powdery
+
+=== 6. Value per month, baseline vs personas ===
+baseline: one group (everyone gets the same ranking), as in section 4
+  ASSUMPTIONS ARE MADE UP:
+    quiz users per month = 5000
+    products shown per user = 3
+    P(purchase | shown product is liked) = 0.05
+    P(purchase | not liked) = 0.005
+    commission per purchase ($) = 8.0
+                                     products shown  liked products shown  purchases  commission ($)
+Baseline (one group)                        15000.0                9870.0      519.2          4153.2
+Personas                                    15000.0                9840.0      517.8          4142.4
+Personas minus Baseline (one group)             0.0                 -30.0       -1.4           -10.8
+
+=== 7. Sanity check: shuffle which quiz belongs to which training person, refit ===
+                     top_is_best  top_liked  spearman
+baseline: one group        0.534      0.658     0.009
+shuffled personas          0.516      0.646    -0.009
+(shuffled personas should be no better than one group)

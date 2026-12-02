@@ -4,7 +4,7 @@ accords each persona rates above its own normal, and recommend perfumes by perso
 Pipeline test on fake people (data/build_synthetic.py), not validation; the course needs real data.
 This is the group's planned app flow: quiz answers -> persona -> top 3 perfumes.
 Baseline: one group (everyone gets the same ranking), as the brief defines it.
-Run from the repo root:  python clustering/synthetic/run.py
+Run from the repo root:  python clustering/synthetic/run.py   (add "reviewquiz" for real reviewers with inferred quiz answers)
 """
 import sys
 from pathlib import Path
@@ -18,10 +18,19 @@ from shared.clustering import elbow, elbow_k, elbow_chart
 from shared.evaluate import ranking_table, value_table, print_assumptions
 
 HERE = Path(__file__).parent
+DATASET = sys.argv[1] if len(sys.argv) > 1 else "synthetic"   # or "reviewquiz"
+SUFFIX = "" if DATASET == "synthetic" else "_reviews"
+HEADLINE = ("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)"
+            if DATASET == "synthetic" else
+            "REAL Amazon people and stars; quiz answers INFERRED from their other reviews (see data/README.md)")
+SOURCE = ("source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings)."
+          if DATASET == "synthetic" else
+          "source: data/build_review_quiz.py. Real Amazon perfume and candle reviewers and their real stars.\n"
+          "Quiz answers are INFERRED from half of each person's reviews; the other half are the ratings predicted.")
 NEW_USER = {"Fresh roses": 2, "Christmas tree (Evergreen)": 5, "Air outside after summer rain": 6,
             "Freshly baked cinnamon rolls": 3, "Vanilla candle": 2, "Freshly sliced ginger": 4,
             "Fresh peaches": 3, "Clean laundry": 6, "Orange peel": 5}
-df, top, quiz = load_synthetic()
+df, top, quiz = load_synthetic(DATASET)
 acc = [f"acc_{a}" for a in top]
 Q = [f"qc_{s}" for s in QUIZ_ITEMS.values()]  # answers minus the person's own average answer
 people = df.drop_duplicates("user_id").set_index("user_id")
@@ -45,9 +54,9 @@ def score(rows, groups, S):
     return (rows[acc].to_numpy() * S.loc[groups].to_numpy()).sum(axis=1)
 
 
-print("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)")
-print("=== 1. Data (SYNTHETIC) ===")
-print("source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings).")
+print(HEADLINE)
+print("=== 1. Data ===")
+print(SOURCE)
 print(f"one row per person for clustering: {len(people)} people x 9 quiz answers (1-6), each minus the")
 print("person's own average answer, standardized. No outcome for clustering itself; the ratings")
 print(f"({len(df):,}, 1-5 stars) are used afterwards to learn what each persona likes and to score it.")
@@ -60,7 +69,7 @@ res = elbow(Z_tr, Z_te)
 print(pd.DataFrame(res, index=["train", "test"]).T.round(3).to_string())
 k_tr = elbow_k({k: v[0] for k, v in res.items()}); k_te = elbow_k({k: v[1] for k, v in res.items()})
 print(f"elbow: train k = {k_tr}, test k = {k_te} -> {'SAME' if k_tr == k_te else 'DIFFERENT'}")
-elbow_chart(res, "SYNTHETIC quiz takers: elbow", HERE / "elbow.png")
+elbow_chart(res, ("SYNTHETIC" if DATASET == "synthetic" else "Review-inferred") + " quiz takers: elbow", HERE / f"elbow{SUFFIX}.png")
 sil = {}
 for k in range(2, 7):
     sil[k] = silhouette_score(Z_tr, KMeans(k, n_init=10, random_state=0).fit_predict(Z_tr))

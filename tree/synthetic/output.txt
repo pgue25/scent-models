@@ -1,5 +1,5 @@
 SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)
-=== 1. Data (SYNTHETIC) ===
+=== 1. Data ===
 source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings).
 one row per (person, perfume): 10,154 ratings, 1000 people, 1,684 perfumes
 outcome: liked = rating 4 or 5  <- OUTCOME   (share liked 0.772)

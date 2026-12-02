@@ -152,6 +152,29 @@ product facts costs almost nothing.
 - What this shows: the quiz-to-perfume pipeline works end to end and can find taste when it is
   there. Whether it is there for real people is still open; only the survey can answer that.
 
+# Real reviewers with quiz answers inferred from their reviews (2026-12-01)
+
+Instead of made-up personas, the quiz takers are 759 real Amazon reviewers (264 perfume, 495
+candle). Half of each person's reviews are read to infer how they would answer the 9 quiz
+questions; the models (unchanged, quiz only) predict their real stars on the other half.
+30% of people are held out. Outputs: `*/synthetic/output_reviews.txt`.
+
+| test people (228; 167 with products to rank) | error / accuracy | top pick liked |
+|---|---|---|
+| baseline: average rating | MAE 1.03 | 0.66 |
+| regression (quiz only) | MAE 1.03 (gain -0.01 to 0.00) | 0.68 (gain -0.05 to 0.07) |
+| baseline: always liked | accuracy 0.75, balanced 0.50 | |
+| tree (quiz only) | accuracy 0.41, balanced 0.56 | 0.67 (gain -0.02 to 0.04) |
+| baseline: one group | | 0.66 |
+| quiz personas (k = 2, silhouette 0.11) | | 0.66 (gain -0.06 to 0.06) |
+
+**No model beats its baseline.** The reason is in the data, not the models: even with the noise
+and answer style turned off, a person's taste read from one half of their reviews does not
+predict the other half (correlation -0.01 for perfumes, -0.02 for candles). This matches the
+earlier Amazon finding that scent taste adds nothing measurable to star ratings, and it matches
+the synthetic data run with taste set to 0. So the made-up personas (taste weight 1.0) are the
+optimistic case; real reviewing behaviour looks like the no-taste case.
+
 # Ordered logit: a star distribution per person (2026-11-26)
 
 Script: `ordinal/amazon/run.py` (output in `ordinal/amazon/output.txt`). Kaggle is not run:

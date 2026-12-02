@@ -8,6 +8,7 @@ each dataset where it makes sense, with shared data loading and scoring.
 | regression | predict a person's stars for a perfume | predict a perfume's average rating from its accords |
 | decision tree | will this person like (4-5) this perfume | will a perfume average 4.0+ |
 | clustering | taste personas of shoppers | scent families of perfumes |
+| ordered logit | full 1-5 star distribution per person and perfume | not run (no individual star ratings) |
 
 Kaggle has no per-user data, so its models are about products, not people.
 
@@ -36,6 +37,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python tree/synthetic/run.py
 .venv/bin/python clustering/synthetic/run.py
 .venv/bin/python synthetic/check.py
+
+# ordered logit: P(1..5 stars) from generosity, scent match and popularity
+.venv/bin/python ordinal/amazon/run.py
 ```
 
 Each folder keeps the script's printed output (`output.txt`) and charts. The data files are
@@ -50,6 +54,7 @@ regression/      amazon/run.py, kaggle/run.py, synthetic/run.py
 tree/            amazon/run.py, kaggle/run.py, synthetic/run.py
 clustering/      amazon/run.py, kaggle/run.py, synthetic/run.py
 synthetic/       README (how the fake data is made), check.py (synthetic vs real, oracle, persona recovery)
+ordinal/         amazon/run.py (ordered logit; Kaggle skipped: it has only per-perfume averages)
 docs/            v2 plan, survey draft, Amazon data findings
 ```
 

@@ -195,3 +195,41 @@ def synthetic_feature_names(top, quiz=True, matches=True):
     q = ["quiz_mean"] + [f"qc_{s}" for s in QUIZ_ITEMS.values()]
     m = [f"qmatch_{s}_{a}" for s in QUIZ_ITEMS.values() for a in top] if matches else []
     return base + q + m
+
+# ---------------------------------------------------------------- Amazon, persona (cluster) taste
+def person_taste_profiles(df, top, split="train"):
+    """person x accord: average (stars - person's TRAINING average) over the person's perfumes
+    with that accord in `split`, 0 if none. Used to cluster people into taste personas."""
+    acc = [f"acc_{a}" for a in top]
+    avg = df[df.split == "train"].groupby("user_id").rating.mean()
+    r = df[df.split == split]
+    dev = r.rating - r.user_id.map(avg)
+    num = r[acc].mul(dev, axis=0).groupby(r.user_id).sum()
+    cnt = r[acc].groupby(r.user_id).sum()
+    return (num / cnt.replace(0, np.nan)).fillna(0.0).reindex(avg.index).fillna(0.0).rename(columns=lambda c: c[4:])
+
+
+def cluster_match(df, top, profiles, km):
+    """Persona version of the match score, with no row helping to pick its own persona.
+
+    Each row is assigned to a persona by `km` (k-means fit on TRAINING profiles) from the
+    person's taste_<accord> columns of person_features, which for a training row leave that
+    row's rating out. The persona's taste for each accord is the average training profile of the
+    persona's members, leaving the person themself out.
+      persona          the row's persona
+      pmatch_<accord>  persona taste x the perfume has that accord;  pmatch_total  their sum
+    Remaining leak (small): the k-means centers were fit on full training profiles."""
+    lab = pd.Series(km.labels_, index=profiles.index)
+    sums = profiles.groupby(lab.values).sum()
+    sizes = lab.value_counts()
+    row_c = km.predict(df[[f"taste_{a}" for a in top]].to_numpy(float))
+    own_p = profiles.loc[df.user_id].to_numpy(float)
+    own_in = (lab.loc[df.user_id].to_numpy() == row_c)[:, None]
+    n = sizes.loc[row_c].to_numpy()[:, None] - own_in
+    ptaste = (sums.loc[row_c].to_numpy() - own_p * own_in) / np.maximum(n, 1)
+    out = df.copy()
+    out["persona"] = row_c
+    for j, a in enumerate(top):
+        out[f"pmatch_{a}"] = ptaste[:, j] * out[f"acc_{a}"]
+    out["pmatch_total"] = out[[f"pmatch_{a}" for a in top]].sum(axis=1)
+    return out

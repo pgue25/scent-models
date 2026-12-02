@@ -140,3 +140,73 @@ their quiz answers. Details: `synthetic/README.md`.
   quiz tastes (fresh & citrus, floral & powdery) merge. Adjusted Rand with the true personas 0.54.
 - What this shows: the quiz-to-perfume pipeline works end to end and can find taste when it is
   there. Whether it is there for real people is still open; only the survey can answer that.
+
+# Ordered logit: a star distribution per person (2026-11-26)
+
+Script: `ordinal/amazon/run.py` (output in `ordinal/amazon/output.txt`). Kaggle is not run:
+it has only per-perfume averages, not individual star ratings, so there is nothing ordinal to model.
+
+How: a hidden liking score `y* = b·person_avg + beta·match_total + g1·fra_rating + g2·log(fra_count) + logistic noise`,
+cut into 1-5 stars by four fitted cut points (statsmodels `OrderedModel`). `person_avg` is the
+person's average on training ratings (leave-one-out for training rows). `match_total` adds up
+the person's taste (their stars minus their average) for each accord the perfume has. A persona
+version (k-means on taste profiles, k = 2 by the train elbow) uses the persona's taste instead.
+Test ratings never feed any input. Predicted stars = sum of k·P(k); P(liked) = P(4) + P(5).
+
+**In-sample, scent is "significant".** beta(scent match) = 0.079 (z 2.13, p = 0.033, 95% CI
+0.006 to 0.152): one star of extra liking on one accord raises the odds of a higher rating by
+8%. Generosity dominates: one star of personal average multiplies the odds by 3.0. The persona
+match is also significant (beta 0.38, p = 0.001), personas fresh spicy / green / aromatic (204
+people) vs sweet / powdery / musky (60).
+
+**On the held-out 30%, scent adds nothing.**
+
+| held-out 820 ratings | RMSE | MAE | MAE (median star) | log-loss (liked) | AUC (liked) |
+|---|---|---|---|---|---|
+| baseline: overall average | 1.095 | 0.891 | 0.732 | 0.505 | 0.500 |
+| baseline: person's own average | 1.052 | **0.777** | 0.661 | 0.457 | 0.714 |
+| A. generosity + popularity, no scent | **1.002** | 0.793 | 0.655 | **0.447** | **0.726** |
+| B. + scent match (main model) | 1.003 | 0.793 | **0.646** | 0.448 | 0.723 |
+| C. + 20 accord match terms | 1.017 | 0.800 | 0.670 | 0.453 | 0.706 |
+| D. + persona match (k = 2) | 1.005 | 0.794 | 0.659 | 0.448 | 0.722 |
+
+- **Beats the person's-average baseline** on squared error (-0.118 per rating, 95% CI -0.175 to
+  -0.062) and log-loss for liked (-0.013, CI -0.026 to -0.000, just clear of zero). Not on
+  absolute error: with expected stars it is slightly worse (+0.011, CI -0.013 to +0.035); with
+  the median star it ties (-0.003, CI -0.045 to +0.038).
+- **The gain comes from popularity and the cut points, not scent.** B minus A (adding scent):
+  squared error +0.002 (CI -0.010 to +0.013), log-loss +0.001 (CI -0.002 to +0.004). Personas: also zero.
+  The 20-term version overfits and is worse.
+- **Ranking each person's held-out perfumes** (154 people): top pick is their favourite 0.66
+  vs 0.60 for the best-rated baseline (+0.06, CI -0.02 to +0.14), and the no-scent version
+  does a bit better (0.68). Value (MADE UP assumptions): top pick liked 0.83 vs 0.81, about $100
+  a month more, within noise.
+- **Calibration is good** (`pred_vs_actual.png`): P(liked) of 0.55 to 0.9 matches the actual
+  share liked within about 0.06, and the mean predicted distribution matches the real one.
+- **The skewed curve works as intended** (`example_person.png`): for the same perfume a tough
+  rater (avg 1.6) peaks at 1 star, P(liked) 18%; a generous one (avg 4.7) piles up at 5, P(liked) 86%.
+- **Shuffled stars** give AUC 0.50 and baseline-level errors, so the pipeline is not leaking.
+
+**Bottom line:** the ordered logit is a sound way to turn "how generous is this person and how
+popular is this perfume" into a calibrated chance they will like it, and it beats the person's
+own average on squared error and log-loss. The scent coefficient is positive and in-sample
+significant, but it does not improve any held-out number, so we cannot claim scent taste
+predicts ratings on this data. Same conclusion as the regression rerun, reached a different way.
+
+## Flaws specific to this model (on top of the 13 above)
+
+14. **In-sample p-values overstate scent.** p = 0.033 for beta and 0.001 for personas come from
+    the training fit; the held-out test shows no gain. With four model variants tried, a
+    p of 0.03 is also weak evidence by itself.
+15. **The persona assignment needed fixing.** A first version let a training row's own rating
+    help pick the person's persona, which made personas look very strong in training (p < 0.001,
+    chi2 110) and worse on test. Now each row picks its persona from taste with its own rating
+    left out; a small leak remains because the k-means centers were fit on full training profiles.
+16. **Elbows disagree.** Train elbow k = 2, test elbow k = 7, so k = 2 is a choice, not a clear finding.
+17. **Logistic noise and one shared set of cut points** for everyone. People also differ in how
+    spread out their stars are (some use only 4 and 5), which the model cannot express; it shifts
+    each person's curve but does not reshape it.
+18. **Expected stars are not whole stars.** E[k] suits squared error; for absolute error the
+    median star is the right prediction, which is why both MAE columns are shown.
+19. **`person_avg` is noisier for training rows** (leave-one-out, so one rating fewer, out of
+    5 or so) than for test rows, so its fitted weight may be slightly off for test.

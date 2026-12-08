@@ -12,10 +12,9 @@ each dataset where it makes sense, with shared data loading and scoring.
 
 Kaggle has no per-user data, so its models are about products, not people.
 
-**Synthetic quiz takers** (`synthetic/`, `*/synthetic/`): fake people with quiz answers and ratings
-of the real perfumes, calibrated on the Amazon data, so the app flow (quiz answers in, top 3
-perfumes out) can be built and demoed. For demo and development only; validation stays on real
-data. See `synthetic/README.md`.
+**Synthetic survey takers** (`*/synthetic/`): fake people who fill out the "Find Your Scent"
+Google Form and rate real perfumes and candles, learned from the Amazon data where it can be
+(see `data/README.md`). For demo and development only; validation needs real responses.
 
 ## Run
 
@@ -31,12 +30,11 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python regression/amazon/run_centered.py
 .venv/bin/python tree/amazon/run_centered.py
 .venv/bin/python clustering/amazon/run_centered.py
-# SYNTHETIC quiz takers (demo and development only)
+# SYNTHETIC survey takers (demo and development only)
 .venv/bin/python data/build_synthetic.py
-.venv/bin/python regression/synthetic/run.py
+.venv/bin/python regression/synthetic/run.py   # each takes none|amazon_max|strong, default all three
 .venv/bin/python tree/synthetic/run.py
 .venv/bin/python clustering/synthetic/run.py
-.venv/bin/python synthetic/check.py
 
 # ordered logit: P(1..5 stars) from generosity, scent match and popularity
 .venv/bin/python ordinal/amazon/run.py
@@ -53,11 +51,10 @@ shared/          data.py (loading + features), evaluate.py (metrics, value), clu
 regression/      amazon/run.py, kaggle/run.py, synthetic/run.py
 tree/            amazon/run.py, kaggle/run.py, synthetic/run.py
 clustering/      amazon/run.py, kaggle/run.py, synthetic/run.py
-synthetic/       README (how the fake data is made), check.py (synthetic vs real, oracle, persona recovery)
 ordinal/         amazon/run.py (ordered logit; Kaggle skipped: it has only per-perfume averages)
-docs/            v2 plan, survey draft, Amazon data findings
+docs/            Amazon data findings
 ```
 
 ## Results so far
 
-See `RESULTS.md` (real data first; the synthetic section is labelled SYNTHETIC).
+See `RESULTS.md`.

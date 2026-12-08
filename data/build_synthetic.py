@@ -1,205 +1,322 @@
-"""SYNTHETIC people for demo and development: quiz answers + 1-5 ratings of real perfumes.
+"""SYNTHETIC survey takers: fake people who fill out the "Find Your Scent" Google Form and rate
+real perfumes and candles. For demo and development only, never for validation.
 
-The people are fake. The perfumes are the 1,725 real Fragrantica-matched perfumes in
-amazon_clean.csv, and several knobs are calibrated on the real Amazon ratings (marked
-CALIBRATED below). The rest are MADE UP and printed as such. Course validation must still use
-real held-out data; see synthetic/README.md.
+The form (Section 1: gender, age range, employment, how often you wear scent; Section 2: three
+grids, each ranking 4 options 1-4 with one rank per option). Each grid has one option per
+scent family:
 
-How a rating is made (ideal-point utility, NOT the form of any model in this repo):
-  1. Each perfume gets a position in a 3-D scent space: the first 3 principal components of the
-     real perfumes' 20 top-accord flags (CALIBRATED: PC1 woody/aromatic vs sweet/fruity,
-     PC2 sweet/vanilla vs fresh/floral, PC3 powdery/musky vs citrus).
-  2. Each person belongs to one of 4 personas. A persona's centre is the average position of the
-     real perfumes that carry its anchor accords; a person's ideal point is that centre plus
-     personal spread (MADE UP).
-  3. latent = leniency (person) + quality x Fragrantica rating (perfume)
-              + taste x closeness(ideal point, perfume), closeness = exp(-distance^2 / 2 tau^2)
-              + hidden x (person's liking of a trait the accords do not describe) x (perfume's trait)
-              + noise
-  4. Stars = cut the latent at thresholds chosen so the share of 1-5 stars equals the real data.
-  5. Quiz: 9 everyday smells (1-6). Each answer is a noisy read of how close the person's ideal
-     point is to the smell's accords, plus a personal answer style (some people say 6 to everything).
+    family   smells grid   aromas grid            perfumes grid
+    fresh    Lemon         Air after rain         Bergamot, lemon...
+    floral   Rose          Spring garden          Rose, peony, soft...
+    woody    Cedarwood     Cabin with wood fire   Cedar, sandalwood...
+    sweet    Vanilla       Bakery                 Vanilla, tonka bean...
 
-Who rates what: each person rates as many perfumes as a real reviewer does (resampled from the
-real counts), chosen in proportion to real Amazon popularity, tilted toward their taste
-(buyers mostly pick perfumes they expect to like).
+How a fake person is made (LEARNED = measured on the real Amazon data, MADE UP = a choice):
+  taste      z_f for the 4 families, standard normal, shifted by gender. The gender shift is
+             LEARNED: how much more of each family men's vs women's perfume buyers bought.
+             Independence between families is MADE UP.
+  survey     each grid ranks the 4 options by z_f + Gumbel noise (Plackett-Luce). Noise scale
+             MADE UP (Amazon has no survey answers). Ranks are unique, as on the form.
+  ratings    each person rates products drawn from the real catalog (perfumes from
+             amazon_clean.csv, candles from amazon_candles.csv), weighted by how often Amazon
+             reviewers rated them. Hidden liking =
+                 generosity + product quality + family appeal . shares
+                 + strength x (z . centered shares) + noise
+             cut into 1-5 stars so each category's star shares match Amazon (LEARNED).
+             Generosity sd, product quality sd, noise sd and family appeal are LEARNED per
+             category (quality sd from pairs of people rating the same product). The product's
+             family shares come from its accords / title tags through FAMILY_OF (hand-made map).
+  strength   how much taste moves stars. Three versions are written:
+               none        lowest strength consistent with Amazon (0: taste does not move stars)
+               amazon_max  highest strength consistent with Amazon. Consistent = simulated
+                           Amazon-like reviewers (same rating counts, catalog and noise) show a
+                           split-half taste agreement inside the real 95% interval. LEARNED
+               strong      MADE UP, above what Amazon supports
+  about-you  age, employment, wear frequency: shares MADE UP, no effect on taste or stars.
 
-Writes:
-  data/synthetic_ratings.csv        one row per (person, perfume), same columns as amazon_clean.csv
-  data/synthetic_quiz.csv           one row per person: the 9 quiz answers
-  data/synthetic_truth_people.csv   ANSWER KEY: persona, ideal point, leniency, answer style
-  data/synthetic_truth_ratings.csv  ANSWER KEY: noise-free utility of each rated perfume
-Models must never read the two truth files (synthetic/check.py tests this).
-
-Run from the repo root:  python data/build_synthetic.py [--people 1000] [--taste 1.0] [--seed 0]
+Outputs (per strength level L):
+  data/synthetic_L_survey.csv    one row per person: about-you answers + 12 ranks (1 = favourite)
+  data/synthetic_L_ratings.csv   one row per (person, product): category, family shares, stars,
+                                 split (30% of PEOPLE are test)
+  data/synthetic_L_truth.csv     ANSWER KEY (taste z_f, generosity); models must not read it
+  data/synthetic_build_output.txt  this script's printout
 """
-import argparse
 from pathlib import Path
+import sys
 import numpy as np
 import pandas as pd
 
 DATA = Path(__file__).resolve().parent
+SEED = 0
+N_PEOPLE = 1000
+PER_CATEGORY = 10                 # MADE UP: products each person rates in each category
+SURVEY_NOISE = 0.6                # MADE UP: Gumbel scale on the ranking grids (taste sd = 1)
+STRONG = 1.5   # MADE UP: taste strength beyond anything the Amazon data supports
+TEST_SHARE = 0.3
+FAMILIES = ["fresh", "floral", "woody", "sweet"]
 
-# --------------------------------------------------------------- MADE-UP knobs (printed)
-PERSONAS = {  # name: (anchor accords, share of people)
-    "fresh & citrus":   (["citrus", "green", "aquatic", "fresh"], 0.30),
-    "sweet gourmand":   (["vanilla", "caramel", "sweet"], 0.25),
-    "floral & powdery": (["white floral", "floral", "rose", "powdery", "musky"], 0.25),
-    "woody & spicy":    (["woody", "aromatic", "fresh spicy", "warm spicy", "lavender"], 0.20),
+# Hand-made: Fragrantica accord / candle tag -> survey family. Unlisted words (musky, ...) are ignored.
+FAMILY_OF = {
+    "fresh": "citrus fresh aquatic marine ozonic green aromatic lavender herbal salty anis camphor mineral".split()
+             + ["fresh spicy"],
+    "floral": "floral rose tuberose violet iris powdery aldehydic".split() + ["white floral", "yellow floral"],
+    "woody": "woody oud leather earthy smoky patchouli mossy tobacco conifer balsamic sand".split() + ["warm spicy"],
+    "sweet": "sweet vanilla caramel coconut almond chocolate cacao honey coffee nutty lactonic cherry tropical "
+             "fruity amber cinnamon whiskey rum beeswax".split() + ["soft spicy"],
 }
-QUIZ = {  # everyday smell (same 9 as the v1 quiz): accords it stands for
-    "Fresh roses": ["rose", "floral"],
-    "Christmas tree (Evergreen)": ["woody", "aromatic"],
-    "Air outside after summer rain": ["fresh", "aquatic", "green"],
-    "Freshly baked cinnamon rolls": ["warm spicy", "sweet"],
-    "Vanilla candle": ["vanilla", "sweet"],
-    "Freshly sliced ginger": ["fresh spicy"],
-    "Fresh peaches": ["fruity"],
-    "Clean laundry": ["musky", "powdery"],
-    "Orange peel": ["citrus"],
+WORD_TO_FAMILY = {w: f for f, ws in FAMILY_OF.items() for w in ws}
+
+GRIDS = {  # column prefix: option per family, in FAMILIES order
+    "smell": ["lemon", "rose", "cedarwood", "vanilla"],
+    "aroma": ["air_after_rain", "spring_garden", "cabin_wood_fire", "bakery"],
+    "perfume": ["bergamot_lemon", "rose_peony", "cedar_sandalwood", "vanilla_tonka"],
 }
-PERSON_SPREAD = 0.20   # sd of a person's ideal point around the persona centre (scent-space units)
-HIDDEN = 0.5           # weight of the hidden trait (sd units of the latent)
-CHOICE_TILT = 0.5      # how strongly people pick perfumes near their taste
-QUIZ_SIGNAL, QUIZ_STYLE, QUIZ_NOISE = 1.0, 0.6, 0.8   # answer = 3.5 + signal*z + style + noise
-STYLE_LENIENCY_CORR = 0.3                             # people generous in the quiz are generous in stars
-TEST_SHARE = 0.3       # share of PEOPLE held out (the app's new users have no ratings)
+ABOUT_YOU = {  # MADE UP shares
+    "age_range": {"Under 18": 0.03, "18-20": 0.35, "21-24": 0.37, "25-35": 0.15, "Over 35": 0.10},
+    "employment": {"Student": 0.70, "Professional": 0.22, "Other": 0.08},
+    "wear_frequency": {"Everyday": 0.45, "Special occasions": 0.45, "Never": 0.10},
+}
 
 
-def scent_space(products, top):
-    """3-D positions of real perfumes from PCA of their accord flags, plus accord positions
-    (the average position of perfumes carrying the accord)."""
-    A = products[[f"acc_{a}" for a in top]].to_numpy(float)
-    Ac = A - A.mean(0)
-    _, _, Vt = np.linalg.svd(Ac, full_matrices=False)
-    pos = Ac @ Vt[:3].T
-    acc_pos = {a: pos[A[:, j] == 1].mean(0) for j, a in enumerate(top)}
-    return pos, acc_pos
+def shares(tag_string):
+    """Share of a product's mapped accords/tags that fall in each family."""
+    words = [w for w in str(tag_string).split(";") if w in WORD_TO_FAMILY]
+    out = np.zeros(len(FAMILIES))
+    for w in words:
+        out[FAMILIES.index(WORD_TO_FAMILY[w])] += 1
+    return out / max(len(words), 1)
 
 
-def closeness(ideal, pos, tau):
-    d2 = ((ideal[:, None, :] - pos[None, :, :]) ** 2).sum(-1)
-    return np.exp(-d2 / (2 * tau ** 2))
+def load_real():
+    """Real Amazon ratings, both categories, with family shares."""
+    p = pd.read_csv(DATA / "amazon_clean.csv")
+    p = p.assign(category="perfume", product=p.brand + " " + p.perfume, tags=p.accords)
+    c = pd.read_csv(DATA / "amazon_candles.csv").assign(category="candle")
+    df = pd.concat([p, c], ignore_index=True)[["user_id", "parent_asin", "category", "product", "tags", "rating", "gender"]]
+    S = np.vstack(df.tags.map(shares))
+    df[FAMILIES] = S
+    return df[S.sum(1) > 0].reset_index(drop=True)
 
 
-def simulate(real, products, pos, acc_pos, n_people, taste, leniency_sd, quality, rng):
-    """One draw of people, choices and latent scores (before cutting into stars)."""
-    names = list(PERSONAS)
-    persona = rng.choice(len(names), n_people, p=[PERSONAS[n][1] for n in names])
-    centres = np.array([np.mean([acc_pos[a] for a in PERSONAS[n][0]], axis=0) for n in names])
-    ideal = centres[persona] + rng.normal(0, PERSON_SPREAD, (n_people, 3))
-    tau = pos.std(0).mean()
-    close = closeness(ideal, pos, tau)                       # people x perfumes
-    zc = (close - close.mean()) / close.std()
-    lenc = rng.normal(0, 1, n_people)
-    style = STYLE_LENIENCY_CORR * lenc + np.sqrt(1 - STYLE_LENIENCY_CORR ** 2) * rng.normal(0, 1, n_people)
-    hidden_pref, hidden_trait = rng.normal(0, 1, n_people), rng.normal(0, 1, len(products))
-    zq = ((products.fra_rating - products.fra_rating.mean()) / products.fra_rating.std()).to_numpy()
+def split_half_corr(df, rng, reps=20):
+    """Does a person's family taste in one random half of their ratings agree with the other half?
+    Taste per family = slope of (stars - person's half average) on the product's centered share.
+    Returns the average correlation over families and repetitions."""
+    X = df[FAMILIES].to_numpy() - df[FAMILIES].to_numpy().mean(0)
+    out = []
+    for _ in range(reps):
+        h = rng.random(len(df)) < 0.5
+        T = []
+        for half in (h, ~h):
+            g = df[half]
+            dev = g.rating - g.groupby("user_id").rating.transform("mean")
+            x = X[half]
+            num = pd.DataFrame(x * dev.to_numpy()[:, None]).groupby(g.user_id.to_numpy()).sum()
+            den = pd.DataFrame(x ** 2).groupby(g.user_id.to_numpy()).sum().clip(lower=1e-6)
+            T.append(num / den)
+        a, b = T[0].align(T[1], join="inner", axis=0)
+        out.append(np.nanmean([a[j].corr(b[j]) for j in range(len(FAMILIES))]))
+    return float(np.mean(out))
 
-    # who rates what: real per-person counts, real per-perfume popularity, tilted toward taste
-    counts = rng.choice(real.groupby("user_id").size().to_numpy(), n_people)
-    pop = products.n_amazon.to_numpy(float)
+
+def learn(real):
+    """Per-category numbers measured on real Amazon reviewers."""
+    out = {}
+    for cat, d in real.groupby("category"):
+        mean = d.groupby("user_id").rating.transform("mean")
+        dev = d.rating - mean
+        # family appeal: within-person star deviation explained by family shares (shares sum to 1)
+        appeal = np.linalg.lstsq(d[FAMILIES].to_numpy(), dev.to_numpy(), rcond=None)[0]
+        resid = dev - d[FAMILIES].to_numpy() @ appeal
+        n = d.groupby("user_id").size()
+        # product quality: two different people's star deviations on the same product share only
+        # the product's own effect, so their average product estimates its variance
+        dd = d.assign(dev=dev)[["parent_asin", "user_id", "dev"]]
+        pairs = dd.merge(dd, on="parent_asin")
+        pairs = pairs[pairs.user_id_x < pairs.user_id_y]
+        quality_sd = np.sqrt(max((pairs.dev_x * pairs.dev_y).mean(), 0.0))
+        # within-person noise variance (unbiased), then generosity = between-person variance minus its noise part
+        noise_var = (resid ** 2).sum() / (len(d) - len(n))
+        gen_var = max(d.groupby("user_id").rating.mean().var() - noise_var * (1 / n).mean(), 0.0)
+        out[cat] = dict(
+            star_shares=d.rating.value_counts(normalize=True).sort_index().to_numpy(),
+            appeal=appeal - appeal.mean(), noise_sd=np.sqrt(noise_var), gen_sd=np.sqrt(gen_var),
+            n_ratings=n.to_numpy(), quality_sd=quality_sd,
+            catalog=d.groupby("parent_asin").agg(product=("product", "first"), tags=("tags", "first"),
+                                                 weight=("rating", "size"),
+                                                 **{f: (f, "first") for f in FAMILIES}).reset_index(),
+        )
+        cl = out[cat]["catalog"]
+        cl["quality"] = np.random.default_rng(SEED + 1).normal(0, quality_sd, len(cl))
+    return out
+
+
+def gender_shift(real):
+    """Taste shift (in sd of person-level family share) for men's vs women's perfume buyers."""
+    p = real[real.category == "perfume"]
+    lean = p.groupby("user_id").gender.agg(lambda s: (s == "for men").mean() - (s == "for women").mean())
+    prof = p.groupby("user_id")[FAMILIES].mean()
+    men, women = prof[lean > 0.33], prof[lean < -0.33]
+    sd = prof.std()
+    shift = ((men.mean() - women.mean()) / sd).to_numpy()
+    shares_ = {"Female": (lean < -0.33).mean(), "Male": (lean > 0.33).mean(), "mixed": ((lean.abs() <= 0.33)).mean()}
+    return shift, shares_
+
+
+def to_stars(latent, star_shares):
+    """Cut a latent score into 1-5 so the star shares match the real ones."""
+    cuts = np.quantile(latent, np.cumsum(star_shares)[:-1])
+    return 1 + np.searchsorted(cuts, latent, side="right")
+
+
+def simulate_ratings(rng, people_z, people_gen_z, L, cat, strength, n_per_person):
+    """Ratings for one category. n_per_person: array, products per person."""
+    cat_L = L[cat]
+    catalog = cat_L["catalog"]
+    w = catalog.weight.to_numpy(float) / catalog.weight.sum()
+    S = catalog[FAMILIES].to_numpy()
+    Sc = S - S.mean(0)
     rows = []
-    for p in range(n_people):
-        w = pop * np.exp(CHOICE_TILT * zc[p]); w /= w.sum()
-        for j in rng.choice(len(products), min(counts[p], len(products)), replace=False, p=w):
-            rows.append((p, j))
-    p_idx, j_idx = np.array(rows).T
-    utility = quality * zq[j_idx] + taste * zc[p_idx, j_idx] + HIDDEN * hidden_pref[p_idx] * hidden_trait[j_idx]
-    latent = leniency_sd * lenc[p_idx] + utility + rng.normal(0, 1, len(p_idx))
-    return dict(persona=persona, ideal=ideal, lenc=lenc * leniency_sd, style=style, hidden_pref=hidden_pref,
-                p_idx=p_idx, j_idx=j_idx, utility=utility, latent=latent, tau=tau)
+    for i, n in enumerate(n_per_person):
+        idx = rng.choice(len(catalog), size=min(n, len(catalog)), replace=False, p=w)
+        rows.append(np.column_stack([np.full(len(idx), i), idx]))
+    rows = np.vstack(rows)
+    pi, ji = rows[:, 0], rows[:, 1]
+    latent = (cat_L["gen_sd"] * people_gen_z[pi] + S[ji] @ cat_L["appeal"] + catalog.quality.to_numpy()[ji]
+              + strength * np.einsum("ij,ij->i", people_z[pi], Sc[ji])
+              + rng.normal(0, cat_L["noise_sd"], len(pi)))
+    stars = to_stars(latent, cat_L["star_shares"])
+    return pi, ji, stars, latent
 
 
-def to_stars(latent, shares):
-    """Cut points so the share of each star equals the real share."""
-    cuts = np.quantile(latent, np.cumsum(shares)[:-1])
-    return 1 + np.searchsorted(cuts, latent), cuts
+def calibrate_strength(L, real, rng, pops=8):
+    """Strength at which simulated Amazon-like reviewers (same counts, same catalog, same noise)
+    show the real split-half taste agreement, pooled over both categories. Also returns the range
+    of strengths whose simulated agreement falls inside the 95% bootstrap interval of the real one."""
+    cats = list(L)
+    def pooled(dfs, reps):
+        return float(np.mean([split_half_corr(d, np.random.default_rng(SEED), reps) for d in dfs]))
+    real_dfs = [real[real.category == c] for c in cats]
+    t = pooled(real_dfs, 20)
+    boot = []
+    for b in range(100):
+        bd = []
+        for d in real_dfs:
+            ids = d.user_id.unique()
+            pick = rng.choice(ids, len(ids))
+            bd.append(pd.concat([d[d.user_id == u].assign(user_id=f"{u}_{k}") for k, u in enumerate(pick)]))
+        boot.append(pooled(bd, 2))
+    lo, hi = np.percentile(boot, [2.5, 97.5])
+    grid = np.round(np.arange(0, 1.61, 0.1), 2)
+    sims = {}
+    for s in grid:
+        vals = []
+        for _ in range(pops):
+            for cat in cats:
+                n = L[cat]["n_ratings"]
+                z, g = rng.normal(size=(len(n), len(FAMILIES))), rng.normal(size=len(n))
+                pi, ji, stars, _ = simulate_ratings(rng, z, g, L, cat, s, n)
+                d = pd.DataFrame(L[cat]["catalog"][FAMILIES].to_numpy()[ji], columns=FAMILIES)
+                d["user_id"], d["rating"] = pi, stars
+                vals.append(split_half_corr(d, np.random.default_rng(SEED), 4))
+        sims[float(s)] = float(np.mean(vals))
+    best = min(sims, key=lambda s: abs(sims[s] - t))
+    ok = [s for s, v in sims.items() if lo <= v <= hi]
+    return best, (t, lo, hi), sims, (min(ok), max(ok))
 
 
-def stats(sim, stars, products):
-    """The two numbers we calibrate on: spread of person averages, corr(stars, Fragrantica rating)."""
-    d = pd.DataFrame({"p": sim["p_idx"], "r": stars, "fra": products.fra_rating.to_numpy()[sim["j_idx"]]})
-    return d.groupby("p").r.mean().std(), d.r.corr(d.fra)
+def survey_ranks(rng, z):
+    """Rank 1 (favourite) .. 4 per grid, one rank per option, from taste + Gumbel noise."""
+    out = {}
+    for grid, options in GRIDS.items():
+        score = z + rng.gumbel(0, SURVEY_NOISE, z.shape)
+        ranks = (-score).argsort(1).argsort(1) + 1
+        for j, opt in enumerate(options):
+            out[f"{grid}_{opt}"] = ranks[:, j]
+    return pd.DataFrame(out)
+
+
+def build(level, strength, L, shift, gshares, log):
+    rng = np.random.default_rng(SEED)
+    n = N_PEOPLE
+    ids = np.array([f"SYN{i:05d}" for i in range(n)])
+    p_pnts = 0.05  # MADE UP
+    pf = gshares["Female"] + gshares["mixed"] / 2
+    gender = rng.choice(["Female", "Male", "Prefer not to say"], size=n,
+                        p=[pf * (1 - p_pnts), (1 - pf) * (1 - p_pnts), p_pnts])
+    sign = np.where(gender == "Male", 0.5, np.where(gender == "Female", -0.5, 0.0))
+    z = rng.normal(size=(n, len(FAMILIES))) + sign[:, None] * shift
+    gen_z = rng.normal(size=n)
+
+    survey = pd.DataFrame({"user_id": ids, "gender": gender})
+    for col, dist in ABOUT_YOU.items():
+        survey[col] = rng.choice(list(dist), size=n, p=list(dist.values()))
+    survey = pd.concat([survey, survey_ranks(rng, z)], axis=1)
+
+    test_people = rng.random(n) < TEST_SHARE
+    parts, explained = [], []
+    for cat in ["perfume", "candle"]:
+        pi, ji, stars, latent = simulate_ratings(rng, z, gen_z, L, cat, strength, np.full(n, PER_CATEGORY))
+        Sc = L[cat]["catalog"][FAMILIES].to_numpy() - L[cat]["catalog"][FAMILIES].to_numpy().mean(0)
+        taste_part = strength * np.einsum("ij,ij->i", z[pi], Sc[ji])
+        explained.append(f"  {cat:7s} taste explains {taste_part.var() / latent.var():.0%} of the hidden liking behind the stars")
+        cg = L[cat]["catalog"].iloc[ji].reset_index(drop=True)
+        parts.append(pd.DataFrame({
+            "user_id": ids[pi], "product_id": cg.parent_asin, "category": cat, "product": cg["product"],
+            "tags": cg.tags, **{f: cg[f].round(3) for f in FAMILIES}, "rating": stars,
+            "split": np.where(test_people[pi], "test", "train")}))
+    ratings = pd.concat(parts, ignore_index=True)
+    truth = pd.DataFrame({"user_id": ids, **{f"taste_{f}": z[:, j].round(4) for j, f in enumerate(FAMILIES)},
+                          "generosity": gen_z.round(4), "strength": strength})
+
+    survey.to_csv(DATA / f"synthetic_{level}_survey.csv", index=False)
+    ratings.to_csv(DATA / f"synthetic_{level}_ratings.csv", index=False)
+    truth.to_csv(DATA / f"synthetic_{level}_truth.csv", index=False)
+
+    log(f"\n[{level}] strength {strength} -> {n} people ({test_people.sum()} test), {len(ratings)} ratings")
+    for cat, d in ratings.groupby("category"):
+        log(f"  {cat:7s} stars 1-5: " + " ".join(f"{x:.0%}" for x in d.rating.value_counts(normalize=True).sort_index()))
+    for line in explained:
+        log(line)
+    # how well does each person's survey track their true taste? (diagnostic, uses the answer key)
+    fav = np.argmin(survey[[f"perfume_{o}" for o in GRIDS["perfume"]]].to_numpy(), 1)
+    log(f"  perfume-grid #1 = truly favourite family: {(fav == z.argmax(1)).mean():.0%} (chance 25%)")
+    agree = np.mean([np.corrcoef(survey[f"smell_{GRIDS['smell'][j]}"], survey[f"perfume_{GRIDS['perfume'][j]}"])[0, 1]
+                     for j in range(4)])
+    log(f"  smell-grid vs perfume-grid rank correlation, same family: {agree:.2f}")
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--people", type=int, default=1000)
-    ap.add_argument("--taste", type=float, default=1.0, help="MADE UP weight of scent taste (sd units)")
-    ap.add_argument("--seed", type=int, default=0)
-    args = ap.parse_args()
+    lines = []
+    def log(s=""):
+        print(s); lines.append(s)
+    log("SYNTHETIC data: fake survey takers. Demo and development only, NOT validation.")
+    real = load_real()
+    L = learn(real)
+    shift, gshares = gender_shift(real)
+    log(f"real Amazon ratings with a mapped family: {len(real)} ({real.user_id.nunique()} people)")
+    log("\nLEARNED from Amazon, per category:")
+    for cat, v in L.items():
+        log(f"  {cat:7s} stars 1-5 " + " ".join(f"{x:.0%}" for x in v["star_shares"])
+            + f" | generosity sd {v['gen_sd']:.2f} | product quality sd {v['quality_sd']:.2f}"
+            + f" | noise sd {v['noise_sd']:.2f} | products {len(v['catalog'])}")
+        log(f"          family appeal (stars, centred) " + ", ".join(f"{f} {a:+.2f}" for f, a in zip(FAMILIES, v["appeal"])))
+    log(f"  gender: perfume buyers mostly women's {gshares['Female']:.0%}, men's {gshares['Male']:.0%}, mixed {gshares['mixed']:.0%}")
+    log("  taste shift men vs women (sd): " + ", ".join(f"{f} {s:+.2f}" for f, s in zip(FAMILIES, shift)))
 
-    import sys; sys.path.insert(0, str(DATA.parent))
-    from shared.data import load_amazon
-    real, top = load_amazon()
-    products = real.drop_duplicates("parent_asin").reset_index(drop=True)
-    products["n_amazon"] = products.parent_asin.map(real.parent_asin.value_counts())
-    shares = real.rating.value_counts(normalize=True).sort_index().to_numpy()
-    target_sd, target_corr = real[real.split == "train"].groupby("user_id").rating.mean().std(), real.rating.corr(real.fra_rating)
-    pos, acc_pos = scent_space(products, top)
+    s_amz, (t, lo, hi), sims, (s_lo, s_hi) = calibrate_strength(L, real, np.random.default_rng(SEED))
+    log("\nTaste strength calibration (split-half taste agreement, both categories pooled):")
+    log(f"  real: {t:+.3f} (95% bootstrap interval {lo:+.3f} to {hi:+.3f})")
+    log("  simulated by strength: " + ", ".join(f"{s}: {v:+.3f}" for s, v in sims.items()))
+    log(f"  strengths consistent with the real interval: {s_lo} to {s_hi}")
+    log(f"  -> none = {s_lo}, amazon_max = {s_hi} (LEARNED; best single guess {s_amz}, too noisy to use); strong = {STRONG} (MADE UP)")
+    log(f"\nMADE UP: survey noise {SURVEY_NOISE}, {PER_CATEGORY} products per category per person, "
+        f"independent family tastes, about-you shares {ABOUT_YOU}")
 
-    # CALIBRATED: leniency spread and Fragrantica-quality weight, by grid search on the real targets
-    best = None
-    for len_sd in np.arange(0.4, 2.01, 0.1):
-        for q in [0.0, 0.05, 0.1, 0.15, 0.2, 0.3]:
-            sim = simulate(real, products, pos, acc_pos, 400, args.taste, len_sd, q, np.random.default_rng(99))
-            sd, corr = stats(sim, to_stars(sim["latent"], shares)[0], products)
-            loss = ((sd - target_sd) / target_sd) ** 2 + ((corr - target_corr) / 0.05) ** 2
-            if best is None or loss < best[0]:
-                best = (loss, len_sd, q)
-    _, len_sd, q = best
-
-    rng = np.random.default_rng(args.seed)
-    sim = simulate(real, products, pos, acc_pos, args.people, args.taste, len_sd, q, rng)
-    stars, cuts = to_stars(sim["latent"], shares)
-    uid = np.array([f"SYN{p:05d}" for p in range(args.people)])
-    test_people = rng.random(args.people) < TEST_SHARE
-
-    cols = ["parent_asin", "brand", "perfume", "gender", "fra_rating", "fra_count", "accords"]
-    ratings = products.loc[sim["j_idx"], cols].reset_index(drop=True)
-    ratings.insert(0, "user_id", uid[sim["p_idx"]])
-    ratings.insert(2, "split", np.where(test_people[sim["p_idx"]], "test", "train"))
-    ratings.insert(3, "rating", stars)
-    ratings.to_csv(DATA / "synthetic_ratings.csv", index=False)
-
-    # quiz answers
-    names = list(PERSONAS)
-    item_pos = np.array([np.mean([acc_pos[a] for a in acc], axis=0) for acc in QUIZ.values()])
-    aff = closeness(sim["ideal"], item_pos, sim["tau"])
-    z = (aff - aff.mean(0)) / aff.std(0)
-    ans = 3.5 + QUIZ_SIGNAL * z + QUIZ_STYLE * sim["style"][:, None] + rng.normal(0, QUIZ_NOISE, z.shape)
-    quiz = pd.DataFrame(np.clip(np.rint(ans), 1, 6).astype(int), columns=list(QUIZ))
-    quiz.insert(0, "user_id", uid)
-    quiz.to_csv(DATA / "synthetic_quiz.csv", index=False)
-
-    truth = pd.DataFrame({"user_id": uid, "persona": [names[i] for i in sim["persona"]],
-                          "ideal_1": sim["ideal"][:, 0], "ideal_2": sim["ideal"][:, 1], "ideal_3": sim["ideal"][:, 2],
-                          "leniency": sim["lenc"], "answer_style": sim["style"], "hidden_pref": sim["hidden_pref"]})
-    truth.round(4).to_csv(DATA / "synthetic_truth_people.csv", index=False)
-    pd.DataFrame({"user_id": ratings.user_id, "parent_asin": ratings.parent_asin,
-                  "true_utility": sim["utility"].round(4)}).to_csv(DATA / "synthetic_truth_ratings.csv", index=False)
-
-    sd, corr = stats(sim, stars, products)
-    comp = {"leniency (person)": len_sd ** 2, "quality (Fragrantica rating)": q ** 2,
-            "scent taste": args.taste ** 2, "hidden trait": HIDDEN ** 2, "noise": 1.0}
-    tot = sum(comp.values())
-    print("SYNTHETIC data written: data/synthetic_ratings.csv, synthetic_quiz.csv, synthetic_truth_*.csv")
-    print(f"{args.people} people ({test_people.sum()} test), {len(ratings):,} ratings of {ratings.parent_asin.nunique():,} real perfumes, seed {args.seed}")
-    print("\nCALIBRATED on real Amazon ratings:")
-    print(f"  star shares 1-5 (real = synthetic by construction): {np.round(shares, 3).tolist()}")
-    print(f"  ratings per person and perfume popularity: resampled from the real data")
-    print(f"  leniency sd {len_sd:.1f} -> sd of person averages {sd:.2f} (real {target_sd:.2f})")
-    print(f"  quality weight {q:.2f} -> corr(stars, Fragrantica rating) {corr:.3f} (real {target_corr:.3f})")
-    print(f"  scent space: PCA of real accords; persona centres from real perfumes with the anchor accords")
-    print("\nMADE UP:")
-    print(f"  taste weight {args.taste}, hidden-trait weight {HIDDEN}, person spread {PERSON_SPREAD}, choice tilt {CHOICE_TILT}")
-    print(f"  personas and shares: " + ", ".join(f"{n} {PERSONAS[n][1]:.0%}" for n in names))
-    print(f"  quiz: answer = 3.5 + {QUIZ_SIGNAL} x closeness + {QUIZ_STYLE} x style + noise sd {QUIZ_NOISE}, rounded to 1-6")
-    print("\nShare of the latent score's variance from each part (before cutting into stars):")
-    for k, v in comp.items():
-        print(f"  {k:30s} {v / tot:.0%}")
+    for level, s in [("none", s_lo), ("amazon_max", s_hi), ("strong", STRONG)]:
+        build(level, s, L, shift, gshares, log)
+    (DATA / "synthetic_build_output.txt").write_text("\n".join(lines) + "\n")
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

@@ -1,0 +1,71 @@
+SYNTHETIC DATA (none): fake survey takers. Demo and development only, NOT validation.
+
+=== 1. Data ===
+source: data/synthetic_none_*.csv (build_synthetic.py); real products from Amazon
+20,000 ratings, one row per (person, product); 1000 people, 3,493 products (50% perfume rows, rest candles)
+outcome: rating, 1-5 stars  <- OUTCOME
+inputs (40): survey answers (12 rank points, 4 family preferences), about-you answers,
+        product family shares and category, preference x share matches
+
+=== 2. Split ===
+30% of PEOPLE held out (seed 0): 690 train people / 310 test people (13,800 / 6,200 ratings). Test people are new users: only their survey is known.
+
+=== 3. Fit (ridge, penalty chosen by 5-fold CV grouped by person) ===
+penalty 1e+03; training R^2 0.024, adjusted 0.021
+biggest effects (stars per 1 sd of the input):
+candle                     -0.137
+q_smell_vanilla            -0.035
+q_perfume_bergamot_lemon   -0.028
+q_perfume_vanilla_tonka     0.026
+match_sweet                -0.023
+age_range=25-35            -0.020
+match_fresh                 0.018
+age_range=18-20             0.017
+read: match_<family> > 0 means people who rank a family high on the survey rate products of
+that family higher. 'candle' < 0: candles get fewer stars than perfumes overall.
+
+=== 4. Test people ===
+(a) predicting stars:
+                                          MAE (stars)    R^2
+baseline: overall average                       1.062 -0.000
+baseline: product's average (best-rated)        1.090 -0.038
+model without survey grids                      1.070  0.020
+model with survey                               1.069  0.016
+(b) ranking each test person's 20 held-out products (what the app does):
+                              top_is_best  top_liked  spearman
+baseline: best-rated product        0.548      0.739     0.085
+model without survey grids          0.556      0.756     0.134
+model with survey                   0.540      0.746     0.139
+people scored: 308
+  top_is_best: model with survey minus best-rated baseline -0.007 (95% CI -0.072 to +0.058)
+  top_liked: model with survey minus best-rated baseline +0.007 (95% CI -0.053 to +0.068)
+  spearman: model with survey minus best-rated baseline +0.054 (95% CI +0.027 to +0.081)
+
+=== 5. Decision: a new user's top 3 products ===
+new input: woman, 18-20, ranks lemon / air after rain / bergamot first (fresh), cedar last
+  top 3 perfumes:
+    davidoff cool-water                                          predicted 4.17 stars  (aromatic;green;marine;fresh spicy;lavender)
+    ralph-lauren polo-blue                                       predicted 4.17 stars  (ozonic;aquatic;aromatic;fresh spicy;green)
+    prada luna-rossa                                             predicted 4.17 stars  (aromatic;lavender;green;fresh spicy;citrus)
+  top 3 candles:
+    Decorlife 22 oz Scented Candles, Large Beach Walk Candle Jar predicted 3.89 stars  (aquatic)
+    Lavender Chamomile Scented 13 Ounce Mason Jar Candle by Our  predicted 3.89 stars  (aromatic)
+    Root Candles 9941269 Seeking Balance Small Spa Candle, 6.5-O predicted 3.89 stars  (aromatic)
+
+=== 6. Value per month (top pick liked), best-rated baseline vs model ===
+  ASSUMPTIONS ARE MADE UP:
+    quiz users per month = 5000
+    products shown per user = 3
+    P(purchase | shown product is liked) = 0.05
+    P(purchase | not liked) = 0.005
+    commission per purchase ($) = 8.0
+                                                    products shown  liked products shown  purchases  commission ($)
+Baseline (best-rated)                                      15000.0               11085.0      573.8          4590.6
+Regression with survey                                     15000.0               11190.0      578.6          4628.4
+Regression with survey minus Baseline (best-rated)             0.0                 105.0        4.8            37.8
+
+=== 7. Sanity check: shuffled outcome ===
+          top_is_best  top_liked  spearman
+baseline        0.548      0.739     0.085
+shuffled        0.533      0.687     0.005
+(a model fit to shuffled stars should do no better than the baseline)

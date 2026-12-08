@@ -1,0 +1,1001 @@
+user_id,gender,age_range,employment,wear_frequency,smell_lemon,smell_rose,smell_cedarwood,smell_vanilla,aroma_air_after_rain,aroma_spring_garden,aroma_cabin_wood_fire,aroma_bakery,perfume_bergamot_lemon,perfume_rose_peony,perfume_cedar_sandalwood,perfume_vanilla_tonka
+SYN00000,Male,Over 35,Professional,Special occasions,4,2,1,3,3,4,1,2,1,3,2,4
+SYN00001,Female,25-35,Professional,Everyday,3,4,2,1,4,3,2,1,4,3,1,2
+SYN00002,Female,Over 35,Student,Everyday,4,1,3,2,3,1,4,2,3,1,4,2
+SYN00003,Female,21-24,Student,Everyday,2,1,4,3,3,1,4,2,3,1,4,2
+SYN00004,Male,18-20,Professional,Special occasions,2,3,1,4,2,4,1,3,2,3,1,4
+SYN00005,Male,25-35,Other,Everyday,1,4,3,2,1,4,2,3,2,4,1,3
+SYN00006,Male,25-35,Student,Special occasions,2,3,1,4,2,1,3,4,3,1,2,4
+SYN00007,Male,21-24,Student,Everyday,3,2,1,4,2,4,1,3,2,4,1,3
+SYN00008,Female,Over 35,Student,Special occasions,2,3,4,1,4,1,3,2,4,2,3,1
+SYN00009,Male,21-24,Student,Everyday,1,4,3,2,3,4,2,1,3,4,1,2
+SYN00010,Male,21-24,Student,Everyday,2,3,1,4,2,3,1,4,1,3,2,4
+SYN00011,Female,25-35,Professional,Special occasions,2,3,4,1,1,2,4,3,4,1,3,2
+SYN00012,Male,18-20,Professional,Everyday,1,4,2,3,1,4,3,2,1,4,2,3
+SYN00013,Female,Over 35,Student,Everyday,4,2,3,1,4,2,3,1,4,1,2,3
+SYN00014,Male,Over 35,Student,Everyday,3,4,2,1,1,4,3,2,2,3,1,4
+SYN00015,Female,21-24,Professional,Everyday,4,3,2,1,3,4,2,1,3,4,1,2
+SYN00016,Male,Over 35,Student,Special occasions,2,4,1,3,3,4,1,2,2,4,1,3
+SYN00017,Female,18-20,Student,Everyday,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00018,Female,21-24,Professional,Everyday,4,2,1,3,4,2,1,3,4,2,1,3
+SYN00019,Female,25-35,Student,Special occasions,4,2,1,3,4,2,1,3,4,1,3,2
+SYN00020,Female,18-20,Professional,Everyday,4,1,3,2,3,1,4,2,3,1,4,2
+SYN00021,Female,18-20,Student,Special occasions,3,2,4,1,3,2,4,1,3,2,4,1
+SYN00022,Male,Under 18,Student,Never,3,4,1,2,2,3,1,4,1,4,2,3
+SYN00023,Male,18-20,Student,Everyday,1,3,2,4,2,3,1,4,1,3,2,4
+SYN00024,Male,21-24,Student,Special occasions,1,4,2,3,2,4,1,3,2,3,1,4
+SYN00025,Female,21-24,Student,Special occasions,4,1,3,2,4,1,3,2,4,1,3,2
+SYN00026,Prefer not to say,18-20,Student,Never,3,2,1,4,4,1,2,3,4,1,2,3
+SYN00027,Prefer not to say,21-24,Other,Special occasions,3,1,2,4,3,2,1,4,4,3,1,2
+SYN00028,Male,18-20,Student,Special occasions,4,2,1,3,2,1,3,4,2,3,1,4
+SYN00029,Male,25-35,Professional,Special occasions,3,1,2,4,2,3,1,4,3,1,2,4
+SYN00030,Male,21-24,Student,Everyday,1,4,2,3,3,1,2,4,2,3,1,4
+SYN00031,Female,Over 35,Professional,Everyday,3,1,4,2,4,1,3,2,3,1,4,2
+SYN00032,Female,21-24,Student,Everyday,4,3,2,1,4,2,3,1,3,4,2,1
+SYN00033,Male,18-20,Student,Everyday,1,3,2,4,1,2,3,4,1,3,2,4
+SYN00034,Female,21-24,Student,Special occasions,3,1,4,2,4,1,3,2,4,1,3,2
+SYN00035,Female,21-24,Student,Everyday,4,1,2,3,3,1,4,2,2,3,4,1
+SYN00036,Female,21-24,Student,Special occasions,3,4,1,2,3,4,2,1,4,3,2,1
+SYN00037,Male,18-20,Student,Everyday,1,4,2,3,1,4,2,3,2,4,1,3
+SYN00038,Male,18-20,Student,Everyday,2,4,1,3,2,3,1,4,2,4,1,3
+SYN00039,Female,21-24,Other,Everyday,2,4,3,1,3,1,2,4,3,2,4,1
+SYN00040,Female,18-20,Professional,Everyday,4,1,3,2,2,1,4,3,2,3,1,4
+SYN00041,Female,18-20,Student,Everyday,3,4,2,1,4,3,2,1,4,3,2,1
+SYN00042,Female,21-24,Student,Everyday,4,2,3,1,3,4,2,1,4,2,3,1
+SYN00043,Female,Over 35,Student,Never,1,3,2,4,3,1,2,4,4,3,1,2
+SYN00044,Female,18-20,Student,Special occasions,4,1,3,2,4,1,3,2,4,1,3,2
+SYN00045,Male,25-35,Student,Special occasions,3,2,1,4,4,1,2,3,3,2,1,4
+SYN00046,Female,21-24,Student,Everyday,2,3,4,1,4,3,1,2,3,1,4,2
+SYN00047,Male,21-24,Student,Everyday,3,4,1,2,3,4,1,2,2,4,1,3
+SYN00048,Female,21-24,Student,Everyday,3,2,4,1,1,3,4,2,1,3,4,2
+SYN00049,Male,21-24,Professional,Special occasions,3,2,1,4,1,4,2,3,1,3,2,4
+SYN00050,Male,25-35,Student,Never,1,3,2,4,2,3,1,4,1,3,2,4
+SYN00051,Female,21-24,Professional,Everyday,4,2,1,3,4,2,1,3,4,3,1,2
+SYN00052,Male,21-24,Student,Special occasions,1,4,3,2,1,4,3,2,1,4,3,2
+SYN00053,Female,18-20,Student,Everyday,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00054,Female,18-20,Student,Special occasions,4,1,3,2,4,3,2,1,4,2,3,1
+SYN00055,Female,18-20,Student,Special occasions,2,1,4,3,3,1,2,4,2,1,3,4
+SYN00056,Female,25-35,Student,Special occasions,2,1,3,4,2,1,3,4,3,1,4,2
+SYN00057,Male,25-35,Professional,Special occasions,3,4,1,2,2,3,1,4,2,4,1,3
+SYN00058,Female,Under 18,Professional,Everyday,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00059,Female,21-24,Student,Special occasions,4,3,2,1,4,1,3,2,2,4,3,1
+SYN00060,Female,18-20,Professional,Special occasions,1,2,4,3,2,1,3,4,3,1,4,2
+SYN00061,Female,21-24,Student,Special occasions,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00062,Female,18-20,Professional,Special occasions,4,3,2,1,4,2,3,1,4,1,2,3
+SYN00063,Female,21-24,Student,Special occasions,1,2,4,3,3,4,2,1,3,4,1,2
+SYN00064,Female,21-24,Professional,Never,4,3,2,1,4,3,2,1,4,1,2,3
+SYN00065,Male,25-35,Student,Never,2,4,3,1,1,4,2,3,3,1,4,2
+SYN00066,Female,21-24,Student,Everyday,4,3,1,2,4,3,2,1,4,3,1,2
+SYN00067,Male,21-24,Professional,Everyday,3,4,1,2,4,3,1,2,3,4,1,2
+SYN00068,Female,Over 35,Student,Everyday,4,1,3,2,4,1,3,2,4,1,3,2
+SYN00069,Female,21-24,Other,Everyday,4,1,2,3,4,2,1,3,4,2,1,3
+SYN00070,Male,18-20,Student,Special occasions,3,2,1,4,1,2,4,3,2,1,3,4
+SYN00071,Male,18-20,Other,Never,1,4,2,3,1,4,2,3,1,4,3,2
+SYN00072,Female,21-24,Professional,Everyday,1,4,3,2,4,2,1,3,4,3,2,1
+SYN00073,Prefer not to say,18-20,Student,Everyday,3,2,1,4,3,2,1,4,4,2,1,3
+SYN00074,Female,Over 35,Other,Everyday,4,1,3,2,4,1,3,2,3,1,4,2
+SYN00075,Female,21-24,Professional,Everyday,2,4,3,1,3,4,2,1,3,1,2,4
+SYN00076,Male,21-24,Student,Special occasions,2,4,3,1,1,2,3,4,1,4,2,3
+SYN00077,Prefer not to say,18-20,Student,Everyday,4,3,1,2,1,4,2,3,4,3,2,1
+SYN00078,Male,18-20,Professional,Special occasions,4,2,1,3,2,3,1,4,3,1,2,4
+SYN00079,Female,18-20,Student,Special occasions,4,1,3,2,3,1,4,2,3,1,4,2
+SYN00080,Male,Over 35,Student,Special occasions,1,3,2,4,1,2,3,4,1,4,2,3
+SYN00081,Female,21-24,Student,Everyday,4,2,3,1,4,2,3,1,4,1,3,2
+SYN00082,Female,21-24,Professional,Special occasions,4,2,1,3,4,1,2,3,4,1,3,2
+SYN00083,Male,21-24,Student,Never,2,4,3,1,1,4,3,2,2,3,1,4
+SYN00084,Female,18-20,Student,Everyday,3,2,4,1,4,2,3,1,4,2,3,1
+SYN00085,Male,21-24,Student,Never,2,3,1,4,2,4,1,3,2,3,1,4
+SYN00086,Male,18-20,Student,Everyday,1,3,2,4,1,2,3,4,2,3,1,4
+SYN00087,Male,18-20,Student,Everyday,3,2,1,4,2,3,1,4,3,2,1,4
+SYN00088,Female,21-24,Other,Everyday,3,2,4,1,3,1,4,2,3,2,4,1
+SYN00089,Male,Over 35,Student,Everyday,1,4,2,3,3,4,1,2,1,4,2,3
+SYN00090,Male,18-20,Student,Special occasions,2,1,3,4,4,1,3,2,2,1,3,4
+SYN00091,Prefer not to say,18-20,Student,Everyday,4,3,2,1,1,3,2,4,2,4,1,3
+SYN00092,Female,21-24,Student,Everyday,1,4,3,2,4,1,3,2,3,2,4,1
+SYN00093,Male,18-20,Student,Everyday,2,4,3,1,2,4,3,1,2,4,1,3
+SYN00094,Prefer not to say,18-20,Other,Special occasions,1,4,3,2,1,3,2,4,1,3,2,4
+SYN00095,Prefer not to say,18-20,Professional,Special occasions,1,4,3,2,2,4,1,3,1,4,3,2
+SYN00096,Female,25-35,Student,Special occasions,2,3,4,1,2,1,4,3,3,2,4,1
+SYN00097,Prefer not to say,Over 35,Student,Everyday,1,4,3,2,4,2,3,1,4,3,2,1
+SYN00098,Male,18-20,Professional,Special occasions,3,4,1,2,1,3,4,2,1,4,3,2
+SYN00099,Male,18-20,Student,Everyday,1,3,2,4,1,3,2,4,3,2,1,4
+SYN00100,Female,25-35,Student,Everyday,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00101,Female,18-20,Student,Special occasions,4,1,2,3,4,1,2,3,4,3,1,2
+SYN00102,Male,21-24,Student,Special occasions,2,3,1,4,2,3,1,4,2,3,1,4
+SYN00103,Male,21-24,Student,Special occasions,2,4,1,3,3,4,1,2,1,4,2,3
+SYN00104,Female,21-24,Professional,Special occasions,4,3,2,1,4,3,2,1,4,3,2,1
+SYN00105,Female,21-24,Student,Special occasions,4,1,2,3,4,1,2,3,2,1,4,3
+SYN00106,Female,18-20,Student,Never,4,1,3,2,3,1,2,4,4,1,3,2
+SYN00107,Male,18-20,Student,Special occasions,2,3,1,4,1,4,3,2,1,3,2,4
+SYN00108,Female,21-24,Student,Special occasions,3,1,4,2,3,1,4,2,4,1,2,3
+SYN00109,Male,Over 35,Student,Everyday,2,3,1,4,2,3,1,4,3,2,1,4
+SYN00110,Male,21-24,Student,Special occasions,2,4,1,3,3,4,2,1,2,4,1,3
+SYN00111,Female,21-24,Student,Special occasions,4,2,3,1,4,1,3,2,4,2,3,1
+SYN00112,Male,25-35,Student,Special occasions,2,1,3,4,1,3,4,2,3,1,4,2
+SYN00113,Female,18-20,Student,Special occasions,3,2,4,1,1,2,4,3,3,2,4,1
+SYN00114,Male,21-24,Student,Everyday,2,1,4,3,1,2,3,4,1,2,4,3
+SYN00115,Female,18-20,Student,Everyday,4,2,3,1,3,2,4,1,4,3,2,1
+SYN00116,Male,21-24,Student,Special occasions,1,4,2,3,1,4,3,2,1,3,2,4
+SYN00117,Female,21-24,Student,Special occasions,4,2,3,1,4,2,3,1,3,4,2,1
+SYN00118,Male,18-20,Student,Special occasions,4,2,3,1,4,3,2,1,4,1,3,2
+SYN00119,Female,21-24,Student,Special occasions,2,1,4,3,3,1,4,2,3,1,4,2
+SYN00120,Female,18-20,Student,Special occasions,4,1,3,2,3,1,2,4,4,1,3,2
+SYN00121,Female,18-20,Other,Never,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00122,Prefer not to say,21-24,Student,Everyday,3,4,2,1,3,4,1,2,1,4,3,2
+SYN00123,Female,Over 35,Student,Special occasions,3,2,4,1,3,1,4,2,4,1,2,3
+SYN00124,Female,21-24,Student,Special occasions,4,2,3,1,3,2,4,1,4,1,3,2
+SYN00125,Female,18-20,Professional,Everyday,3,1,4,2,2,3,4,1,4,1,2,3
+SYN00126,Male,21-24,Professional,Everyday,2,3,1,4,1,4,2,3,3,4,2,1
+SYN00127,Female,25-35,Student,Everyday,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00128,Female,18-20,Professional,Everyday,3,1,4,2,4,1,3,2,4,1,2,3
+SYN00129,Female,18-20,Professional,Everyday,3,1,4,2,4,1,3,2,3,1,4,2
+SYN00130,Female,25-35,Student,Everyday,3,2,4,1,4,3,2,1,1,4,3,2
+SYN00131,Female,21-24,Professional,Special occasions,2,1,4,3,3,2,4,1,4,1,3,2
+SYN00132,Male,21-24,Student,Special occasions,3,2,1,4,2,3,1,4,4,3,1,2
+SYN00133,Female,Over 35,Student,Everyday,2,3,4,1,4,1,2,3,2,3,1,4
+SYN00134,Female,21-24,Student,Never,3,1,4,2,1,3,4,2,3,2,4,1
+SYN00135,Female,18-20,Student,Special occasions,3,2,4,1,3,1,4,2,4,2,3,1
+SYN00136,Male,Over 35,Student,Everyday,1,3,2,4,1,3,2,4,2,3,1,4
+SYN00137,Male,Over 35,Student,Special occasions,2,3,1,4,2,4,1,3,3,4,1,2
+SYN00138,Prefer not to say,18-20,Student,Everyday,2,1,3,4,1,3,2,4,2,3,1,4
+SYN00139,Female,21-24,Student,Everyday,4,1,3,2,3,1,4,2,3,1,4,2
+SYN00140,Female,18-20,Other,Special occasions,1,3,4,2,4,1,3,2,2,1,4,3
+SYN00141,Female,18-20,Professional,Special occasions,3,1,4,2,3,2,4,1,4,1,3,2
+SYN00142,Male,21-24,Student,Everyday,1,4,3,2,1,4,3,2,1,4,2,3
+SYN00143,Female,Under 18,Student,Everyday,4,2,3,1,4,3,1,2,4,3,1,2
+SYN00144,Female,21-24,Student,Special occasions,3,2,4,1,4,2,3,1,3,2,4,1
+SYN00145,Male,Over 35,Student,Special occasions,3,4,2,1,3,4,1,2,3,4,2,1
+SYN00146,Female,21-24,Student,Everyday,4,2,3,1,4,1,3,2,4,1,3,2
+SYN00147,Male,18-20,Professional,Everyday,2,4,1,3,2,3,1,4,2,3,1,4
+SYN00148,Female,Over 35,Professional,Special occasions,4,1,3,2,2,1,4,3,4,1,3,2
+SYN00149,Male,18-20,Student,Special occasions,3,2,1,4,1,3,4,2,2,1,3,4
+SYN00150,Female,18-20,Professional,Special occasions,3,1,4,2,4,1,3,2,3,2,4,1
+SYN00151,Female,18-20,Professional,Everyday,4,2,3,1,4,3,2,1,4,3,2,1
+SYN00152,Female,21-24,Student,Everyday,3,2,4,1,4,2,3,1,4,2,3,1
+SYN00153,Male,18-20,Professional,Special occasions,3,4,1,2,3,2,1,4,4,3,1,2
+SYN00154,Female,18-20,Student,Special occasions,1,2,3,4,2,4,1,3,3,1,2,4
+SYN00155,Male,21-24,Student,Special occasions,3,4,2,1,2,4,1,3,3,4,2,1
+SYN00156,Male,18-20,Student,Special occasions,1,4,2,3,1,4,2,3,1,4,3,2
+SYN00157,Female,21-24,Other,Never,4,1,3,2,4,1,3,2,4,1,2,3
+SYN00158,Male,18-20,Student,Special occasions,4,1,3,2,4,2,3,1,4,1,3,2
+SYN00159,Female,25-35,Student,Everyday,4,2,1,3,4,2,1,3,4,2,1,3
+SYN00160,Female,21-24,Student,Everyday,2,3,4,1,4,2,3,1,3,2,4,1
+SYN00161,Female,21-24,Student,Special occasions,3,1,2,4,4,1,2,3,4,1,2,3
+SYN00162,Female,21-24,Student,Special occasions,4,2,3,1,3,4,2,1,4,1,3,2
+SYN00163,Prefer not to say,25-35,Student,Never,3,4,1,2,3,4,1,2,2,3,4,1
+SYN00164,Male,Over 35,Student,Never,1,2,3,4,1,4,2,3,2,4,1,3
+SYN00165,Female,18-20,Student,Everyday,2,3,4,1,3,2,4,1,4,2,3,1
+SYN00166,Female,21-24,Student,Special occasions,1,3,4,2,1,3,4,2,1,3,4,2
+SYN00167,Male,21-24,Student,Never,4,2,3,1,2,4,3,1,2,3,4,1
+SYN00168,Male,18-20,Student,Everyday,2,1,3,4,2,1,3,4,2,1,3,4
+SYN00169,Female,21-24,Student,Never,4,1,2,3,4,1,2,3,4,1,2,3
+SYN00170,Female,21-24,Student,Everyday,4,3,2,1,4,2,3,1,4,3,2,1
+SYN00171,Prefer not to say,25-35,Student,Everyday,3,2,4,1,3,2,1,4,1,3,2,4
+SYN00172,Female,25-35,Professional,Everyday,2,1,3,4,2,1,3,4,2,1,4,3
+SYN00173,Female,Over 35,Professional,Never,4,1,3,2,4,1,2,3,4,2,1,3
+SYN00174,Male,25-35,Student,Everyday,1,4,2,3,2,1,4,3,1,4,3,2
+SYN00175,Male,25-35,Student,Everyday,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00176,Male,18-20,Student,Special occasions,3,4,1,2,3,4,2,1,3,4,1,2
+SYN00177,Prefer not to say,18-20,Student,Never,4,1,3,2,3,1,4,2,4,1,3,2
+SYN00178,Male,18-20,Student,Special occasions,1,2,4,3,1,3,4,2,1,2,4,3
+SYN00179,Male,18-20,Student,Special occasions,1,4,2,3,1,4,3,2,1,4,3,2
+SYN00180,Male,25-35,Student,Everyday,2,4,1,3,1,4,2,3,3,1,2,4
+SYN00181,Female,18-20,Student,Special occasions,4,1,3,2,4,2,3,1,4,1,3,2
+SYN00182,Female,21-24,Student,Everyday,3,1,2,4,3,1,2,4,3,1,2,4
+SYN00183,Male,18-20,Other,Everyday,2,4,3,1,1,4,2,3,1,4,2,3
+SYN00184,Male,18-20,Professional,Everyday,3,2,1,4,2,3,1,4,2,4,1,3
+SYN00185,Female,25-35,Student,Special occasions,3,1,2,4,4,1,3,2,4,1,2,3
+SYN00186,Female,21-24,Student,Everyday,4,1,3,2,2,1,4,3,4,1,3,2
+SYN00187,Male,18-20,Professional,Special occasions,1,2,4,3,1,4,3,2,1,4,2,3
+SYN00188,Female,Over 35,Other,Special occasions,2,4,3,1,2,4,3,1,2,4,3,1
+SYN00189,Female,21-24,Professional,Everyday,4,2,3,1,4,2,3,1,4,1,3,2
+SYN00190,Female,21-24,Other,Special occasions,4,1,3,2,4,1,2,3,4,1,2,3
+SYN00191,Female,Under 18,Student,Everyday,4,3,1,2,4,1,3,2,3,1,4,2
+SYN00192,Female,Under 18,Professional,Special occasions,4,2,3,1,3,2,4,1,4,1,3,2
+SYN00193,Female,18-20,Student,Everyday,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00194,Prefer not to say,21-24,Student,Never,2,3,4,1,2,3,4,1,2,3,4,1
+SYN00195,Female,21-24,Professional,Everyday,3,1,2,4,3,1,2,4,3,1,4,2
+SYN00196,Female,21-24,Student,Never,3,2,4,1,3,2,4,1,3,2,4,1
+SYN00197,Male,25-35,Student,Everyday,3,4,1,2,4,1,2,3,1,2,4,3
+SYN00198,Prefer not to say,18-20,Student,Everyday,3,1,2,4,4,2,1,3,2,3,1,4
+SYN00199,Female,21-24,Student,Everyday,2,1,3,4,3,1,4,2,2,1,3,4
+SYN00200,Female,25-35,Professional,Special occasions,2,3,4,1,1,3,4,2,3,2,4,1
+SYN00201,Female,18-20,Professional,Everyday,4,2,3,1,2,1,4,3,4,2,3,1
+SYN00202,Male,21-24,Student,Special occasions,1,3,2,4,2,3,1,4,2,3,1,4
+SYN00203,Female,18-20,Professional,Everyday,1,3,4,2,3,2,4,1,3,1,4,2
+SYN00204,Female,Over 35,Professional,Special occasions,3,2,4,1,2,3,4,1,3,2,4,1
+SYN00205,Male,18-20,Student,Everyday,1,2,3,4,1,3,4,2,1,2,3,4
+SYN00206,Prefer not to say,18-20,Professional,Special occasions,3,1,4,2,3,1,4,2,4,1,2,3
+SYN00207,Female,18-20,Student,Special occasions,2,1,3,4,2,1,4,3,2,1,4,3
+SYN00208,Female,21-24,Student,Special occasions,4,1,2,3,4,1,2,3,4,1,2,3
+SYN00209,Male,25-35,Student,Special occasions,1,3,2,4,2,1,3,4,1,3,2,4
+SYN00210,Female,18-20,Student,Everyday,3,1,4,2,4,1,3,2,3,2,4,1
+SYN00211,Female,21-24,Other,Special occasions,3,1,2,4,1,2,4,3,1,2,4,3
+SYN00212,Female,25-35,Student,Everyday,4,2,3,1,4,1,3,2,4,1,3,2
+SYN00213,Male,18-20,Student,Never,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00214,Female,25-35,Professional,Special occasions,3,1,4,2,3,2,4,1,3,2,4,1
+SYN00215,Female,18-20,Student,Everyday,2,1,3,4,2,1,3,4,1,2,3,4
+SYN00216,Male,18-20,Professional,Special occasions,2,4,3,1,1,4,3,2,1,3,2,4
+SYN00217,Female,25-35,Professional,Special occasions,3,2,4,1,4,2,3,1,4,2,3,1
+SYN00218,Male,18-20,Student,Everyday,1,2,3,4,2,4,1,3,4,3,1,2
+SYN00219,Male,18-20,Professional,Never,2,4,1,3,2,4,1,3,2,3,1,4
+SYN00220,Male,21-24,Professional,Everyday,4,3,2,1,4,1,2,3,2,3,1,4
+SYN00221,Female,21-24,Student,Special occasions,4,2,3,1,4,1,3,2,3,1,4,2
+SYN00222,Female,18-20,Professional,Everyday,4,3,2,1,4,1,2,3,4,2,1,3
+SYN00223,Female,Under 18,Student,Everyday,4,1,3,2,4,1,3,2,4,1,3,2
+SYN00224,Male,Under 18,Student,Everyday,1,4,2,3,1,4,2,3,2,3,1,4
+SYN00225,Male,18-20,Professional,Everyday,2,4,1,3,2,4,1,3,2,4,1,3
+SYN00226,Female,18-20,Student,Everyday,2,1,4,3,4,1,3,2,2,1,3,4
+SYN00227,Female,18-20,Professional,Special occasions,3,4,1,2,3,4,1,2,1,4,2,3
+SYN00228,Male,18-20,Student,Special occasions,1,4,3,2,1,4,3,2,1,4,3,2
+SYN00229,Female,Over 35,Student,Special occasions,2,3,1,4,4,2,1,3,2,3,4,1
+SYN00230,Male,21-24,Student,Special occasions,1,4,2,3,3,2,1,4,3,1,2,4
+SYN00231,Female,18-20,Student,Never,3,1,4,2,4,2,3,1,4,2,3,1
+SYN00232,Female,25-35,Student,Special occasions,1,2,3,4,3,1,2,4,4,1,3,2
+SYN00233,Male,21-24,Student,Special occasions,1,2,4,3,1,2,4,3,1,2,3,4
+SYN00234,Female,25-35,Student,Everyday,3,2,4,1,3,2,4,1,3,2,4,1
+SYN00235,Female,21-24,Student,Never,4,2,3,1,4,2,3,1,4,1,3,2
+SYN00236,Female,Under 18,Student,Special occasions,3,4,2,1,2,4,3,1,4,2,3,1
+SYN00237,Male,18-20,Student,Special occasions,1,3,2,4,1,4,2,3,1,4,2,3
+SYN00238,Female,25-35,Student,Special occasions,2,3,1,4,2,1,3,4,4,1,3,2
+SYN00239,Prefer not to say,25-35,Student,Everyday,2,1,3,4,3,1,2,4,3,1,2,4
+SYN00240,Female,21-24,Other,Never,2,3,4,1,3,2,4,1,2,1,4,3
+SYN00241,Prefer not to say,Over 35,Professional,Everyday,1,3,4,2,2,1,4,3,2,3,4,1
+SYN00242,Male,21-24,Student,Everyday,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00243,Female,25-35,Student,Never,4,1,3,2,4,1,3,2,4,3,2,1
+SYN00244,Male,21-24,Student,Never,2,3,1,4,2,3,1,4,2,3,1,4
+SYN00245,Male,21-24,Student,Special occasions,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00246,Male,21-24,Student,Special occasions,3,1,4,2,3,1,2,4,3,2,1,4
+SYN00247,Male,18-20,Student,Everyday,1,4,2,3,1,3,2,4,1,4,3,2
+SYN00248,Female,18-20,Other,Special occasions,3,4,1,2,2,4,1,3,3,4,2,1
+SYN00249,Male,Over 35,Professional,Everyday,2,4,1,3,3,4,2,1,3,4,2,1
+SYN00250,Female,18-20,Professional,Special occasions,4,2,3,1,3,2,4,1,1,3,4,2
+SYN00251,Female,21-24,Student,Everyday,4,1,3,2,4,1,3,2,4,3,1,2
+SYN00252,Prefer not to say,21-24,Student,Special occasions,4,3,2,1,4,3,2,1,3,4,2,1
+SYN00253,Male,21-24,Student,Special occasions,4,3,1,2,4,3,1,2,3,4,1,2
+SYN00254,Female,18-20,Student,Special occasions,4,1,2,3,4,1,2,3,4,1,2,3
+SYN00255,Female,18-20,Other,Never,4,2,1,3,4,2,3,1,4,3,2,1
+SYN00256,Male,21-24,Student,Special occasions,1,3,2,4,2,4,1,3,2,4,3,1
+SYN00257,Female,18-20,Other,Never,2,3,1,4,3,4,1,2,4,3,2,1
+SYN00258,Male,18-20,Professional,Everyday,1,2,3,4,1,2,3,4,3,1,2,4
+SYN00259,Male,18-20,Student,Everyday,2,4,1,3,1,4,2,3,3,4,1,2
+SYN00260,Male,25-35,Student,Special occasions,1,4,2,3,1,4,3,2,2,3,4,1
+SYN00261,Female,18-20,Student,Special occasions,4,1,2,3,4,2,1,3,4,1,3,2
+SYN00262,Male,18-20,Student,Everyday,4,2,1,3,3,2,1,4,3,4,1,2
+SYN00263,Female,Over 35,Student,Special occasions,4,2,3,1,4,3,2,1,3,2,4,1
+SYN00264,Female,21-24,Professional,Everyday,4,2,3,1,4,1,3,2,4,1,3,2
+SYN00265,Female,18-20,Student,Everyday,1,4,2,3,3,4,1,2,3,4,1,2
+SYN00266,Female,18-20,Professional,Everyday,3,2,4,1,1,3,4,2,4,3,2,1
+SYN00267,Female,21-24,Other,Special occasions,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00268,Female,21-24,Student,Everyday,3,2,1,4,4,1,2,3,3,2,1,4
+SYN00269,Female,21-24,Student,Everyday,4,1,3,2,4,1,3,2,4,2,3,1
+SYN00270,Male,21-24,Student,Everyday,2,4,1,3,2,4,1,3,1,3,2,4
+SYN00271,Male,18-20,Student,Everyday,1,3,2,4,1,3,2,4,1,4,2,3
+SYN00272,Female,21-24,Student,Special occasions,4,1,2,3,3,1,4,2,1,2,3,4
+SYN00273,Male,18-20,Other,Special occasions,2,4,3,1,3,4,2,1,2,4,3,1
+SYN00274,Male,21-24,Student,Everyday,2,4,3,1,3,4,2,1,2,4,3,1
+SYN00275,Prefer not to say,Over 35,Student,Special occasions,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00276,Male,25-35,Professional,Everyday,1,4,3,2,3,4,1,2,3,2,1,4
+SYN00277,Female,18-20,Professional,Everyday,4,1,3,2,3,1,4,2,4,1,3,2
+SYN00278,Prefer not to say,18-20,Professional,Special occasions,2,4,1,3,1,3,2,4,1,3,2,4
+SYN00279,Prefer not to say,18-20,Professional,Everyday,3,4,2,1,1,4,2,3,3,4,1,2
+SYN00280,Female,Under 18,Other,Special occasions,3,2,4,1,2,3,4,1,4,1,3,2
+SYN00281,Male,Over 35,Student,Special occasions,2,4,3,1,3,4,1,2,3,4,2,1
+SYN00282,Male,18-20,Student,Everyday,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00283,Female,18-20,Student,Everyday,4,2,3,1,4,1,3,2,4,2,3,1
+SYN00284,Male,21-24,Professional,Everyday,2,4,1,3,2,4,1,3,2,4,1,3
+SYN00285,Male,18-20,Professional,Special occasions,3,4,2,1,3,4,2,1,3,4,2,1
+SYN00286,Female,18-20,Student,Everyday,3,1,4,2,2,1,4,3,3,2,4,1
+SYN00287,Male,18-20,Other,Special occasions,3,4,2,1,2,4,1,3,2,3,1,4
+SYN00288,Female,21-24,Student,Everyday,4,1,3,2,4,1,3,2,4,1,2,3
+SYN00289,Female,21-24,Student,Everyday,4,1,3,2,3,2,4,1,3,1,4,2
+SYN00290,Female,21-24,Student,Never,4,1,3,2,2,1,3,4,4,1,2,3
+SYN00291,Female,18-20,Student,Everyday,4,2,1,3,4,1,3,2,4,2,1,3
+SYN00292,Female,21-24,Student,Everyday,2,1,4,3,2,1,3,4,2,1,4,3
+SYN00293,Female,25-35,Student,Special occasions,3,2,4,1,3,1,4,2,4,1,3,2
+SYN00294,Female,18-20,Student,Special occasions,3,1,4,2,4,1,2,3,4,2,3,1
+SYN00295,Female,18-20,Professional,Special occasions,4,1,3,2,4,1,3,2,3,1,4,2
+SYN00296,Female,25-35,Student,Special occasions,3,4,1,2,3,4,1,2,3,4,2,1
+SYN00297,Male,18-20,Professional,Everyday,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00298,Male,Over 35,Student,Special occasions,3,4,1,2,3,2,1,4,1,4,2,3
+SYN00299,Male,25-35,Student,Everyday,2,4,1,3,3,4,1,2,2,4,1,3
+SYN00300,Male,18-20,Student,Everyday,1,3,2,4,1,3,2,4,1,2,3,4
+SYN00301,Female,18-20,Student,Everyday,3,1,4,2,4,1,3,2,4,1,3,2
+SYN00302,Female,25-35,Student,Special occasions,4,1,3,2,3,1,4,2,4,1,3,2
+SYN00303,Male,21-24,Student,Everyday,2,4,1,3,2,4,1,3,2,4,1,3
+SYN00304,Female,18-20,Professional,Everyday,4,3,2,1,4,1,3,2,4,2,3,1
+SYN00305,Male,25-35,Other,Everyday,1,3,2,4,1,3,2,4,1,2,3,4
+SYN00306,Female,Under 18,Student,Everyday,4,2,1,3,4,3,1,2,4,1,2,3
+SYN00307,Male,21-24,Student,Special occasions,3,4,1,2,3,4,2,1,1,4,3,2
+SYN00308,Prefer not to say,21-24,Student,Everyday,3,4,1,2,1,4,2,3,4,3,1,2
+SYN00309,Female,21-24,Other,Everyday,1,2,4,3,3,2,4,1,2,1,4,3
+SYN00310,Female,25-35,Student,Never,1,2,3,4,3,1,4,2,2,1,3,4
+SYN00311,Female,21-24,Student,Everyday,4,1,2,3,4,1,2,3,4,1,2,3
+SYN00312,Male,21-24,Student,Special occasions,2,4,1,3,2,4,1,3,1,4,2,3
+SYN00313,Female,25-35,Student,Special occasions,4,2,1,3,4,2,3,1,4,1,3,2
+SYN00314,Female,Over 35,Student,Everyday,2,1,3,4,3,1,2,4,2,1,4,3
+SYN00315,Female,21-24,Student,Special occasions,1,2,4,3,3,2,4,1,2,3,1,4
+SYN00316,Male,Over 35,Student,Never,3,4,2,1,2,3,1,4,3,2,1,4
+SYN00317,Female,21-24,Student,Everyday,3,1,4,2,2,3,4,1,3,2,1,4
+SYN00318,Female,18-20,Professional,Special occasions,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00319,Male,Under 18,Student,Special occasions,1,2,3,4,3,1,4,2,2,1,4,3
+SYN00320,Female,18-20,Student,Special occasions,2,3,1,4,3,2,1,4,4,3,1,2
+SYN00321,Female,Over 35,Student,Special occasions,2,1,3,4,1,3,2,4,1,2,3,4
+SYN00322,Male,18-20,Student,Everyday,4,1,3,2,3,1,2,4,3,2,1,4
+SYN00323,Female,18-20,Student,Everyday,4,3,1,2,4,2,3,1,4,1,2,3
+SYN00324,Male,Over 35,Professional,Special occasions,3,1,2,4,3,2,1,4,1,2,3,4
+SYN00325,Female,21-24,Other,Special occasions,3,2,4,1,3,2,4,1,2,3,4,1
+SYN00326,Female,Over 35,Student,Special occasions,2,1,4,3,2,1,3,4,3,2,4,1
+SYN00327,Male,21-24,Student,Never,3,4,1,2,2,4,1,3,2,4,1,3
+SYN00328,Female,18-20,Student,Never,4,1,2,3,3,4,1,2,1,3,4,2
+SYN00329,Female,21-24,Professional,Everyday,3,2,4,1,4,2,3,1,3,2,4,1
+SYN00330,Male,18-20,Student,Special occasions,2,4,3,1,1,4,2,3,2,4,1,3
+SYN00331,Female,Over 35,Student,Never,2,1,4,3,3,1,4,2,1,2,4,3
+SYN00332,Female,21-24,Student,Everyday,3,2,4,1,2,3,4,1,3,2,4,1
+SYN00333,Female,21-24,Student,Special occasions,2,1,4,3,3,1,4,2,2,1,4,3
+SYN00334,Female,18-20,Professional,Special occasions,1,2,4,3,1,2,4,3,4,2,3,1
+SYN00335,Male,Under 18,Student,Special occasions,1,2,4,3,1,3,2,4,1,2,3,4
+SYN00336,Male,21-24,Professional,Everyday,2,4,1,3,2,4,1,3,1,4,3,2
+SYN00337,Female,18-20,Professional,Everyday,3,4,1,2,1,3,4,2,2,3,4,1
+SYN00338,Female,21-24,Student,Everyday,4,1,3,2,4,1,3,2,2,3,4,1
+SYN00339,Female,18-20,Student,Never,4,1,2,3,4,1,3,2,3,1,4,2
+SYN00340,Female,21-24,Student,Special occasions,4,3,1,2,4,1,2,3,4,2,1,3
+SYN00341,Male,18-20,Student,Everyday,1,3,4,2,1,3,4,2,1,4,3,2
+SYN00342,Male,Over 35,Student,Special occasions,1,4,2,3,1,4,2,3,1,3,2,4
+SYN00343,Male,18-20,Student,Special occasions,1,4,2,3,1,4,2,3,2,4,1,3
+SYN00344,Male,18-20,Other,Special occasions,1,4,3,2,1,3,2,4,1,4,2,3
+SYN00345,Female,18-20,Professional,Special occasions,3,4,2,1,4,2,3,1,3,2,4,1
+SYN00346,Female,21-24,Student,Special occasions,4,3,1,2,4,3,1,2,4,3,1,2
+SYN00347,Female,18-20,Student,Special occasions,3,1,4,2,4,2,3,1,4,2,3,1
+SYN00348,Female,18-20,Student,Everyday,3,1,2,4,2,1,3,4,3,1,2,4
+SYN00349,Prefer not to say,21-24,Professional,Never,3,1,4,2,3,1,4,2,3,2,4,1
+SYN00350,Male,Under 18,Other,Everyday,4,1,3,2,4,1,3,2,1,4,2,3
+SYN00351,Female,Over 35,Professional,Everyday,4,2,3,1,4,2,3,1,3,1,4,2
+SYN00352,Female,18-20,Student,Everyday,1,4,3,2,2,3,4,1,2,3,4,1
+SYN00353,Male,18-20,Student,Special occasions,1,4,2,3,2,4,1,3,1,4,2,3
+SYN00354,Female,Over 35,Student,Special occasions,4,2,3,1,4,3,1,2,4,2,3,1
+SYN00355,Female,21-24,Student,Everyday,3,1,4,2,4,1,3,2,2,3,4,1
+SYN00356,Male,21-24,Student,Everyday,1,3,2,4,2,4,1,3,3,2,1,4
+SYN00357,Male,25-35,Other,Special occasions,1,4,2,3,2,4,3,1,1,4,3,2
+SYN00358,Female,21-24,Student,Everyday,2,3,4,1,3,1,4,2,1,2,4,3
+SYN00359,Female,18-20,Professional,Everyday,4,2,3,1,4,1,3,2,4,2,3,1
+SYN00360,Male,21-24,Student,Everyday,2,4,1,3,2,4,1,3,2,4,1,3
+SYN00361,Female,18-20,Student,Special occasions,1,2,4,3,2,1,3,4,1,2,3,4
+SYN00362,Female,25-35,Student,Special occasions,4,1,3,2,4,1,3,2,4,2,3,1
+SYN00363,Female,18-20,Student,Everyday,4,1,3,2,4,1,2,3,3,1,4,2
+SYN00364,Female,21-24,Student,Special occasions,4,2,1,3,3,2,1,4,3,1,2,4
+SYN00365,Female,21-24,Student,Everyday,4,2,3,1,3,2,4,1,3,2,4,1
+SYN00366,Female,18-20,Student,Everyday,1,2,3,4,3,1,4,2,2,4,1,3
+SYN00367,Female,25-35,Student,Special occasions,4,1,3,2,3,1,4,2,3,1,4,2
+SYN00368,Prefer not to say,18-20,Student,Special occasions,1,4,2,3,1,4,3,2,1,3,4,2
+SYN00369,Female,18-20,Student,Special occasions,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00370,Female,18-20,Professional,Special occasions,4,3,2,1,4,1,3,2,3,1,4,2
+SYN00371,Female,18-20,Student,Special occasions,3,2,4,1,3,1,4,2,2,1,4,3
+SYN00372,Female,18-20,Student,Special occasions,1,3,4,2,2,4,3,1,2,3,4,1
+SYN00373,Male,18-20,Professional,Everyday,1,4,3,2,2,3,1,4,2,3,1,4
+SYN00374,Male,Under 18,Other,Special occasions,3,2,1,4,4,1,3,2,3,1,2,4
+SYN00375,Male,21-24,Student,Everyday,1,4,2,3,1,4,2,3,1,4,3,2
+SYN00376,Female,25-35,Professional,Special occasions,3,1,4,2,1,2,4,3,2,1,4,3
+SYN00377,Female,21-24,Student,Special occasions,3,1,4,2,3,2,4,1,3,2,4,1
+SYN00378,Female,25-35,Other,Special occasions,3,1,4,2,3,1,4,2,4,1,3,2
+SYN00379,Female,21-24,Student,Everyday,4,1,3,2,4,2,3,1,1,2,4,3
+SYN00380,Female,21-24,Student,Everyday,2,1,3,4,2,1,4,3,2,1,4,3
+SYN00381,Female,18-20,Professional,Special occasions,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00382,Male,21-24,Student,Special occasions,1,2,4,3,1,4,2,3,1,3,2,4
+SYN00383,Female,18-20,Student,Everyday,3,2,4,1,3,2,4,1,4,3,2,1
+SYN00384,Male,25-35,Student,Everyday,2,4,1,3,3,2,1,4,4,1,2,3
+SYN00385,Male,21-24,Student,Special occasions,1,2,3,4,2,1,4,3,3,1,2,4
+SYN00386,Female,21-24,Student,Everyday,3,4,2,1,4,3,2,1,4,3,1,2
+SYN00387,Female,Under 18,Student,Special occasions,3,1,4,2,3,1,4,2,1,2,4,3
+SYN00388,Male,21-24,Student,Everyday,1,2,3,4,1,3,4,2,1,3,2,4
+SYN00389,Male,18-20,Student,Special occasions,1,4,2,3,1,4,3,2,2,1,4,3
+SYN00390,Male,25-35,Student,Special occasions,3,4,1,2,3,4,1,2,1,4,2,3
+SYN00391,Male,21-24,Student,Everyday,3,2,4,1,3,4,2,1,3,4,1,2
+SYN00392,Male,18-20,Student,Everyday,2,4,3,1,2,4,3,1,1,4,3,2
+SYN00393,Male,21-24,Student,Everyday,3,4,1,2,2,3,4,1,2,4,3,1
+SYN00394,Male,18-20,Student,Special occasions,4,2,1,3,1,4,2,3,2,4,3,1
+SYN00395,Female,18-20,Student,Special occasions,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00396,Male,18-20,Student,Special occasions,2,4,1,3,1,3,2,4,2,4,1,3
+SYN00397,Female,18-20,Student,Everyday,4,3,2,1,4,3,1,2,4,3,2,1
+SYN00398,Female,21-24,Professional,Never,3,2,1,4,3,4,1,2,3,2,1,4
+SYN00399,Female,21-24,Student,Everyday,2,1,4,3,4,2,3,1,3,1,4,2
+SYN00400,Female,21-24,Professional,Special occasions,2,1,4,3,3,1,4,2,3,1,4,2
+SYN00401,Male,21-24,Student,Special occasions,1,2,3,4,2,3,1,4,2,3,1,4
+SYN00402,Female,21-24,Professional,Special occasions,4,3,2,1,4,2,3,1,4,2,3,1
+SYN00403,Female,25-35,Student,Everyday,3,1,4,2,4,2,3,1,3,2,4,1
+SYN00404,Female,25-35,Student,Everyday,4,1,3,2,4,2,3,1,4,2,3,1
+SYN00405,Prefer not to say,18-20,Student,Special occasions,3,2,4,1,1,2,4,3,1,2,4,3
+SYN00406,Female,18-20,Student,Everyday,4,1,3,2,4,1,3,2,4,1,2,3
+SYN00407,Male,21-24,Student,Special occasions,2,4,1,3,1,4,3,2,2,4,1,3
+SYN00408,Female,18-20,Other,Everyday,3,2,4,1,4,1,3,2,3,1,4,2
+SYN00409,Female,18-20,Student,Special occasions,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00410,Prefer not to say,25-35,Professional,Special occasions,2,4,1,3,2,4,1,3,2,3,1,4
+SYN00411,Male,18-20,Student,Special occasions,1,2,4,3,1,2,3,4,1,2,3,4
+SYN00412,Prefer not to say,18-20,Student,Everyday,4,2,1,3,4,3,1,2,4,3,1,2
+SYN00413,Female,21-24,Student,Everyday,4,3,2,1,3,4,2,1,2,4,3,1
+SYN00414,Prefer not to say,25-35,Student,Special occasions,1,2,4,3,3,1,4,2,1,2,4,3
+SYN00415,Male,21-24,Other,Everyday,1,4,2,3,1,4,2,3,1,3,2,4
+SYN00416,Male,21-24,Student,Special occasions,1,4,2,3,1,4,3,2,1,2,3,4
+SYN00417,Male,21-24,Student,Special occasions,1,4,2,3,2,1,3,4,1,3,2,4
+SYN00418,Male,21-24,Student,Special occasions,2,4,1,3,2,3,1,4,4,3,1,2
+SYN00419,Female,21-24,Other,Special occasions,3,1,4,2,3,2,4,1,2,1,4,3
+SYN00420,Female,25-35,Student,Never,4,3,1,2,4,1,2,3,4,2,1,3
+SYN00421,Female,18-20,Other,Special occasions,3,2,4,1,2,1,4,3,3,2,4,1
+SYN00422,Male,18-20,Student,Never,3,2,1,4,3,2,1,4,2,4,1,3
+SYN00423,Female,21-24,Professional,Everyday,4,1,2,3,4,2,3,1,4,1,3,2
+SYN00424,Female,21-24,Professional,Everyday,2,1,4,3,3,1,4,2,3,1,4,2
+SYN00425,Female,18-20,Student,Special occasions,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00426,Male,21-24,Student,Special occasions,1,4,3,2,1,3,4,2,2,3,1,4
+SYN00427,Male,25-35,Student,Everyday,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00428,Female,18-20,Student,Special occasions,4,1,3,2,4,1,3,2,4,1,3,2
+SYN00429,Male,21-24,Professional,Never,2,3,1,4,2,4,1,3,3,4,2,1
+SYN00430,Female,18-20,Student,Special occasions,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00431,Male,18-20,Professional,Everyday,2,3,1,4,1,3,2,4,2,1,3,4
+SYN00432,Male,21-24,Student,Special occasions,1,3,2,4,2,4,1,3,1,2,3,4
+SYN00433,Female,Over 35,Student,Everyday,2,3,4,1,4,2,3,1,3,1,4,2
+SYN00434,Male,21-24,Student,Special occasions,2,4,1,3,3,2,1,4,4,3,1,2
+SYN00435,Female,18-20,Other,Special occasions,4,1,2,3,4,1,2,3,4,1,2,3
+SYN00436,Female,21-24,Student,Special occasions,2,3,4,1,3,1,4,2,3,2,4,1
+SYN00437,Female,21-24,Professional,Everyday,3,1,2,4,2,1,3,4,2,1,4,3
+SYN00438,Female,18-20,Student,Everyday,2,1,3,4,2,1,3,4,2,1,4,3
+SYN00439,Male,25-35,Other,Everyday,2,4,1,3,3,4,1,2,3,4,1,2
+SYN00440,Male,21-24,Student,Everyday,1,3,2,4,1,2,3,4,2,3,4,1
+SYN00441,Female,18-20,Student,Everyday,3,2,4,1,3,2,4,1,2,3,4,1
+SYN00442,Prefer not to say,21-24,Student,Special occasions,3,1,2,4,4,2,1,3,3,1,2,4
+SYN00443,Male,18-20,Student,Everyday,2,4,1,3,1,4,2,3,2,4,1,3
+SYN00444,Female,25-35,Student,Special occasions,1,3,4,2,3,2,4,1,1,3,4,2
+SYN00445,Male,21-24,Professional,Everyday,2,1,4,3,3,1,2,4,4,2,1,3
+SYN00446,Female,21-24,Student,Everyday,4,1,3,2,4,1,3,2,3,1,4,2
+SYN00447,Female,21-24,Student,Everyday,3,4,2,1,1,2,4,3,4,2,1,3
+SYN00448,Female,Over 35,Student,Everyday,4,1,3,2,3,2,4,1,3,1,4,2
+SYN00449,Female,18-20,Professional,Everyday,4,1,3,2,4,1,3,2,3,1,4,2
+SYN00450,Male,18-20,Professional,Everyday,1,3,2,4,1,2,3,4,1,4,2,3
+SYN00451,Male,21-24,Professional,Everyday,1,4,2,3,3,4,1,2,3,4,1,2
+SYN00452,Male,18-20,Other,Special occasions,1,4,3,2,1,4,3,2,2,4,3,1
+SYN00453,Female,Over 35,Other,Never,1,2,4,3,1,3,4,2,1,2,4,3
+SYN00454,Female,18-20,Student,Everyday,3,1,4,2,2,4,3,1,2,1,3,4
+SYN00455,Female,18-20,Professional,Everyday,3,1,2,4,4,1,3,2,3,1,4,2
+SYN00456,Male,Over 35,Student,Special occasions,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00457,Female,21-24,Student,Everyday,4,3,1,2,4,2,3,1,4,1,3,2
+SYN00458,Female,Under 18,Professional,Everyday,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00459,Male,21-24,Student,Special occasions,3,4,1,2,3,4,1,2,1,4,3,2
+SYN00460,Male,18-20,Student,Special occasions,1,3,2,4,1,2,3,4,1,3,2,4
+SYN00461,Female,18-20,Professional,Special occasions,2,4,1,3,3,2,1,4,4,3,1,2
+SYN00462,Female,Under 18,Student,Special occasions,3,2,4,1,3,1,4,2,3,2,4,1
+SYN00463,Male,21-24,Student,Never,1,3,4,2,1,3,4,2,1,4,3,2
+SYN00464,Male,18-20,Student,Everyday,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00465,Male,25-35,Student,Everyday,1,4,2,3,3,4,2,1,2,3,1,4
+SYN00466,Female,25-35,Student,Never,3,2,4,1,1,2,4,3,3,2,4,1
+SYN00467,Female,21-24,Student,Special occasions,1,4,2,3,1,4,3,2,1,3,4,2
+SYN00468,Female,18-20,Other,Everyday,4,2,3,1,3,2,4,1,4,1,3,2
+SYN00469,Male,21-24,Student,Special occasions,4,3,1,2,3,4,2,1,2,4,3,1
+SYN00470,Female,18-20,Other,Special occasions,3,2,4,1,3,1,4,2,4,1,3,2
+SYN00471,Female,21-24,Student,Special occasions,2,1,4,3,3,1,4,2,2,1,4,3
+SYN00472,Female,18-20,Student,Special occasions,2,3,4,1,4,3,2,1,4,3,2,1
+SYN00473,Female,18-20,Student,Everyday,4,2,3,1,4,1,3,2,4,3,2,1
+SYN00474,Female,21-24,Student,Everyday,2,4,3,1,3,2,4,1,4,3,2,1
+SYN00475,Male,18-20,Other,Everyday,2,1,3,4,3,1,2,4,4,1,2,3
+SYN00476,Male,18-20,Professional,Special occasions,1,2,4,3,1,3,2,4,1,3,2,4
+SYN00477,Female,21-24,Professional,Special occasions,1,3,2,4,1,2,4,3,1,3,2,4
+SYN00478,Female,18-20,Student,Everyday,4,2,3,1,4,1,3,2,4,3,2,1
+SYN00479,Female,18-20,Student,Everyday,4,1,2,3,3,2,1,4,4,1,2,3
+SYN00480,Female,18-20,Professional,Special occasions,4,1,3,2,4,2,3,1,4,2,3,1
+SYN00481,Female,18-20,Student,Special occasions,4,2,1,3,3,2,1,4,4,2,1,3
+SYN00482,Female,25-35,Student,Everyday,4,3,2,1,2,4,1,3,4,2,3,1
+SYN00483,Female,18-20,Student,Special occasions,2,4,3,1,3,2,4,1,3,4,2,1
+SYN00484,Male,18-20,Student,Everyday,1,3,2,4,2,3,1,4,2,3,1,4
+SYN00485,Male,21-24,Other,Everyday,1,4,2,3,1,4,2,3,1,4,3,2
+SYN00486,Female,25-35,Student,Special occasions,4,1,3,2,3,1,2,4,4,1,2,3
+SYN00487,Female,21-24,Professional,Special occasions,4,1,3,2,4,2,3,1,4,1,3,2
+SYN00488,Male,21-24,Student,Special occasions,1,3,2,4,2,4,1,3,1,2,3,4
+SYN00489,Female,21-24,Student,Everyday,4,3,1,2,4,1,3,2,4,2,3,1
+SYN00490,Female,Under 18,Other,Never,4,2,3,1,4,2,3,1,4,1,3,2
+SYN00491,Female,21-24,Professional,Everyday,4,1,3,2,4,2,3,1,4,1,3,2
+SYN00492,Female,18-20,Professional,Everyday,4,2,1,3,4,2,3,1,4,1,2,3
+SYN00493,Male,Over 35,Student,Special occasions,3,4,2,1,2,3,1,4,1,3,2,4
+SYN00494,Male,21-24,Student,Special occasions,1,4,3,2,4,3,1,2,2,3,4,1
+SYN00495,Female,25-35,Student,Everyday,2,1,4,3,4,1,2,3,3,1,4,2
+SYN00496,Female,18-20,Student,Special occasions,4,1,3,2,2,1,4,3,4,1,3,2
+SYN00497,Prefer not to say,21-24,Student,Everyday,4,3,2,1,4,2,1,3,4,2,3,1
+SYN00498,Female,21-24,Student,Everyday,2,1,4,3,2,1,4,3,2,1,3,4
+SYN00499,Male,25-35,Student,Everyday,3,4,1,2,2,4,1,3,2,3,1,4
+SYN00500,Female,18-20,Student,Special occasions,3,1,4,2,2,1,4,3,2,1,4,3
+SYN00501,Male,18-20,Student,Everyday,1,4,2,3,1,3,4,2,1,2,3,4
+SYN00502,Male,21-24,Student,Special occasions,4,3,1,2,4,3,1,2,3,2,1,4
+SYN00503,Female,21-24,Student,Everyday,4,1,3,2,4,1,3,2,4,1,3,2
+SYN00504,Female,21-24,Professional,Special occasions,3,2,4,1,3,2,4,1,4,2,3,1
+SYN00505,Female,25-35,Student,Special occasions,4,3,2,1,3,1,4,2,4,3,2,1
+SYN00506,Female,18-20,Other,Everyday,3,2,4,1,3,2,4,1,2,4,3,1
+SYN00507,Prefer not to say,21-24,Other,Everyday,4,2,3,1,4,3,1,2,4,3,2,1
+SYN00508,Male,21-24,Professional,Special occasions,1,2,3,4,3,4,2,1,1,4,2,3
+SYN00509,Prefer not to say,21-24,Professional,Special occasions,3,2,1,4,2,1,3,4,4,1,2,3
+SYN00510,Male,25-35,Student,Special occasions,1,4,2,3,2,4,1,3,1,4,2,3
+SYN00511,Female,18-20,Other,Everyday,3,1,2,4,4,1,2,3,3,1,4,2
+SYN00512,Male,18-20,Student,Special occasions,3,2,1,4,3,4,1,2,2,4,1,3
+SYN00513,Male,21-24,Student,Everyday,1,2,4,3,1,3,4,2,1,2,3,4
+SYN00514,Female,21-24,Student,Everyday,4,2,3,1,3,1,4,2,3,1,4,2
+SYN00515,Male,21-24,Student,Never,2,1,4,3,3,1,2,4,3,1,2,4
+SYN00516,Female,25-35,Student,Special occasions,2,3,4,1,3,1,2,4,2,1,4,3
+SYN00517,Male,18-20,Student,Special occasions,1,3,2,4,2,3,1,4,2,4,1,3
+SYN00518,Female,18-20,Professional,Everyday,3,1,2,4,2,1,3,4,3,2,1,4
+SYN00519,Female,Over 35,Student,Special occasions,4,3,1,2,3,4,2,1,2,3,4,1
+SYN00520,Female,Over 35,Other,Everyday,3,1,4,2,1,2,4,3,3,1,4,2
+SYN00521,Female,18-20,Student,Never,3,2,4,1,3,1,4,2,3,1,4,2
+SYN00522,Female,18-20,Student,Special occasions,4,1,2,3,2,1,3,4,3,1,4,2
+SYN00523,Female,21-24,Professional,Everyday,4,1,2,3,4,2,1,3,3,2,1,4
+SYN00524,Female,21-24,Student,Never,4,3,2,1,4,3,1,2,4,3,1,2
+SYN00525,Male,21-24,Student,Special occasions,2,4,3,1,1,3,2,4,1,3,2,4
+SYN00526,Male,18-20,Other,Everyday,1,3,2,4,1,2,4,3,4,3,1,2
+SYN00527,Female,18-20,Student,Special occasions,2,1,3,4,2,1,3,4,1,2,3,4
+SYN00528,Male,21-24,Student,Everyday,4,3,1,2,4,3,2,1,4,2,1,3
+SYN00529,Female,18-20,Student,Special occasions,1,4,2,3,1,4,2,3,2,4,1,3
+SYN00530,Prefer not to say,18-20,Student,Special occasions,4,2,1,3,3,2,1,4,3,2,1,4
+SYN00531,Male,18-20,Student,Special occasions,1,4,2,3,2,4,1,3,1,4,2,3
+SYN00532,Male,Over 35,Student,Everyday,2,4,1,3,1,4,2,3,1,4,3,2
+SYN00533,Female,21-24,Student,Special occasions,1,4,3,2,1,4,2,3,2,3,1,4
+SYN00534,Female,25-35,Student,Everyday,2,4,3,1,2,4,3,1,3,1,4,2
+SYN00535,Female,25-35,Student,Special occasions,2,3,1,4,3,4,2,1,2,4,1,3
+SYN00536,Female,18-20,Student,Everyday,3,1,2,4,3,2,1,4,3,2,1,4
+SYN00537,Female,25-35,Student,Special occasions,3,1,2,4,4,1,2,3,4,1,3,2
+SYN00538,Female,25-35,Student,Never,3,1,4,2,3,2,4,1,3,2,4,1
+SYN00539,Male,21-24,Student,Special occasions,2,4,1,3,1,4,2,3,2,4,1,3
+SYN00540,Male,21-24,Student,Special occasions,1,3,4,2,1,3,2,4,1,2,3,4
+SYN00541,Female,Over 35,Student,Never,4,1,3,2,4,2,3,1,2,1,4,3
+SYN00542,Female,21-24,Student,Special occasions,4,1,3,2,3,1,4,2,4,1,2,3
+SYN00543,Female,25-35,Professional,Special occasions,2,4,3,1,2,4,3,1,3,4,2,1
+SYN00544,Male,21-24,Student,Everyday,3,1,2,4,2,1,4,3,3,1,4,2
+SYN00545,Female,18-20,Student,Never,2,3,4,1,3,2,4,1,1,3,4,2
+SYN00546,Female,21-24,Student,Everyday,2,1,3,4,2,1,3,4,2,1,3,4
+SYN00547,Male,18-20,Student,Special occasions,2,1,4,3,1,4,2,3,1,3,2,4
+SYN00548,Female,25-35,Other,Never,3,1,4,2,4,2,3,1,4,2,3,1
+SYN00549,Male,Over 35,Student,Special occasions,1,3,2,4,2,3,1,4,4,2,1,3
+SYN00550,Female,18-20,Student,Special occasions,3,1,2,4,2,1,3,4,2,1,3,4
+SYN00551,Female,18-20,Professional,Everyday,3,2,4,1,4,1,2,3,4,1,3,2
+SYN00552,Female,18-20,Student,Everyday,3,2,4,1,3,1,4,2,4,1,2,3
+SYN00553,Female,18-20,Student,Never,4,3,1,2,4,3,1,2,4,3,1,2
+SYN00554,Male,21-24,Student,Everyday,3,4,1,2,1,4,2,3,3,4,1,2
+SYN00555,Female,18-20,Student,Everyday,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00556,Male,18-20,Professional,Special occasions,1,3,4,2,1,2,4,3,1,4,2,3
+SYN00557,Female,21-24,Other,Special occasions,4,3,2,1,4,1,3,2,4,1,2,3
+SYN00558,Male,Over 35,Student,Everyday,1,3,4,2,1,3,4,2,1,3,4,2
+SYN00559,Female,21-24,Professional,Special occasions,4,1,3,2,2,1,3,4,3,2,4,1
+SYN00560,Male,25-35,Other,Everyday,4,3,2,1,3,1,2,4,3,4,1,2
+SYN00561,Male,21-24,Student,Special occasions,3,4,2,1,3,4,1,2,3,2,1,4
+SYN00562,Female,Over 35,Student,Everyday,3,1,2,4,4,1,2,3,3,2,1,4
+SYN00563,Female,25-35,Student,Everyday,4,1,2,3,4,1,3,2,4,1,2,3
+SYN00564,Female,25-35,Other,Special occasions,3,2,4,1,4,2,3,1,4,2,3,1
+SYN00565,Female,18-20,Professional,Special occasions,3,2,4,1,3,4,2,1,4,3,2,1
+SYN00566,Female,21-24,Professional,Everyday,3,1,4,2,4,2,3,1,2,1,4,3
+SYN00567,Female,21-24,Student,Special occasions,4,2,3,1,4,2,3,1,2,3,4,1
+SYN00568,Male,25-35,Student,Special occasions,2,4,1,3,4,3,2,1,3,4,1,2
+SYN00569,Female,25-35,Student,Everyday,4,2,3,1,3,2,4,1,4,1,3,2
+SYN00570,Female,21-24,Student,Never,1,2,4,3,3,1,4,2,1,3,4,2
+SYN00571,Female,18-20,Student,Special occasions,4,2,1,3,4,3,1,2,4,1,2,3
+SYN00572,Female,18-20,Student,Special occasions,2,3,1,4,3,2,1,4,2,3,1,4
+SYN00573,Female,21-24,Student,Everyday,4,2,3,1,4,1,3,2,4,2,3,1
+SYN00574,Female,21-24,Student,Everyday,4,1,2,3,3,1,2,4,4,2,1,3
+SYN00575,Female,21-24,Student,Never,2,1,4,3,2,1,4,3,2,1,4,3
+SYN00576,Male,Over 35,Student,Everyday,2,3,1,4,3,1,2,4,3,1,2,4
+SYN00577,Female,Over 35,Professional,Everyday,4,2,1,3,1,2,3,4,4,1,3,2
+SYN00578,Female,25-35,Professional,Special occasions,3,1,4,2,4,2,3,1,4,2,3,1
+SYN00579,Male,21-24,Student,Everyday,1,2,3,4,1,4,2,3,1,2,3,4
+SYN00580,Male,21-24,Student,Everyday,2,4,3,1,2,4,3,1,2,4,3,1
+SYN00581,Male,25-35,Student,Everyday,2,1,3,4,3,2,1,4,3,2,1,4
+SYN00582,Female,18-20,Student,Everyday,3,2,4,1,1,3,4,2,3,2,4,1
+SYN00583,Female,21-24,Other,Special occasions,4,2,3,1,4,1,3,2,4,2,3,1
+SYN00584,Male,Over 35,Professional,Special occasions,2,3,1,4,2,3,1,4,2,3,1,4
+SYN00585,Male,21-24,Student,Special occasions,2,3,1,4,2,3,1,4,2,4,1,3
+SYN00586,Female,18-20,Professional,Never,4,1,2,3,3,2,1,4,1,2,3,4
+SYN00587,Female,18-20,Student,Everyday,4,1,3,2,4,2,3,1,4,3,2,1
+SYN00588,Female,21-24,Student,Everyday,4,3,1,2,4,1,3,2,4,2,3,1
+SYN00589,Female,21-24,Student,Never,1,2,4,3,3,1,4,2,1,2,4,3
+SYN00590,Male,18-20,Professional,Never,2,3,1,4,2,4,1,3,2,4,1,3
+SYN00591,Female,21-24,Professional,Everyday,2,1,4,3,2,1,4,3,2,1,4,3
+SYN00592,Male,25-35,Professional,Special occasions,2,1,3,4,1,3,2,4,1,2,3,4
+SYN00593,Female,Over 35,Student,Special occasions,2,3,4,1,2,3,4,1,3,2,4,1
+SYN00594,Male,Over 35,Student,Everyday,2,3,1,4,2,3,1,4,1,3,2,4
+SYN00595,Female,Under 18,Professional,Special occasions,4,1,3,2,4,1,3,2,4,1,3,2
+SYN00596,Male,18-20,Student,Special occasions,3,1,2,4,1,2,3,4,2,1,3,4
+SYN00597,Female,18-20,Student,Everyday,2,1,3,4,3,2,4,1,2,1,3,4
+SYN00598,Male,21-24,Student,Everyday,2,4,1,3,1,4,2,3,2,4,3,1
+SYN00599,Female,18-20,Student,Special occasions,4,2,1,3,4,2,1,3,3,4,1,2
+SYN00600,Female,18-20,Other,Everyday,3,1,4,2,4,1,3,2,2,1,4,3
+SYN00601,Male,25-35,Student,Special occasions,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00602,Male,21-24,Other,Everyday,1,4,3,2,1,4,3,2,1,4,3,2
+SYN00603,Male,25-35,Student,Special occasions,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00604,Male,21-24,Student,Everyday,4,1,2,3,3,1,2,4,2,3,1,4
+SYN00605,Female,18-20,Student,Everyday,3,2,4,1,3,2,4,1,3,2,4,1
+SYN00606,Female,25-35,Student,Everyday,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00607,Male,Over 35,Professional,Everyday,1,2,3,4,1,4,2,3,1,4,2,3
+SYN00608,Female,Over 35,Student,Everyday,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00609,Female,18-20,Other,Everyday,4,1,3,2,4,2,3,1,4,1,3,2
+SYN00610,Female,Over 35,Student,Never,2,3,1,4,4,2,1,3,2,4,1,3
+SYN00611,Female,21-24,Student,Everyday,1,4,3,2,1,4,3,2,1,4,3,2
+SYN00612,Female,18-20,Student,Special occasions,3,2,4,1,3,2,4,1,2,3,4,1
+SYN00613,Female,21-24,Student,Special occasions,4,3,1,2,4,2,1,3,4,1,2,3
+SYN00614,Male,25-35,Other,Never,3,4,2,1,4,2,1,3,3,4,2,1
+SYN00615,Female,21-24,Other,Special occasions,4,3,1,2,4,2,3,1,4,3,1,2
+SYN00616,Male,18-20,Student,Special occasions,3,4,2,1,3,4,1,2,3,4,2,1
+SYN00617,Female,21-24,Student,Special occasions,4,3,1,2,4,1,2,3,1,2,4,3
+SYN00618,Female,21-24,Student,Everyday,4,2,3,1,4,2,3,1,3,1,4,2
+SYN00619,Male,25-35,Student,Special occasions,2,1,3,4,2,3,1,4,1,3,2,4
+SYN00620,Male,18-20,Student,Everyday,2,1,3,4,2,1,4,3,2,1,4,3
+SYN00621,Female,21-24,Student,Everyday,4,2,1,3,2,3,1,4,4,3,1,2
+SYN00622,Female,18-20,Student,Special occasions,3,1,4,2,4,2,3,1,3,2,4,1
+SYN00623,Male,18-20,Other,Special occasions,4,3,1,2,2,3,1,4,2,3,1,4
+SYN00624,Male,18-20,Student,Special occasions,1,3,2,4,1,4,2,3,1,3,4,2
+SYN00625,Female,18-20,Professional,Special occasions,3,1,4,2,1,2,4,3,1,2,4,3
+SYN00626,Male,18-20,Student,Special occasions,3,4,1,2,3,4,1,2,3,4,2,1
+SYN00627,Female,18-20,Professional,Everyday,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00628,Male,18-20,Student,Special occasions,1,3,2,4,3,1,2,4,1,3,2,4
+SYN00629,Male,25-35,Student,Everyday,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00630,Female,18-20,Student,Everyday,4,2,3,1,4,2,1,3,4,1,3,2
+SYN00631,Male,25-35,Other,Special occasions,1,3,2,4,1,2,3,4,2,1,3,4
+SYN00632,Female,18-20,Professional,Everyday,4,1,3,2,4,1,3,2,2,3,4,1
+SYN00633,Female,21-24,Student,Everyday,1,2,4,3,1,3,4,2,4,2,3,1
+SYN00634,Female,18-20,Student,Everyday,3,1,4,2,2,1,4,3,3,1,4,2
+SYN00635,Male,21-24,Student,Never,2,4,1,3,2,3,1,4,1,4,2,3
+SYN00636,Female,18-20,Other,Special occasions,2,3,1,4,3,2,4,1,2,3,4,1
+SYN00637,Female,18-20,Student,Everyday,4,3,1,2,4,3,2,1,4,3,2,1
+SYN00638,Female,Over 35,Student,Everyday,4,1,3,2,4,1,2,3,4,1,3,2
+SYN00639,Male,21-24,Student,Everyday,2,4,1,3,2,3,1,4,2,3,1,4
+SYN00640,Female,25-35,Student,Special occasions,4,3,2,1,3,4,2,1,4,3,2,1
+SYN00641,Female,18-20,Student,Special occasions,3,1,4,2,2,1,4,3,3,1,4,2
+SYN00642,Male,18-20,Student,Never,2,4,3,1,1,4,2,3,1,4,2,3
+SYN00643,Female,18-20,Student,Everyday,1,2,4,3,1,2,3,4,1,2,4,3
+SYN00644,Male,18-20,Professional,Never,2,4,3,1,2,4,1,3,3,4,1,2
+SYN00645,Male,21-24,Professional,Special occasions,1,3,4,2,1,3,4,2,2,3,4,1
+SYN00646,Male,21-24,Student,Everyday,1,4,2,3,1,3,2,4,1,4,2,3
+SYN00647,Female,21-24,Student,Special occasions,1,3,4,2,1,3,2,4,4,2,3,1
+SYN00648,Female,21-24,Student,Special occasions,2,3,4,1,2,3,4,1,3,2,4,1
+SYN00649,Female,18-20,Student,Everyday,3,1,4,2,3,2,4,1,3,2,4,1
+SYN00650,Female,21-24,Student,Special occasions,2,1,4,3,1,2,4,3,3,1,2,4
+SYN00651,Female,21-24,Student,Special occasions,2,1,4,3,3,1,4,2,3,2,4,1
+SYN00652,Male,21-24,Student,Everyday,1,3,2,4,2,1,3,4,2,1,3,4
+SYN00653,Female,18-20,Student,Everyday,4,1,3,2,4,2,3,1,4,1,2,3
+SYN00654,Male,25-35,Student,Everyday,1,2,3,4,1,3,4,2,1,2,4,3
+SYN00655,Male,Over 35,Student,Never,2,4,1,3,2,3,1,4,1,4,3,2
+SYN00656,Female,21-24,Professional,Special occasions,2,3,4,1,1,2,3,4,2,1,4,3
+SYN00657,Female,21-24,Professional,Special occasions,4,1,3,2,4,1,3,2,3,1,4,2
+SYN00658,Female,Over 35,Student,Everyday,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00659,Female,18-20,Student,Special occasions,2,1,3,4,1,2,4,3,3,1,4,2
+SYN00660,Prefer not to say,21-24,Student,Everyday,2,1,4,3,1,3,4,2,4,2,3,1
+SYN00661,Female,Over 35,Student,Special occasions,2,1,4,3,2,1,3,4,3,1,4,2
+SYN00662,Male,18-20,Student,Special occasions,3,4,1,2,3,4,1,2,3,4,2,1
+SYN00663,Female,21-24,Student,Special occasions,4,3,2,1,4,3,2,1,4,3,2,1
+SYN00664,Female,21-24,Student,Everyday,3,1,4,2,4,1,3,2,3,2,1,4
+SYN00665,Female,25-35,Student,Everyday,4,1,2,3,4,1,3,2,3,2,4,1
+SYN00666,Female,Over 35,Student,Everyday,4,1,2,3,4,3,1,2,4,2,1,3
+SYN00667,Female,21-24,Student,Everyday,4,3,2,1,3,2,4,1,4,2,3,1
+SYN00668,Female,21-24,Student,Special occasions,4,1,3,2,3,2,4,1,2,1,4,3
+SYN00669,Female,21-24,Student,Special occasions,2,3,4,1,2,3,4,1,1,3,4,2
+SYN00670,Prefer not to say,18-20,Professional,Everyday,2,3,1,4,2,3,1,4,3,2,1,4
+SYN00671,Female,21-24,Professional,Everyday,4,3,1,2,4,1,2,3,3,4,1,2
+SYN00672,Prefer not to say,18-20,Student,Everyday,3,4,2,1,3,1,4,2,2,1,4,3
+SYN00673,Female,21-24,Professional,Everyday,4,1,3,2,3,1,4,2,4,1,3,2
+SYN00674,Female,21-24,Student,Everyday,4,3,2,1,4,3,1,2,4,3,2,1
+SYN00675,Female,18-20,Student,Everyday,4,2,3,1,3,2,4,1,3,1,4,2
+SYN00676,Male,18-20,Other,Everyday,1,2,3,4,2,4,1,3,2,4,1,3
+SYN00677,Female,Over 35,Professional,Everyday,3,2,4,1,2,3,4,1,4,2,3,1
+SYN00678,Female,Over 35,Student,Everyday,4,1,2,3,3,1,2,4,4,1,2,3
+SYN00679,Male,21-24,Other,Special occasions,2,3,1,4,3,2,1,4,2,3,1,4
+SYN00680,Female,18-20,Professional,Special occasions,4,1,3,2,3,1,4,2,4,1,2,3
+SYN00681,Female,21-24,Other,Special occasions,3,4,1,2,1,2,3,4,2,4,3,1
+SYN00682,Male,Under 18,Student,Everyday,1,3,2,4,2,3,1,4,2,3,1,4
+SYN00683,Female,21-24,Student,Never,2,3,4,1,4,3,2,1,4,3,2,1
+SYN00684,Female,21-24,Student,Everyday,3,1,4,2,2,1,3,4,3,2,1,4
+SYN00685,Female,21-24,Professional,Special occasions,3,1,2,4,2,1,4,3,4,3,2,1
+SYN00686,Male,Over 35,Other,Never,2,4,1,3,4,3,1,2,2,3,1,4
+SYN00687,Male,21-24,Student,Special occasions,2,4,3,1,1,4,3,2,1,4,3,2
+SYN00688,Male,Over 35,Student,Everyday,3,4,2,1,1,4,2,3,3,4,1,2
+SYN00689,Female,21-24,Professional,Everyday,3,2,4,1,3,2,4,1,4,1,3,2
+SYN00690,Female,Over 35,Student,Everyday,4,3,2,1,3,2,1,4,4,3,2,1
+SYN00691,Female,Over 35,Student,Everyday,4,2,3,1,3,2,4,1,4,2,3,1
+SYN00692,Female,25-35,Professional,Special occasions,1,2,3,4,3,1,2,4,3,1,2,4
+SYN00693,Male,18-20,Student,Special occasions,1,3,2,4,2,3,1,4,1,3,2,4
+SYN00694,Male,18-20,Student,Everyday,3,2,1,4,2,3,1,4,2,3,1,4
+SYN00695,Female,25-35,Student,Everyday,3,4,1,2,3,1,4,2,4,1,3,2
+SYN00696,Male,25-35,Student,Everyday,1,4,2,3,1,4,3,2,2,4,1,3
+SYN00697,Female,18-20,Professional,Special occasions,4,2,3,1,4,1,3,2,3,1,4,2
+SYN00698,Prefer not to say,18-20,Student,Special occasions,3,2,4,1,1,3,4,2,3,2,4,1
+SYN00699,Female,25-35,Student,Everyday,4,2,3,1,3,1,4,2,4,1,3,2
+SYN00700,Male,18-20,Professional,Special occasions,2,4,3,1,1,4,3,2,1,4,2,3
+SYN00701,Female,18-20,Student,Special occasions,1,2,4,3,3,2,4,1,2,1,3,4
+SYN00702,Male,21-24,Professional,Special occasions,1,4,2,3,1,4,2,3,2,3,4,1
+SYN00703,Female,Under 18,Student,Special occasions,4,1,3,2,4,2,3,1,3,2,1,4
+SYN00704,Female,21-24,Student,Everyday,4,1,2,3,4,1,2,3,4,1,2,3
+SYN00705,Female,18-20,Student,Everyday,2,1,4,3,2,1,4,3,1,2,3,4
+SYN00706,Male,21-24,Student,Everyday,1,4,3,2,1,4,2,3,1,3,2,4
+SYN00707,Female,18-20,Student,Special occasions,3,1,4,2,2,1,4,3,3,1,4,2
+SYN00708,Female,Over 35,Student,Everyday,4,2,3,1,4,1,3,2,4,3,2,1
+SYN00709,Male,25-35,Student,Everyday,1,4,2,3,2,4,3,1,1,3,2,4
+SYN00710,Male,21-24,Student,Never,3,2,1,4,2,3,1,4,3,2,1,4
+SYN00711,Female,Under 18,Professional,Everyday,3,1,4,2,3,1,4,2,2,1,4,3
+SYN00712,Male,21-24,Student,Special occasions,3,4,2,1,3,4,1,2,3,4,2,1
+SYN00713,Female,18-20,Professional,Special occasions,2,1,3,4,3,2,1,4,1,3,2,4
+SYN00714,Prefer not to say,21-24,Student,Everyday,2,4,1,3,1,2,3,4,3,4,1,2
+SYN00715,Male,21-24,Student,Special occasions,2,4,1,3,4,3,1,2,3,4,1,2
+SYN00716,Male,21-24,Student,Special occasions,2,3,1,4,1,3,2,4,4,2,1,3
+SYN00717,Male,21-24,Student,Everyday,1,4,2,3,3,4,1,2,2,4,1,3
+SYN00718,Male,18-20,Professional,Everyday,2,1,3,4,2,1,3,4,2,1,4,3
+SYN00719,Female,18-20,Student,Never,2,1,4,3,3,1,4,2,2,1,4,3
+SYN00720,Female,21-24,Student,Everyday,4,2,3,1,3,2,4,1,3,2,4,1
+SYN00721,Male,18-20,Student,Special occasions,1,2,3,4,1,2,4,3,1,3,2,4
+SYN00722,Female,21-24,Student,Never,4,1,3,2,3,1,4,2,4,3,1,2
+SYN00723,Female,18-20,Student,Special occasions,3,1,4,2,3,1,4,2,4,1,3,2
+SYN00724,Female,25-35,Student,Everyday,4,1,3,2,4,1,3,2,4,1,3,2
+SYN00725,Male,21-24,Other,Special occasions,1,4,3,2,1,4,3,2,1,4,3,2
+SYN00726,Male,21-24,Professional,Never,2,4,1,3,2,4,1,3,2,4,1,3
+SYN00727,Female,21-24,Student,Everyday,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00728,Female,21-24,Student,Everyday,4,3,2,1,3,1,2,4,3,1,4,2
+SYN00729,Female,25-35,Student,Everyday,4,2,3,1,2,4,3,1,4,2,3,1
+SYN00730,Male,18-20,Student,Special occasions,3,4,1,2,3,1,2,4,4,3,1,2
+SYN00731,Female,25-35,Other,Everyday,2,1,4,3,3,1,4,2,3,1,4,2
+SYN00732,Male,25-35,Student,Special occasions,2,4,1,3,3,4,2,1,1,4,2,3
+SYN00733,Female,18-20,Other,Special occasions,3,1,4,2,4,1,3,2,4,2,3,1
+SYN00734,Prefer not to say,18-20,Student,Special occasions,3,4,1,2,2,4,1,3,3,4,1,2
+SYN00735,Female,18-20,Other,Special occasions,4,1,3,2,4,1,2,3,4,3,1,2
+SYN00736,Prefer not to say,21-24,Student,Special occasions,3,4,1,2,1,4,2,3,4,3,2,1
+SYN00737,Female,21-24,Other,Special occasions,2,3,4,1,1,3,4,2,4,2,3,1
+SYN00738,Female,18-20,Professional,Everyday,4,1,3,2,3,2,4,1,3,2,4,1
+SYN00739,Male,21-24,Student,Never,2,4,1,3,2,4,1,3,1,4,2,3
+SYN00740,Female,21-24,Student,Special occasions,4,2,3,1,4,1,2,3,4,2,3,1
+SYN00741,Female,21-24,Professional,Everyday,3,4,2,1,2,3,4,1,2,3,4,1
+SYN00742,Male,25-35,Student,Special occasions,2,4,1,3,2,4,1,3,2,4,1,3
+SYN00743,Female,18-20,Student,Everyday,3,1,2,4,2,1,3,4,3,1,2,4
+SYN00744,Female,Over 35,Student,Special occasions,2,3,4,1,2,4,3,1,4,3,1,2
+SYN00745,Prefer not to say,18-20,Professional,Never,1,2,3,4,1,2,3,4,1,3,2,4
+SYN00746,Male,18-20,Student,Special occasions,1,4,2,3,1,4,3,2,1,3,4,2
+SYN00747,Female,21-24,Other,Special occasions,3,1,4,2,3,1,4,2,4,1,3,2
+SYN00748,Male,18-20,Student,Special occasions,1,4,3,2,1,4,3,2,1,4,2,3
+SYN00749,Female,25-35,Professional,Special occasions,3,2,4,1,4,1,3,2,3,1,4,2
+SYN00750,Female,18-20,Student,Special occasions,4,1,2,3,4,1,2,3,4,1,2,3
+SYN00751,Male,18-20,Student,Special occasions,1,2,3,4,1,3,2,4,1,2,3,4
+SYN00752,Male,25-35,Student,Never,3,4,2,1,3,4,2,1,3,4,1,2
+SYN00753,Male,Over 35,Student,Special occasions,4,3,1,2,3,4,2,1,2,4,3,1
+SYN00754,Female,21-24,Student,Special occasions,2,1,4,3,3,1,4,2,4,2,1,3
+SYN00755,Male,25-35,Student,Everyday,1,3,4,2,1,2,4,3,1,2,3,4
+SYN00756,Female,21-24,Student,Special occasions,4,3,1,2,4,2,3,1,4,2,3,1
+SYN00757,Female,21-24,Student,Never,4,2,3,1,3,2,4,1,2,3,4,1
+SYN00758,Male,21-24,Professional,Special occasions,2,3,1,4,1,3,2,4,2,4,1,3
+SYN00759,Male,18-20,Student,Special occasions,1,4,3,2,1,4,2,3,1,2,3,4
+SYN00760,Female,21-24,Other,Never,3,2,4,1,4,2,3,1,3,2,4,1
+SYN00761,Female,Over 35,Other,Everyday,4,2,1,3,4,2,1,3,4,1,2,3
+SYN00762,Prefer not to say,18-20,Student,Special occasions,1,2,3,4,2,3,1,4,2,3,1,4
+SYN00763,Male,18-20,Student,Special occasions,1,4,2,3,2,3,1,4,1,4,2,3
+SYN00764,Female,18-20,Professional,Everyday,3,1,4,2,3,2,4,1,3,2,4,1
+SYN00765,Male,18-20,Student,Never,1,4,3,2,1,4,2,3,1,4,3,2
+SYN00766,Female,21-24,Student,Special occasions,4,2,3,1,3,2,4,1,4,1,3,2
+SYN00767,Male,18-20,Student,Everyday,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00768,Male,21-24,Student,Everyday,2,3,1,4,2,3,1,4,2,3,1,4
+SYN00769,Female,Over 35,Student,Special occasions,3,1,4,2,4,1,3,2,3,1,4,2
+SYN00770,Female,18-20,Professional,Everyday,3,1,4,2,3,1,4,2,3,2,4,1
+SYN00771,Male,21-24,Professional,Everyday,2,4,1,3,1,4,2,3,1,4,2,3
+SYN00772,Female,18-20,Professional,Everyday,4,1,2,3,4,2,1,3,3,1,2,4
+SYN00773,Male,18-20,Student,Special occasions,2,4,1,3,1,3,2,4,2,3,1,4
+SYN00774,Female,18-20,Student,Special occasions,4,2,3,1,4,3,2,1,4,3,2,1
+SYN00775,Female,25-35,Professional,Special occasions,2,3,1,4,1,2,3,4,1,2,4,3
+SYN00776,Male,18-20,Student,Everyday,2,4,1,3,1,2,4,3,4,2,1,3
+SYN00777,Female,21-24,Professional,Never,1,2,4,3,2,3,4,1,3,1,4,2
+SYN00778,Female,21-24,Student,Special occasions,4,2,3,1,4,1,3,2,3,1,4,2
+SYN00779,Female,21-24,Student,Everyday,2,1,4,3,2,1,4,3,3,2,1,4
+SYN00780,Female,18-20,Professional,Everyday,3,1,4,2,3,1,4,2,3,2,4,1
+SYN00781,Female,25-35,Student,Everyday,4,3,2,1,4,2,1,3,4,3,2,1
+SYN00782,Male,18-20,Student,Everyday,2,1,4,3,1,2,4,3,1,3,2,4
+SYN00783,Female,18-20,Professional,Special occasions,4,1,2,3,2,1,3,4,3,1,2,4
+SYN00784,Female,18-20,Professional,Never,4,3,2,1,4,2,3,1,4,2,1,3
+SYN00785,Female,18-20,Student,Everyday,2,1,4,3,3,1,4,2,4,1,2,3
+SYN00786,Male,21-24,Student,Special occasions,2,3,1,4,2,4,1,3,2,4,1,3
+SYN00787,Female,18-20,Student,Never,4,1,3,2,3,2,4,1,3,1,4,2
+SYN00788,Female,21-24,Student,Special occasions,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00789,Female,21-24,Professional,Special occasions,4,3,1,2,4,3,1,2,3,4,1,2
+SYN00790,Prefer not to say,18-20,Professional,Special occasions,1,4,2,3,3,4,2,1,2,3,1,4
+SYN00791,Female,18-20,Other,Never,3,2,4,1,2,1,4,3,2,1,4,3
+SYN00792,Female,Over 35,Student,Never,3,1,4,2,4,1,3,2,3,1,4,2
+SYN00793,Male,18-20,Student,Special occasions,1,4,2,3,3,4,1,2,1,4,2,3
+SYN00794,Male,21-24,Student,Special occasions,4,3,1,2,4,3,2,1,3,4,2,1
+SYN00795,Female,21-24,Student,Everyday,3,1,4,2,2,1,3,4,3,1,4,2
+SYN00796,Female,18-20,Student,Special occasions,1,3,4,2,1,2,4,3,1,3,4,2
+SYN00797,Female,18-20,Student,Never,3,1,4,2,4,1,3,2,4,1,2,3
+SYN00798,Female,25-35,Professional,Everyday,3,1,4,2,4,3,1,2,1,2,4,3
+SYN00799,Prefer not to say,21-24,Student,Everyday,1,2,3,4,1,2,3,4,1,2,3,4
+SYN00800,Male,25-35,Student,Special occasions,3,1,2,4,1,3,2,4,2,4,1,3
+SYN00801,Male,21-24,Student,Special occasions,3,1,2,4,2,1,4,3,2,1,3,4
+SYN00802,Female,18-20,Student,Everyday,3,1,4,2,4,1,3,2,1,3,4,2
+SYN00803,Male,18-20,Student,Special occasions,3,2,1,4,1,3,2,4,3,1,2,4
+SYN00804,Male,25-35,Other,Everyday,1,4,2,3,2,4,3,1,1,4,2,3
+SYN00805,Female,21-24,Professional,Everyday,4,1,3,2,4,1,3,2,3,2,4,1
+SYN00806,Female,25-35,Other,Special occasions,2,1,4,3,2,1,4,3,2,1,4,3
+SYN00807,Female,18-20,Student,Everyday,3,4,2,1,3,2,4,1,1,2,4,3
+SYN00808,Female,25-35,Student,Everyday,4,2,3,1,4,3,2,1,4,2,3,1
+SYN00809,Male,18-20,Student,Everyday,1,3,2,4,1,4,3,2,2,3,1,4
+SYN00810,Female,21-24,Student,Everyday,4,1,3,2,3,4,2,1,3,4,2,1
+SYN00811,Female,21-24,Professional,Everyday,2,3,4,1,2,4,3,1,2,3,4,1
+SYN00812,Prefer not to say,18-20,Student,Everyday,2,1,4,3,2,1,3,4,1,2,3,4
+SYN00813,Female,Over 35,Student,Everyday,3,2,4,1,3,2,4,1,4,2,3,1
+SYN00814,Female,Over 35,Professional,Special occasions,1,3,2,4,2,4,3,1,1,2,4,3
+SYN00815,Female,21-24,Student,Everyday,1,3,4,2,3,2,4,1,3,2,4,1
+SYN00816,Female,18-20,Student,Special occasions,4,2,3,1,4,1,3,2,4,2,3,1
+SYN00817,Male,18-20,Student,Everyday,1,2,3,4,3,1,2,4,4,2,1,3
+SYN00818,Female,21-24,Student,Special occasions,4,1,2,3,2,4,1,3,2,4,1,3
+SYN00819,Male,18-20,Other,Special occasions,1,4,2,3,1,3,2,4,1,2,3,4
+SYN00820,Female,18-20,Student,Special occasions,3,1,2,4,4,1,2,3,3,2,1,4
+SYN00821,Female,25-35,Student,Special occasions,4,1,3,2,4,1,2,3,3,1,4,2
+SYN00822,Female,21-24,Student,Everyday,4,2,3,1,4,2,3,1,4,3,2,1
+SYN00823,Male,21-24,Student,Special occasions,1,4,2,3,1,2,3,4,1,2,3,4
+SYN00824,Male,18-20,Professional,Special occasions,2,4,1,3,2,3,1,4,2,3,1,4
+SYN00825,Female,21-24,Professional,Everyday,4,3,2,1,4,3,2,1,4,3,1,2
+SYN00826,Female,18-20,Student,Special occasions,3,2,4,1,3,1,4,2,3,1,4,2
+SYN00827,Female,18-20,Student,Special occasions,4,3,2,1,4,3,2,1,4,2,3,1
+SYN00828,Male,21-24,Professional,Everyday,3,4,2,1,2,3,4,1,3,2,4,1
+SYN00829,Female,21-24,Student,Everyday,4,3,1,2,3,2,4,1,2,3,4,1
+SYN00830,Male,25-35,Student,Special occasions,2,3,1,4,2,3,1,4,2,4,1,3
+SYN00831,Male,25-35,Other,Everyday,2,3,1,4,1,3,2,4,2,4,1,3
+SYN00832,Female,21-24,Student,Everyday,4,1,3,2,3,2,4,1,3,1,4,2
+SYN00833,Female,18-20,Student,Everyday,2,1,4,3,2,1,4,3,2,1,4,3
+SYN00834,Female,18-20,Professional,Everyday,3,1,4,2,4,1,3,2,4,1,3,2
+SYN00835,Male,25-35,Student,Special occasions,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00836,Female,21-24,Student,Everyday,3,2,4,1,3,1,4,2,3,1,4,2
+SYN00837,Female,18-20,Student,Everyday,2,4,3,1,3,2,4,1,2,4,3,1
+SYN00838,Female,18-20,Student,Everyday,2,1,3,4,2,1,4,3,3,1,2,4
+SYN00839,Male,18-20,Student,Special occasions,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00840,Female,21-24,Student,Special occasions,3,2,4,1,4,1,3,2,3,2,4,1
+SYN00841,Female,18-20,Professional,Special occasions,3,1,4,2,1,2,4,3,3,1,4,2
+SYN00842,Female,21-24,Student,Special occasions,1,2,3,4,1,2,3,4,1,2,4,3
+SYN00843,Female,Over 35,Other,Everyday,2,3,4,1,3,4,2,1,4,3,2,1
+SYN00844,Female,21-24,Student,Special occasions,1,2,3,4,2,3,4,1,4,1,3,2
+SYN00845,Male,25-35,Student,Everyday,1,2,3,4,3,2,1,4,1,3,2,4
+SYN00846,Male,21-24,Student,Special occasions,3,2,4,1,1,4,3,2,3,4,2,1
+SYN00847,Male,18-20,Other,Everyday,1,3,4,2,2,3,4,1,1,3,4,2
+SYN00848,Female,Over 35,Student,Special occasions,4,1,3,2,3,2,4,1,3,1,4,2
+SYN00849,Male,25-35,Student,Never,1,2,3,4,3,1,4,2,1,2,3,4
+SYN00850,Female,Over 35,Student,Everyday,4,2,3,1,4,2,3,1,4,2,3,1
+SYN00851,Male,Over 35,Student,Everyday,2,3,1,4,3,1,2,4,1,3,2,4
+SYN00852,Male,18-20,Other,Never,1,4,2,3,1,2,3,4,2,1,3,4
+SYN00853,Female,21-24,Other,Special occasions,4,2,3,1,3,2,4,1,3,2,4,1
+SYN00854,Male,25-35,Student,Never,3,4,1,2,4,3,2,1,3,4,2,1
+SYN00855,Female,21-24,Student,Everyday,4,1,3,2,4,1,2,3,3,1,2,4
+SYN00856,Male,Over 35,Student,Special occasions,2,3,1,4,3,2,1,4,2,3,1,4
+SYN00857,Female,18-20,Student,Special occasions,2,1,4,3,3,2,4,1,3,1,4,2
+SYN00858,Male,18-20,Other,Special occasions,1,2,3,4,1,2,3,4,1,2,3,4
+SYN00859,Female,Under 18,Student,Everyday,1,2,3,4,2,1,4,3,2,3,1,4
+SYN00860,Female,18-20,Student,Everyday,3,1,4,2,3,1,4,2,2,1,4,3
+SYN00861,Male,21-24,Other,Special occasions,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00862,Female,18-20,Student,Special occasions,4,2,1,3,4,3,1,2,4,3,2,1
+SYN00863,Female,21-24,Student,Everyday,3,1,4,2,4,2,3,1,4,2,3,1
+SYN00864,Male,21-24,Professional,Everyday,2,3,1,4,1,2,3,4,2,3,4,1
+SYN00865,Male,18-20,Student,Everyday,3,4,2,1,3,4,1,2,2,4,1,3
+SYN00866,Female,21-24,Professional,Special occasions,1,3,4,2,4,2,3,1,3,2,4,1
+SYN00867,Male,18-20,Professional,Special occasions,1,4,3,2,3,4,2,1,2,3,4,1
+SYN00868,Female,18-20,Professional,Everyday,4,2,3,1,4,2,1,3,4,3,2,1
+SYN00869,Male,21-24,Professional,Special occasions,2,3,1,4,1,3,2,4,1,4,2,3
+SYN00870,Male,21-24,Student,Special occasions,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00871,Male,25-35,Student,Never,1,3,4,2,1,2,4,3,3,1,4,2
+SYN00872,Female,21-24,Professional,Everyday,4,2,3,1,4,1,2,3,4,1,2,3
+SYN00873,Female,18-20,Student,Special occasions,3,2,4,1,3,2,4,1,3,2,4,1
+SYN00874,Male,Over 35,Student,Everyday,2,4,1,3,3,1,2,4,3,4,2,1
+SYN00875,Female,25-35,Student,Everyday,2,3,4,1,3,2,4,1,2,3,4,1
+SYN00876,Male,18-20,Student,Never,3,2,1,4,2,3,1,4,3,4,1,2
+SYN00877,Male,18-20,Student,Everyday,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00878,Female,25-35,Student,Never,1,4,2,3,2,4,3,1,2,3,1,4
+SYN00879,Female,21-24,Professional,Special occasions,2,1,4,3,3,1,2,4,1,2,3,4
+SYN00880,Male,25-35,Student,Everyday,3,1,2,4,4,1,3,2,2,1,3,4
+SYN00881,Male,21-24,Other,Special occasions,2,4,1,3,4,3,1,2,2,4,1,3
+SYN00882,Male,25-35,Professional,Special occasions,1,3,2,4,1,4,2,3,1,3,2,4
+SYN00883,Male,18-20,Student,Everyday,2,3,1,4,1,4,2,3,2,3,1,4
+SYN00884,Female,25-35,Professional,Everyday,2,3,1,4,2,3,1,4,4,3,2,1
+SYN00885,Female,18-20,Student,Special occasions,3,2,4,1,2,3,4,1,3,1,4,2
+SYN00886,Female,Over 35,Student,Special occasions,2,1,3,4,3,1,4,2,2,1,3,4
+SYN00887,Male,18-20,Professional,Everyday,2,1,4,3,2,4,3,1,3,1,4,2
+SYN00888,Female,Over 35,Student,Never,4,3,2,1,4,3,2,1,4,3,2,1
+SYN00889,Male,18-20,Student,Special occasions,3,2,1,4,1,3,2,4,1,3,2,4
+SYN00890,Female,21-24,Student,Special occasions,3,1,4,2,3,1,4,2,2,1,4,3
+SYN00891,Female,25-35,Student,Never,3,4,1,2,3,4,1,2,3,2,4,1
+SYN00892,Female,21-24,Student,Everyday,2,3,4,1,2,4,3,1,2,3,4,1
+SYN00893,Female,21-24,Professional,Everyday,2,1,3,4,2,1,4,3,2,1,4,3
+SYN00894,Female,21-24,Student,Everyday,1,2,4,3,3,1,4,2,1,2,4,3
+SYN00895,Male,21-24,Student,Everyday,2,1,3,4,1,2,3,4,3,1,2,4
+SYN00896,Female,Over 35,Student,Never,2,3,1,4,3,2,4,1,1,4,2,3
+SYN00897,Female,21-24,Student,Special occasions,4,3,1,2,3,4,2,1,4,3,2,1
+SYN00898,Female,21-24,Student,Special occasions,3,1,4,2,3,1,4,2,4,1,3,2
+SYN00899,Male,21-24,Other,Special occasions,3,1,2,4,3,1,2,4,4,3,2,1
+SYN00900,Male,25-35,Student,Everyday,1,4,2,3,2,4,1,3,4,2,1,3
+SYN00901,Female,Over 35,Professional,Special occasions,3,1,4,2,4,2,3,1,4,2,1,3
+SYN00902,Male,18-20,Student,Everyday,4,1,2,3,4,1,2,3,4,3,2,1
+SYN00903,Female,18-20,Student,Special occasions,3,2,4,1,3,1,4,2,4,2,3,1
+SYN00904,Male,21-24,Student,Everyday,1,3,2,4,1,4,2,3,1,4,3,2
+SYN00905,Male,18-20,Student,Special occasions,2,4,1,3,1,4,2,3,2,4,1,3
+SYN00906,Female,Over 35,Professional,Special occasions,4,1,3,2,4,2,3,1,3,1,4,2
+SYN00907,Female,25-35,Professional,Never,3,2,4,1,3,2,4,1,3,2,4,1
+SYN00908,Female,25-35,Student,Special occasions,4,1,2,3,3,1,2,4,4,1,2,3
+SYN00909,Female,18-20,Other,Everyday,4,1,3,2,3,1,4,2,4,1,3,2
+SYN00910,Prefer not to say,18-20,Student,Special occasions,2,4,1,3,4,2,1,3,4,3,1,2
+SYN00911,Male,21-24,Professional,Special occasions,3,2,1,4,3,2,1,4,2,3,1,4
+SYN00912,Male,18-20,Student,Special occasions,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00913,Female,21-24,Professional,Everyday,3,1,4,2,4,1,3,2,3,1,4,2
+SYN00914,Female,18-20,Student,Everyday,4,2,3,1,4,2,3,1,4,1,2,3
+SYN00915,Female,Over 35,Student,Special occasions,4,3,2,1,4,1,3,2,4,2,3,1
+SYN00916,Female,21-24,Student,Special occasions,2,1,4,3,3,1,4,2,2,1,4,3
+SYN00917,Female,25-35,Student,Everyday,4,3,1,2,3,4,2,1,4,3,2,1
+SYN00918,Male,18-20,Professional,Special occasions,1,3,2,4,1,3,2,4,2,4,1,3
+SYN00919,Female,21-24,Student,Special occasions,3,1,2,4,3,1,2,4,1,3,2,4
+SYN00920,Female,21-24,Student,Everyday,4,1,2,3,4,1,3,2,2,1,4,3
+SYN00921,Female,18-20,Student,Special occasions,4,3,2,1,4,2,3,1,3,1,4,2
+SYN00922,Female,21-24,Student,Everyday,3,2,4,1,3,1,4,2,3,1,4,2
+SYN00923,Male,18-20,Professional,Everyday,4,1,2,3,3,2,1,4,3,2,1,4
+SYN00924,Female,18-20,Student,Everyday,2,1,4,3,3,1,4,2,3,1,4,2
+SYN00925,Female,25-35,Student,Never,4,2,3,1,4,1,3,2,4,3,2,1
+SYN00926,Male,21-24,Student,Special occasions,3,4,1,2,3,4,1,2,3,4,1,2
+SYN00927,Male,21-24,Professional,Special occasions,4,3,1,2,2,4,3,1,2,4,3,1
+SYN00928,Female,25-35,Student,Never,3,2,4,1,3,1,4,2,2,1,4,3
+SYN00929,Male,18-20,Student,Special occasions,1,3,4,2,1,2,4,3,1,2,4,3
+SYN00930,Female,21-24,Professional,Everyday,3,1,4,2,3,1,4,2,3,1,4,2
+SYN00931,Male,Under 18,Student,Never,4,2,1,3,3,2,1,4,3,2,1,4
+SYN00932,Female,18-20,Other,Special occasions,3,2,4,1,2,3,4,1,3,2,4,1
+SYN00933,Female,21-24,Student,Never,4,1,3,2,3,1,4,2,3,1,4,2
+SYN00934,Male,25-35,Student,Special occasions,3,4,1,2,2,4,1,3,2,4,1,3
+SYN00935,Female,21-24,Student,Never,3,1,4,2,4,2,3,1,2,1,4,3
+SYN00936,Female,18-20,Student,Special occasions,4,1,2,3,4,1,3,2,4,1,3,2
+SYN00937,Female,18-20,Student,Everyday,1,4,3,2,1,3,2,4,1,4,3,2
+SYN00938,Male,18-20,Other,Special occasions,3,2,1,4,4,1,2,3,4,2,1,3
+SYN00939,Male,25-35,Student,Everyday,1,4,2,3,2,4,1,3,1,4,2,3
+SYN00940,Male,21-24,Student,Special occasions,1,4,2,3,3,4,1,2,1,4,2,3
+SYN00941,Male,25-35,Student,Everyday,1,4,3,2,1,4,3,2,1,4,3,2
+SYN00942,Female,21-24,Professional,Special occasions,4,1,3,2,4,2,3,1,4,1,3,2
+SYN00943,Female,18-20,Student,Everyday,3,4,2,1,3,4,2,1,3,4,1,2
+SYN00944,Male,18-20,Student,Special occasions,2,4,3,1,2,4,3,1,2,4,3,1
+SYN00945,Female,18-20,Student,Never,4,1,3,2,4,2,3,1,4,1,2,3
+SYN00946,Female,18-20,Professional,Everyday,2,3,4,1,4,1,3,2,3,2,4,1
+SYN00947,Female,18-20,Professional,Special occasions,3,1,4,2,2,1,4,3,3,1,4,2
+SYN00948,Male,18-20,Student,Never,1,3,2,4,1,3,2,4,1,4,2,3
+SYN00949,Female,25-35,Professional,Special occasions,4,1,3,2,4,2,3,1,4,2,3,1
+SYN00950,Male,18-20,Student,Special occasions,1,2,3,4,3,2,1,4,4,2,1,3
+SYN00951,Female,21-24,Student,Special occasions,4,1,2,3,3,2,1,4,3,2,1,4
+SYN00952,Male,18-20,Student,Everyday,1,3,4,2,4,3,2,1,2,3,4,1
+SYN00953,Female,21-24,Student,Special occasions,4,2,3,1,4,3,2,1,3,1,4,2
+SYN00954,Female,Over 35,Student,Special occasions,4,3,2,1,4,2,3,1,4,3,2,1
+SYN00955,Male,18-20,Student,Special occasions,1,4,3,2,1,3,4,2,1,4,3,2
+SYN00956,Female,18-20,Student,Special occasions,4,2,3,1,4,1,3,2,4,1,3,2
+SYN00957,Female,25-35,Student,Special occasions,4,1,3,2,4,2,3,1,3,2,4,1
+SYN00958,Prefer not to say,21-24,Student,Everyday,4,1,3,2,2,3,4,1,1,2,4,3
+SYN00959,Female,25-35,Student,Special occasions,3,1,4,2,3,1,4,2,2,1,4,3
+SYN00960,Male,25-35,Student,Everyday,1,3,2,4,1,3,4,2,1,3,4,2
+SYN00961,Female,21-24,Student,Special occasions,4,3,2,1,3,2,4,1,3,2,4,1
+SYN00962,Male,18-20,Student,Special occasions,1,4,2,3,1,4,3,2,1,4,2,3
+SYN00963,Female,25-35,Professional,Special occasions,2,3,4,1,3,2,4,1,4,3,2,1
+SYN00964,Female,21-24,Professional,Special occasions,3,2,1,4,3,1,2,4,4,1,3,2
+SYN00965,Male,25-35,Professional,Never,1,3,2,4,1,4,3,2,1,3,4,2
+SYN00966,Female,18-20,Student,Everyday,4,1,2,3,4,2,3,1,4,1,3,2
+SYN00967,Male,21-24,Student,Special occasions,1,3,2,4,1,3,2,4,1,3,2,4
+SYN00968,Male,25-35,Professional,Special occasions,1,3,2,4,1,4,2,3,1,4,3,2
+SYN00969,Male,21-24,Student,Everyday,1,4,3,2,2,4,1,3,2,3,1,4
+SYN00970,Male,25-35,Student,Everyday,2,4,1,3,1,2,3,4,1,3,2,4
+SYN00971,Female,21-24,Student,Special occasions,2,1,4,3,3,2,1,4,3,1,4,2
+SYN00972,Female,Over 35,Student,Everyday,1,3,2,4,1,2,3,4,1,2,3,4
+SYN00973,Male,18-20,Student,Never,1,4,3,2,1,3,2,4,1,4,2,3
+SYN00974,Male,25-35,Professional,Special occasions,2,1,4,3,2,4,3,1,4,2,3,1
+SYN00975,Female,18-20,Student,Special occasions,2,4,3,1,3,1,4,2,4,2,3,1
+SYN00976,Male,Under 18,Student,Everyday,3,4,1,2,4,1,2,3,2,4,1,3
+SYN00977,Male,Over 35,Student,Everyday,4,3,1,2,4,3,2,1,3,4,2,1
+SYN00978,Male,25-35,Student,Special occasions,3,4,1,2,2,4,1,3,1,4,2,3
+SYN00979,Female,Over 35,Student,Never,3,2,4,1,3,1,4,2,4,2,3,1
+SYN00980,Male,21-24,Student,Everyday,1,2,3,4,1,2,3,4,2,1,3,4
+SYN00981,Male,21-24,Student,Special occasions,1,4,2,3,1,4,2,3,1,4,2,3
+SYN00982,Male,21-24,Student,Never,2,4,3,1,4,3,2,1,3,4,2,1
+SYN00983,Female,21-24,Student,Special occasions,3,2,4,1,4,3,2,1,4,2,3,1
+SYN00984,Female,21-24,Student,Special occasions,4,2,1,3,4,1,2,3,4,1,2,3
+SYN00985,Male,25-35,Student,Special occasions,2,4,1,3,1,4,3,2,1,3,4,2
+SYN00986,Female,25-35,Professional,Everyday,3,2,4,1,2,1,4,3,3,2,4,1
+SYN00987,Female,Over 35,Student,Special occasions,3,1,4,2,2,4,3,1,3,2,4,1
+SYN00988,Male,25-35,Student,Everyday,2,3,1,4,2,3,1,4,1,3,2,4
+SYN00989,Male,21-24,Professional,Never,1,4,2,3,3,4,2,1,2,4,1,3
+SYN00990,Male,21-24,Professional,Special occasions,3,1,2,4,4,2,3,1,2,1,3,4
+SYN00991,Female,18-20,Student,Special occasions,4,3,2,1,2,3,4,1,2,4,3,1
+SYN00992,Female,18-20,Professional,Special occasions,4,1,3,2,4,3,2,1,4,2,1,3
+SYN00993,Female,21-24,Student,Special occasions,4,3,1,2,4,2,3,1,4,1,2,3
+SYN00994,Female,25-35,Other,Special occasions,2,1,3,4,3,1,4,2,2,1,3,4
+SYN00995,Male,18-20,Student,Never,2,4,3,1,1,4,2,3,1,4,3,2
+SYN00996,Female,21-24,Professional,Special occasions,3,1,4,2,4,2,3,1,4,2,3,1
+SYN00997,Female,25-35,Student,Special occasions,4,2,1,3,2,4,1,3,4,2,1,3
+SYN00998,Female,18-20,Student,Everyday,3,1,4,2,3,1,4,2,4,2,3,1
+SYN00999,Female,21-24,Student,Special occasions,2,1,4,3,2,4,3,1,2,4,3,1

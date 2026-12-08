@@ -1,21 +1,42 @@
-SYNTHETIC data written: data/synthetic_ratings.csv, synthetic_quiz.csv, synthetic_truth_*.csv
-1000 people (329 test), 10,154 ratings of 1,684 real perfumes, seed 0
+SYNTHETIC data: fake survey takers. Demo and development only, NOT validation.
+real Amazon ratings with a mapped family: 7678 (1489 people)
 
-CALIBRATED on real Amazon ratings:
-  star shares 1-5 (real = synthetic by construction): [0.051, 0.054, 0.123, 0.192, 0.58]
-  ratings per person and perfume popularity: resampled from the real data
-  leniency sd 1.2 -> sd of person averages 0.67 (real 0.71)
-  quality weight 0.15 -> corr(stars, Fragrantica rating) 0.043 (real 0.039)
-  scent space: PCA of real accords; persona centres from real perfumes with the anchor accords
+LEARNED from Amazon, per category:
+  candle  stars 1-5 11% 10% 14% 16% 49% | generosity sd 0.48 | product quality sd 0.14 | noise sd 1.30 | products 1990
+          family appeal (stars, centred) fresh -0.04, floral +0.14, woody -0.11, sweet +0.01
+  perfume stars 1-5 5% 5% 12% 19% 58% | generosity sd 0.57 | product quality sd 0.11 | noise sd 1.02 | products 1713
+          family appeal (stars, centred) fresh -0.01, floral +0.00, woody +0.05, sweet -0.04
+  gender: perfume buyers mostly women's 49%, men's 24%, mixed 27%
+  taste shift men vs women (sd): fresh +1.43, floral -1.72, woody +1.14, sweet -0.96
 
-MADE UP:
-  taste weight 1.0, hidden-trait weight 0.5, person spread 0.2, choice tilt 0.5
-  personas and shares: fresh & citrus 30%, sweet gourmand 25%, floral & powdery 25%, woody & spicy 20%
-  quiz: answer = 3.5 + 1.0 x closeness + 0.6 x style + noise sd 0.8, rounded to 1-6
+Taste strength calibration (split-half taste agreement, both categories pooled):
+  real: +0.016 (95% bootstrap interval -0.012 to +0.042)
+  simulated by strength: 0.0: -0.002, 0.1: -0.011, 0.2: +0.003, 0.3: +0.002, 0.4: +0.007, 0.5: +0.015, 0.6: +0.021, 0.7: +0.046, 0.8: +0.043, 0.9: +0.048, 1.0: +0.059, 1.1: +0.063, 1.2: +0.070, 1.3: +0.080, 1.4: +0.084, 1.5: +0.095, 1.6: +0.096
+  strengths consistent with the real interval: 0.0 to 0.6
+  -> none = 0.0, amazon_max = 0.6 (LEARNED; best single guess 0.5, too noisy to use); strong = 1.5 (MADE UP)
 
-Share of the latent score's variance from each part (before cutting into stars):
-  leniency (person)              39%
-  quality (Fragrantica rating)   1%
-  scent taste                    27%
-  hidden trait                   7%
-  noise                          27%
+MADE UP: survey noise 0.6, 10 products per category per person, independent family tastes, about-you shares {'age_range': {'Under 18': 0.03, '18-20': 0.35, '21-24': 0.37, '25-35': 0.15, 'Over 35': 0.1}, 'employment': {'Student': 0.7, 'Professional': 0.22, 'Other': 0.08}, 'wear_frequency': {'Everyday': 0.45, 'Special occasions': 0.45, 'Never': 0.1}}
+
+[none] strength 0.0 -> 1000 people (310 test), 20000 ratings
+  candle  stars 1-5: 11% 10% 14% 16% 49%
+  perfume stars 1-5: 5% 5% 12% 19% 58%
+  perfume taste explains 0% of the hidden liking behind the stars
+  candle  taste explains 0% of the hidden liking behind the stars
+  perfume-grid #1 = truly favourite family: 72% (chance 25%)
+  smell-grid vs perfume-grid rank correlation, same family: 0.61
+
+[amazon_max] strength 0.6 -> 1000 people (310 test), 20000 ratings
+  candle  stars 1-5: 11% 10% 14% 16% 49%
+  perfume stars 1-5: 5% 5% 12% 19% 58%
+  perfume taste explains 9% of the hidden liking behind the stars
+  candle  taste explains 13% of the hidden liking behind the stars
+  perfume-grid #1 = truly favourite family: 72% (chance 25%)
+  smell-grid vs perfume-grid rank correlation, same family: 0.61
+
+[strong] strength 1.5 -> 1000 people (310 test), 20000 ratings
+  candle  stars 1-5: 11% 10% 14% 16% 49%
+  perfume stars 1-5: 5% 5% 12% 19% 58%
+  perfume taste explains 38% of the hidden liking behind the stars
+  candle  taste explains 48% of the hidden liking behind the stars
+  perfume-grid #1 = truly favourite family: 72% (chance 25%)
+  smell-grid vs perfume-grid rank correlation, same family: 0.61

@@ -65,40 +65,26 @@ Candle titles usually name the scent, which is why this works far better than th
 perfume text. Using the bullet points as well would keep 1,744 people (144 with 7+), but the
 hand check found those tags wrong 4 times out of 4, so they are not used.
 
-## synthetic_*.csv (SYNTHETIC: fake people, real perfumes)
+## synthetic_*.csv (SYNTHETIC: fake survey takers, real perfumes and candles)
 
-Built by `build_synthetic.py` (no download; reads `amazon_clean.csv` to calibrate). For demo and
-development of the quiz-to-perfume flow only, never for validation. Details, knobs and which are
-MADE UP: `synthetic/README.md`.
+Built by `build_synthetic.py` (no download; learns from `amazon_clean.csv` and
+`amazon_candles.csv`). Fake people fill out the "Find Your Scent" Google Form (gender, age range,
+employment, wear frequency, and the three 1-4 ranking grids) and rate 10 real perfumes and 10
+real candles. For demo and development only, never for validation. The script's docstring says
+which settings are LEARNED from Amazon and which are MADE UP; its printout is
+`synthetic_build_output.txt`.
 
-| file | rows |
-|---|---|
-| `synthetic_ratings.csv` (same columns as `amazon_clean.csv`; `split` = 30% of people) | 10,154 ratings, 1,000 people, 1,684 perfumes |
-| `synthetic_quiz.csv` (9 everyday-smell answers, 1-6) | 1,000 people |
-| `synthetic_truth_people.csv`, `synthetic_truth_ratings.csv` (ANSWER KEY, read only by `synthetic/check.py`) | 1,000 / 10,154 |
+Each grid has one option per scent family (fresh, floral, woody, sweet). Products get family
+shares from their accords or title tags through a hand-made map (`FAMILY_OF` in the script).
 
-`synthetic_build_output.txt` is the build script's printout (calibration and variance shares).
+Amazon cannot pin down how much scent taste moves stars: any taste strength from 0 to 0.6 gives
+simulated reviewers the same split-half taste agreement as the real ones. So three versions are
+written, `L` = `none` (0: taste explains none of the liking), `amazon_max` (0.6, the most Amazon
+allows: taste explains 9% of liking for perfumes, 13% for candles) and `strong` (1.5, MADE UP:
+38% / 48%). Product quality varies little on Amazon (sd 0.11-0.14 stars), and so it does here.
 
-## reviewquiz_*.csv (REAL reviewers, quiz answers INFERRED from their reviews)
-
-Built by `build_review_quiz.py` from `amazon_clean.csv` (264 perfume reviewers) and
-`amazon_candles.csv` (495 candle reviewers with 4+ ratings), plus their review text.
-
-- **Real:** the people, the products, the stars, the review text.
-- **Inferred:** the 9 quiz answers. For each person, half of their reviews (random, seed 0) are
-  read to fill in the quiz; the other half are the ratings the models predict. A rating never
-  feeds the answers used to predict it.
-- **Made up (same knobs as the synthetic data):** answer style (0.3 from the person's real
-  generosity, rest chance) and self-report noise (sd 0.8 answer points).
-
-An answer is 3.5 + how much the person rated products of that smell above their own average,
-counting each review that names the smell (e.g. "vanilla", "pine", "laundry") once more, shrunk
-toward neutral when there is little evidence. About half of people have any evidence for a given
-smell; the rest answer from style and noise only.
-
-| file | one row per | contents |
+| file | one row per | rows |
 |---|---|---|
-| `reviewquiz_ratings.csv` | (person, product) | the outcome half; same columns as `synthetic_ratings.csv` plus `source` (perfume / candle); `split` holds out 30% of people |
-| `reviewquiz_quiz.csv` | person | the 9 inferred answers, 1-6 |
-| `reviewquiz_evidence.csv` | person | how many reviews informed each answer |
-| `reviewquiz_build_output.txt` | | counts printed by the build |
+| `synthetic_L_survey.csv` | person | 1,000 |
+| `synthetic_L_ratings.csv` (`split`: 30% of people are test) | (person, product) | 20,000 |
+| `synthetic_L_truth.csv` (ANSWER KEY: true taste and generosity; models must not read it) | person | 1,000 |

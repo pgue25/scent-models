@@ -1,0 +1,81 @@
+SYNTHETIC DATA (strong): fake survey takers. Demo and development only, NOT validation.
+
+=== 1. Data ===
+source: data/synthetic_strong_*.csv; 20,000 ratings, one row per (person, product), 1000 people
+outcome: liked = 4-5 stars  <- OUTCOME  (71% of ratings are liked)
+inputs (40): survey answers, about-you answers, product family shares and category, matches
+
+=== 2. Split ===
+30% of PEOPLE held out (seed 0): 690 train / 310 test people
+
+=== 3. Fit (classification tree, depth by 5-fold CV grouped by person, balanced classes, 50+ rows per leaf) ===
+chosen depth 3, 8 leaves
+most used inputs (share of the tree's improvement):
+match_total    0.984
+candle         0.016
+top of the tree:
+|--- match_total <= -0.13
+|   |--- match_total <= -0.68
+|   |   |--- match_total <= -1.17
+|   |   |   |--- class: 0
+|   |   |--- match_total >  -1.17
+|   |   |   |--- class: 0
+|   |--- match_total >  -0.68
+|   |   |--- match_total <= -0.38
+|   |   |   |--- class: 0
+|   |   |--- match_total >  -0.38
+|   |   |   |--- class: 0
+|--- match_total >  -0.13
+|   |--- match_total <= 0.17
+|   |   |--- candle <= 0.50
+|   |   |   |--- class: 1
+|   |   |--- candle >  0.50
+
+=== 4. Test people ===
+(a) liked or not:
+                                        accuracy  precision  recall  balanced acc.
+baseline: always 'liked' (most common)     0.715      0.715   1.000          0.500
+tree without survey grids                  0.642      0.810   0.652          0.635
+tree with survey                           0.689      0.864   0.670          0.703
+confusion matrix, tree with survey:
+                   pred: not liked  pred: liked
+actual: not liked             1303          467
+actual: liked                 1463         2967
+(b) ranking each test person's 20 held-out products by P(liked):
+                              top_is_best  top_liked  spearman
+baseline: best-rated product        0.607      0.779     0.095
+tree without survey grids           0.743      0.882     0.309
+tree with survey                    0.837      0.933     0.481
+people scored: 310
+  top_is_best: tree with survey minus best-rated baseline +0.230 (95% CI +0.175 to +0.286)
+  top_liked: tree with survey minus best-rated baseline +0.154 (95% CI +0.110 to +0.199)
+  spearman: tree with survey minus best-rated baseline +0.386 (95% CI +0.350 to +0.421)
+(the tree gives many products the same P(liked); ties are broken at random, averaged)
+
+=== 5. Decision: show a product if P(liked) > 0.5 ===
+new input: woman, 18-20, ranks the fresh option first in every grid, woody last
+  perfumes: shows 70% of 1,289; highest P(liked) 0.84 for e.g.:
+    avon haiku-reflection                                        (floral;aquatic;fresh;fruity;sweet)
+    al-rehab lovely                                              (citrus;floral;musky;fresh;powdery)
+    myrurgia yacht-man-red                                       (warm spicy;fresh spicy;citrus;musky;aromatic)
+  candles: shows 67% of 1,805; highest P(liked) 0.84 for e.g.:
+    7oz Armadillo Conservation Candle - Lavender Scent | Wildlif (aromatic)
+    Scentsational Rosemary & Mint Scented | Natural Soy Candle | (aromatic)
+    Aira Soy Candles - Organic, Kosher, Vegan, in Mason Jar w/Th (citrus;fresh)
+
+=== 6. Value per month (top pick liked), best-rated baseline vs tree ===
+  ASSUMPTIONS ARE MADE UP:
+    quiz users per month = 5000
+    products shown per user = 3
+    P(purchase | shown product is liked) = 0.05
+    P(purchase | not liked) = 0.005
+    commission per purchase ($) = 8.0
+                                              products shown  liked products shown  purchases  commission ($)
+Baseline (best-rated)                                15000.0               11685.0      600.8          4806.6
+Tree with survey                                     15000.0               13995.0      704.8          5638.2
+Tree with survey minus Baseline (best-rated)             0.0                2310.0      104.0           831.6
+
+=== 7. Sanity check: shuffled outcome ===
+                       accuracy  precision  recall  balanced acc.
+shuffled-outcome tree     0.417      0.716   0.304          0.501
+(balanced accuracy near 0.5 = it learned nothing, as it should)

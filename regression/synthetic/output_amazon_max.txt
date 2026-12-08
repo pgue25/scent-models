@@ -16,7 +16,7 @@ biggest effects (stars per 1 sd of the input):
 match_total                 0.255
 candle                     -0.158
 match_fresh                 0.064
-q_smell_vanilla            -0.044
+q_scent_coconut            -0.044
 match_woody                 0.034
 q_perfume_bergamot_lemon   -0.034
 match_floral                0.028
@@ -44,13 +44,13 @@ people scored: 310
 === 5. Decision: a new user's top 3 products ===
 new input: woman, 18-20, ranks lemon / air after rain / bergamot first (fresh), cedar last
   top 3 perfumes:
-    davidoff cool-water                                          predicted 4.78 stars  (aromatic;green;marine;fresh spicy;lavender)
-    ralph-lauren polo-blue                                       predicted 4.78 stars  (ozonic;aquatic;aromatic;fresh spicy;green)
-    prada luna-rossa                                             predicted 4.78 stars  (aromatic;lavender;green;fresh spicy;citrus)
+    davidoff cool-water                                          predicted 4.85 stars  (aromatic;green;marine;fresh spicy;lavender)
+    ralph-lauren polo-blue                                       predicted 4.85 stars  (ozonic;aquatic;aromatic;fresh spicy;green)
+    prada luna-rossa                                             predicted 4.85 stars  (aromatic;lavender;green;fresh spicy;citrus)
   top 3 candles:
-    Decorlife 22 oz Scented Candles, Large Beach Walk Candle Jar predicted 4.46 stars  (aquatic)
-    Lavender Chamomile Scented 13 Ounce Mason Jar Candle by Our  predicted 4.46 stars  (aromatic)
-    Root Candles 9941269 Seeking Balance Small Spa Candle, 6.5-O predicted 4.46 stars  (aromatic)
+    Decorlife 22 oz Scented Candles, Large Beach Walk Candle Jar predicted 4.53 stars  (aquatic)
+    Lavender Chamomile Scented 13 Ounce Mason Jar Candle by Our  predicted 4.53 stars  (aromatic)
+    Root Candles 9941269 Seeking Balance Small Spa Candle, 6.5-O predicted 4.53 stars  (aromatic)
 
 === 6. Value per month (top pick liked), best-rated baseline vs model ===
   ASSUMPTIONS ARE MADE UP:

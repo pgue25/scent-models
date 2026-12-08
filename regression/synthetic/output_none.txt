@@ -14,7 +14,7 @@ inputs (40): survey answers (12 rank points, 4 family preferences), about-you an
 penalty 1e+03; training R^2 0.024, adjusted 0.021
 biggest effects (stars per 1 sd of the input):
 candle                     -0.137
-q_smell_vanilla            -0.035
+q_scent_coconut            -0.035
 q_perfume_bergamot_lemon   -0.028
 q_perfume_vanilla_tonka     0.026
 match_sweet                -0.023
@@ -44,13 +44,13 @@ people scored: 308
 === 5. Decision: a new user's top 3 products ===
 new input: woman, 18-20, ranks lemon / air after rain / bergamot first (fresh), cedar last
   top 3 perfumes:
-    davidoff cool-water                                          predicted 4.17 stars  (aromatic;green;marine;fresh spicy;lavender)
-    ralph-lauren polo-blue                                       predicted 4.17 stars  (ozonic;aquatic;aromatic;fresh spicy;green)
-    prada luna-rossa                                             predicted 4.17 stars  (aromatic;lavender;green;fresh spicy;citrus)
+    davidoff cool-water                                          predicted 4.21 stars  (aromatic;green;marine;fresh spicy;lavender)
+    ralph-lauren polo-blue                                       predicted 4.21 stars  (ozonic;aquatic;aromatic;fresh spicy;green)
+    prada luna-rossa                                             predicted 4.21 stars  (aromatic;lavender;green;fresh spicy;citrus)
   top 3 candles:
-    Decorlife 22 oz Scented Candles, Large Beach Walk Candle Jar predicted 3.89 stars  (aquatic)
-    Lavender Chamomile Scented 13 Ounce Mason Jar Candle by Our  predicted 3.89 stars  (aromatic)
-    Root Candles 9941269 Seeking Balance Small Spa Candle, 6.5-O predicted 3.89 stars  (aromatic)
+    Decorlife 22 oz Scented Candles, Large Beach Walk Candle Jar predicted 3.94 stars  (aquatic)
+    Lavender Chamomile Scented 13 Ounce Mason Jar Candle by Our  predicted 3.94 stars  (aromatic)
+    Root Candles 9941269 Seeking Balance Small Spa Candle, 6.5-O predicted 3.94 stars  (aromatic)
 
 === 6. Value per month (top pick liked), best-rated baseline vs model ===
   ASSUMPTIONS ARE MADE UP:

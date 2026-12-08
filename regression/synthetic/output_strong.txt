@@ -18,7 +18,7 @@ candle            -0.178
 match_fresh        0.116
 match_woody        0.078
 male_x_fresh       0.066
-q_smell_vanilla   -0.053
+q_scent_coconut   -0.053
 male_x_floral     -0.048
 male_x_sweet      -0.043
 read: match_<family> > 0 means people who rank a family high on the survey rate products of

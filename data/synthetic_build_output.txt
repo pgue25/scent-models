@@ -23,7 +23,7 @@ MADE UP: survey noise 0.6, 10 products per category per person, independent fami
   perfume taste explains 0% of the hidden liking behind the stars
   candle  taste explains 0% of the hidden liking behind the stars
   perfume-grid #1 = truly favourite family: 72% (chance 25%)
-  smell-grid vs perfume-grid rank correlation, same family: 0.61
+  scent-grid vs perfume-grid rank correlation, same family: 0.61
 
 [amazon_max] strength 0.6 -> 1000 people (310 test), 20000 ratings
   candle  stars 1-5: 11% 10% 14% 16% 49%
@@ -31,7 +31,7 @@ MADE UP: survey noise 0.6, 10 products per category per person, independent fami
   perfume taste explains 9% of the hidden liking behind the stars
   candle  taste explains 13% of the hidden liking behind the stars
   perfume-grid #1 = truly favourite family: 72% (chance 25%)
-  smell-grid vs perfume-grid rank correlation, same family: 0.61
+  scent-grid vs perfume-grid rank correlation, same family: 0.61
 
 [strong] strength 1.5 -> 1000 people (310 test), 20000 ratings
   candle  stars 1-5: 11% 10% 14% 16% 49%
@@ -39,4 +39,4 @@ MADE UP: survey noise 0.6, 10 products per category per person, independent fami
   perfume taste explains 38% of the hidden liking behind the stars
   candle  taste explains 48% of the hidden liking behind the stars
   perfume-grid #1 = truly favourite family: 72% (chance 25%)
-  smell-grid vs perfume-grid rank correlation, same family: 0.61
+  scent-grid vs perfume-grid rank correlation, same family: 0.61

@@ -1,4 +1,4 @@
-user_id,gender,age_range,employment,wear_frequency,smell_lemon,smell_rose,smell_cedarwood,smell_vanilla,aroma_air_after_rain,aroma_spring_garden,aroma_cabin_wood_fire,aroma_bakery,perfume_bergamot_lemon,perfume_rose_peony,perfume_cedar_sandalwood,perfume_vanilla_tonka
+user_id,gender,age_range,employment,wear_frequency,scent_clean_linen,scent_fresh_flowers,scent_leather,scent_coconut,aroma_air_after_rain,aroma_spring_garden,aroma_cabin_wood_fire,aroma_bakery,perfume_bergamot_lemon,perfume_rose_peony,perfume_cedar_sandalwood,perfume_vanilla_tonka
 SYN00000,Male,Over 35,Professional,Special occasions,4,2,1,3,3,4,1,2,1,3,2,4
 SYN00001,Female,25-35,Professional,Everyday,3,4,2,1,4,3,2,1,4,3,1,2
 SYN00002,Female,Over 35,Student,Everyday,4,1,3,2,3,1,4,2,3,1,4,2

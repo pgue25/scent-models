@@ -1,0 +1,59 @@
+SYNTHETIC DATA (none): fake survey takers. Demo and development only, NOT validation.
+
+=== 1. Data ===
+source: data/synthetic_none_survey.csv; one row per person (1000), 12 inputs = points for each ranking answer (3 = ranked 1st ... 0 = ranked 4th)
+no outcome for the grouping itself; the outcome used to score recommendations is stars 1-5
+
+=== 2. Split ===
+30% of PEOPLE held out (seed 0): 690 train / 310 test people
+
+=== 3. Fit (k-means; k from the train elbow, test scored on the TRAINED centers) ===
+k: train / test avg squared distance  1: 14.77/15.02  2: 10.27/10.62  3: 9.04/9.27  4: 8.12/8.13  5: 7.35/7.12  6: 6.87/6.87  7: 6.51/6.45  8: 6.21/6.06
+elbow: train k = 2, test k = 2
+k = 2: silhouette 0.29; stability (agreement of two half-sample fits, adjusted Rand) 0.90
+personas (average family preference, -1.5 = always ranked last, +1.5 = always first):
+   pref_fresh  pref_floral  pref_woody  pref_sweet  share of people  % male
+0        0.62        -0.69        0.50       -0.43             0.43    0.77
+1       -0.66         0.84       -0.65        0.47             0.57    0.07
+
+=== 4. Test people: recommend by persona ===
+                              top_is_best  top_liked  spearman
+baseline: best-rated product        0.548      0.739     0.085
+baseline: one group                 0.574      0.768     0.134
+personas                            0.537      0.735     0.137
+people scored: 308
+  top_is_best: personas minus one group -0.037 (95% CI -0.092 to +0.020)
+  top_liked: personas minus one group -0.032 (95% CI -0.082 to +0.016)
+  spearman: personas minus one group +0.003 (95% CI -0.011 to +0.017)
+  top_is_best: personas minus best-rated -0.010 (95% CI -0.074 to +0.057)
+  top_liked: personas minus best-rated -0.003 (95% CI -0.066 to +0.059)
+  spearman: personas minus best-rated +0.053 (95% CI +0.026 to +0.079)
+
+=== 5. Decision: put a new user in a persona, show that persona's top products ===
+new input: woman, 18-20, ranks the fresh option first in every grid -> persona 0
+  top 3 perfumes:
+    davidoff cool-water                                          (aromatic;green;marine;fresh spicy;lavender)
+    ralph-lauren polo-blue                                       (ozonic;aquatic;aromatic;fresh spicy;green)
+    prada luna-rossa                                             (aromatic;lavender;green;fresh spicy;citrus)
+  top 3 candles:
+    Decorlife 22 oz Scented Candles, Large Beach Walk Candle Jar (aquatic)
+    Lavender Chamomile Scented 13 Ounce Mason Jar Candle by Our  (aromatic)
+    Root Candles 9941269 Seeking Balance Small Spa Candle, 6.5-O (aromatic)
+
+=== 6. Value per month (top pick liked), one-group baseline vs personas ===
+  ASSUMPTIONS ARE MADE UP:
+    quiz users per month = 5000
+    products shown per user = 3
+    P(purchase | shown product is liked) = 0.05
+    P(purchase | not liked) = 0.005
+    commission per purchase ($) = 8.0
+                                     products shown  liked products shown  purchases  commission ($)
+Baseline (one group)                        15000.0               11520.0      593.4          4747.2
+Personas                                    15000.0               11025.0      571.1          4569.0
+Personas minus Baseline (one group)             0.0                -495.0      -22.3          -178.2
+
+=== 7. Sanity check: shuffled persona labels ===
+                     top_is_best  top_liked  spearman
+baseline: one group        0.574      0.768     0.134
+shuffled personas          0.565      0.756     0.134
+(personas with random members should do no better than one group)

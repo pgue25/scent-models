@@ -1,118 +1,121 @@
-"""SYNTHETIC: quiz personas. Cluster quiz takers by their 9 everyday-smell answers, learn which
-accords each persona rates above its own normal, and recommend perfumes by persona.
+"""SYNTHETIC clustering: group survey takers into scent personas from their ranking answers,
+then recommend each new user what their persona's training members rated highest.
 
-Pipeline test on fake people (data/build_synthetic.py), not validation; the course needs real data.
-This is the group's planned app flow: quiz answers -> persona -> top 3 perfumes.
-Baseline: one group (everyone gets the same ranking), as the brief defines it.
-Run from the repo root:  python clustering/synthetic/run.py   (add "reviewquiz" for real reviewers with inferred quiz answers)
+Same data and split as regression/synthetic/run.py: 30% of PEOPLE held out as new users.
+Run from the repo root:
+    python clustering/synthetic/run.py [none|amazon_max|strong]   (default: all three)
+Writes output_<level>.txt and elbow_<level>.png next to this script.
 """
-import sys
+import sys, io, contextlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
 import numpy as np, pandas as pd
 from sklearn.cluster import KMeans
-from sklearn.metrics import silhouette_score
-from sklearn.preprocessing import StandardScaler
-from shared.data import load_synthetic, quiz_features, QUIZ_ITEMS
+from sklearn.metrics import silhouette_score, adjusted_rand_score
+from shared.data import (load_synthetic_survey, product_average, new_user_rows, FAMILIES, SYNTHETIC_LEVELS)
 from shared.clustering import elbow, elbow_k, elbow_chart
 from shared.evaluate import ranking_table, value_table, print_assumptions
 
 HERE = Path(__file__).parent
-DATASET = sys.argv[1] if len(sys.argv) > 1 else "synthetic"   # or "reviewquiz"
-SUFFIX = "" if DATASET == "synthetic" else "_reviews"
-HEADLINE = ("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)"
-            if DATASET == "synthetic" else
-            "REAL Amazon people and stars; quiz answers INFERRED from their other reviews (see data/README.md)")
-SOURCE = ("source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings)."
-          if DATASET == "synthetic" else
-          "source: data/build_review_quiz.py. Real Amazon perfume and candle reviewers and their real stars.\n"
-          "Quiz answers are INFERRED from half of each person's reviews; the other half are the ratings predicted.")
-NEW_USER = {"Fresh roses": 2, "Christmas tree (Evergreen)": 5, "Air outside after summer rain": 6,
-            "Freshly baked cinnamon rolls": 3, "Vanilla candle": 2, "Freshly sliced ginger": 4,
-            "Fresh peaches": 3, "Clean laundry": 6, "Orange peel": 5}
-df, top, quiz = load_synthetic(DATASET)
-acc = [f"acc_{a}" for a in top]
-Q = [f"qc_{s}" for s in QUIZ_ITEMS.values()]  # answers minus the person's own average answer
-people = df.drop_duplicates("user_id").set_index("user_id")
-train_ids, test_ids = people.index[people.split == "train"], people.index[people.split == "test"]
-scaler = StandardScaler().fit(people.loc[train_ids, Q])
-Z_tr, Z_te = scaler.transform(people.loc[train_ids, Q]), scaler.transform(people.loc[test_ids, Q])
-tr, te = df[df.split == "train"], df[df.split == "test"]
+SHARES = [f"share_{f}" for f in FAMILIES]
 
 
-def accord_scores(rows, labels, K):
-    """group x accord: average of (stars - person's own average) over the group's ratings of perfumes
-    with that accord. Training rows only."""
-    r = rows.assign(dev=rows.rating - rows.groupby("user_id").rating.transform("mean"), g=rows.user_id.map(labels))
-    num = r[acc].mul(r.dev, axis=0).groupby(r.g).sum()
-    cnt = r[acc].groupby(r.g).sum()
-    return (num / cnt.replace(0, np.nan)).fillna(0.0).reindex(range(K), fill_value=0.0)
+def persona_scores(train, labels, rows, row_labels):
+    """Score each row's product with its persona's taste: for each family, the average stars the
+    persona's TRAINING members gave, weighted by how much of the product is that family; plus the
+    persona's category average. labels: user_id -> persona for training people."""
+    t = train.assign(persona=train.user_id.map(labels))
+    out = np.zeros(len(rows))
+    for c in np.unique(row_labels):
+        g = t[t.persona == c]
+        cat_avg = g.groupby("category").rating.mean()
+        dev = g.rating - g.category.map(cat_avg)
+        fam = np.array([(dev * g[s]).sum() / g[s].sum() for s in SHARES])
+        m = row_labels == c
+        out[m] = rows.category[m].map(cat_avg).to_numpy() + rows[SHARES][m].to_numpy() @ fam
+    return out
 
 
-def score(rows, groups, S):
-    """perfume score for each row = sum of its accords' group scores (quiz persona only, no product facts)."""
-    return (rows[acc].to_numpy() * S.loc[groups].to_numpy()).sum(axis=1)
+def run(level):
+    df, survey, feats = load_synthetic_survey(level)
+    Q = [c for c in feats.columns if c.startswith("q_")]
+    people = feats.set_index("user_id")
+    split = df.drop_duplicates("user_id").set_index("user_id").split
+    P_tr, P_te = people[split.reindex(people.index) == "train"], people[split.reindex(people.index) == "test"]
+    tr, te = df[df.split == "train"].copy(), df[df.split == "test"].copy()
+
+    print(f"SYNTHETIC DATA ({level}): fake survey takers. Demo and development only, NOT validation.")
+    print("\n=== 1. Data ===")
+    print(f"source: data/synthetic_{level}_survey.csv; one row per person ({len(people)}), "
+          f"12 inputs = points for each ranking answer (3 = ranked 1st ... 0 = ranked 4th)")
+    print("no outcome for the grouping itself; the outcome used to score recommendations is stars 1-5")
+
+    print("\n=== 2. Split ===")
+    print(f"30% of PEOPLE held out (seed 0): {len(P_tr)} train / {len(P_te)} test people")
+
+    print("\n=== 3. Fit (k-means; k from the train elbow, test scored on the TRAINED centers) ===")
+    curve = elbow(P_tr[Q].to_numpy(float), P_te[Q].to_numpy(float))
+    k_tr, k_te = elbow_k({k: v[0] for k, v in curve.items()}), elbow_k({k: v[1] for k, v in curve.items()})
+    elbow_chart(curve, f"SYNTHETIC ({level}): survey personas", HERE / f"elbow_{level}.png")
+    print("k: train / test avg squared distance  " + "  ".join(f"{k}: {a:.2f}/{b:.2f}" for k, (a, b) in curve.items()))
+    print(f"elbow: train k = {k_tr}, test k = {k_te}")
+    k = k_tr
+    km = KMeans(k, n_init=10, random_state=0).fit(P_tr[Q])
+    lab_tr = pd.Series(km.labels_, index=P_tr.index)
+    sil = silhouette_score(P_tr[Q], km.labels_) if k > 1 else float("nan")
+    # stability: refit on two random halves of the training people, compare labels on all of them
+    rng = np.random.default_rng(0); half = rng.random(len(P_tr)) < 0.5
+    a = KMeans(k, n_init=10, random_state=1).fit(P_tr[Q][half]).predict(P_tr[Q])
+    b = KMeans(k, n_init=10, random_state=2).fit(P_tr[Q][~half]).predict(P_tr[Q])
+    print(f"k = {k}: silhouette {sil:.2f}; stability (agreement of two half-sample fits, adjusted Rand) {adjusted_rand_score(a, b):.2f}")
+    prof = P_tr[[f"pref_{f}" for f in FAMILIES]].groupby(lab_tr).mean()
+    prof["share of people"] = lab_tr.value_counts(normalize=True).sort_index()
+    prof["% male"] = P_tr["gender=Male"].groupby(lab_tr).mean()
+    print("personas (average family preference, -1.5 = always ranked last, +1.5 = always first):")
+    print(prof.round(2).to_string())
+
+    print("\n=== 4. Test people: recommend by persona ===")
+    lab_te = pd.Series(km.predict(P_te[Q]), index=P_te.index)
+    te["persona"] = te.user_id.map(lab_te).to_numpy()
+    te["score"] = persona_scores(tr, lab_tr, te, te.persona.to_numpy())
+    te["one_group"] = persona_scores(tr, lab_tr * 0, te, np.zeros(len(te), int))
+    te["base_best"] = product_average(tr, te)
+    t, ci, n = ranking_table(te, {"baseline: one group": "one_group", "personas": "score"})
+    t2, ci2, _ = ranking_table(te, {"baseline: best-rated product": "base_best", "personas": "score"})
+    t = pd.concat([t2.iloc[:1], t])
+    print(t.to_string()); print(f"people scored: {n}")
+    for m, (d, lo, hi) in ci.items():
+        print(f"  {m}: personas minus one group {d:+.3f} (95% CI {lo:+.3f} to {hi:+.3f})")
+    for m, (d, lo, hi) in ci2.items():
+        print(f"  {m}: personas minus best-rated {d:+.3f} (95% CI {lo:+.3f} to {hi:+.3f})")
+
+    print("\n=== 5. Decision: put a new user in a persona, show that persona's top products ===")
+    cat = new_user_rows(df)
+    c = int(km.predict(cat[Q].iloc[[0]])[0])
+    cat["score"] = persona_scores(tr, lab_tr, cat, np.full(len(cat), c))
+    print(f"new input: woman, 18-20, ranks the fresh option first in every grid -> persona {c}")
+    for cc in ["perfume", "candle"]:
+        print(f"  top 3 {cc}s:")
+        for _, r in cat[cat.category == cc].nlargest(3, "score").iterrows():
+            print(f"    {r['product'][:60]:60s} ({r.tags})")
+
+    print("\n=== 6. Value per month (top pick liked), one-group baseline vs personas ===")
+    print_assumptions()
+    print(value_table({"Baseline (one group)": t.loc["baseline: one group", "top_liked"],
+                       "Personas": t.loc["personas", "top_liked"]}).to_string())
+
+    print("\n=== 7. Sanity check: shuffled persona labels ===")
+    sh = pd.Series(np.random.default_rng(1).permutation(lab_tr.to_numpy()), index=lab_tr.index)
+    te["sh"] = persona_scores(tr, sh, te, te.persona.to_numpy())
+    ts, _, _ = ranking_table(te, {"baseline: one group": "one_group", "shuffled personas": "sh"})
+    print(ts.to_string())
+    print("(personas with random members should do no better than one group)")
 
 
-print(HEADLINE)
-print("=== 1. Data ===")
-print(SOURCE)
-print(f"one row per person for clustering: {len(people)} people x 9 quiz answers (1-6), each minus the")
-print("person's own average answer, standardized. No outcome for clustering itself; the ratings")
-print(f"({len(df):,}, 1-5 stars) are used afterwards to learn what each persona likes and to score it.")
-
-print("\n=== 2. Split ===")
-print(f"30% of PEOPLE held out (seed 0): {len(train_ids)} train / {len(test_ids)} test people")
-
-print("\n=== 3. Elbow: train, and test recomputed from the trained centers ===")
-res = elbow(Z_tr, Z_te)
-print(pd.DataFrame(res, index=["train", "test"]).T.round(3).to_string())
-k_tr = elbow_k({k: v[0] for k, v in res.items()}); k_te = elbow_k({k: v[1] for k, v in res.items()})
-print(f"elbow: train k = {k_tr}, test k = {k_te} -> {'SAME' if k_tr == k_te else 'DIFFERENT'}")
-elbow_chart(res, ("SYNTHETIC" if DATASET == "synthetic" else "Review-inferred") + " quiz takers: elbow", HERE / f"elbow{SUFFIX}.png")
-sil = {}
-for k in range(2, 7):
-    sil[k] = silhouette_score(Z_tr, KMeans(k, n_init=10, random_state=0).fit_predict(Z_tr))
-    print(f"  silhouette k={k}: {sil[k]:.3f}  (near 0 = groups overlap; above 0.25 = real structure)")
-
-K = k_tr
-km = KMeans(K, n_init=10, random_state=0).fit(Z_tr)
-lab_tr = pd.Series(km.labels_, index=train_ids)
-S = accord_scores(tr, lab_tr, K)
-centers = pd.DataFrame(scaler.inverse_transform(km.cluster_centers_), columns=list(QUIZ_ITEMS))
-print(f"\n=== 4. Personas (k = {K}) and test people: one group vs personas ===")
-for c in range(K):
-    q, s = centers.loc[c].sort_values(), S.loc[c].sort_values()
-    print(f"  persona {c}: {(lab_tr == c).sum()} people; quiz likes {', '.join(q.index[::-1][:2])}; "
-          f"dislikes {', '.join(q.index[:2])}; rates higher: {', '.join(s.index[::-1][:3].str[4:])}")
-S1 = accord_scores(tr, pd.Series(0, index=train_ids), 1)
-lab_te = pd.Series(km.predict(Z_te), index=test_ids)
-tt = te.assign(one_group=score(te, np.zeros(len(te), int), S1), persona=score(te, te.user_id.map(lab_te).to_numpy(), S))
-t, ci, n = ranking_table(tt, {"baseline: one group": "one_group", "personas": "persona"})
-print(t.to_string()); print(f"({n} test people with 2+ rated perfumes of different stars)")
-print("personas minus one group, top pick liked: %.3f (95%% CI %.3f to %.3f)" % ci["top_liked"])
-
-print("\n=== 5. Decision: recommend(answers) -> persona -> 3 perfumes with that persona's favourite accords ===")
-catalog = df.drop_duplicates(["brand", "perfume"])
-def recommend(answers, k=3):
-    z = scaler.transform(quiz_features(pd.DataFrame([answers]))[Q])
-    c = int(km.predict(z)[0])
-    s = score(catalog, np.full(len(catalog), c), S)
-    return c, catalog.assign(score=s).nlargest(k, "score")[["brand", "perfume", "accords"]]
-c, rec = recommend(NEW_USER)
-print("new input (same as v1):", NEW_USER)
-print(f"-> persona {c}"); print(rec.to_string(index=False))
-
-print("\n=== 6. Value per month, baseline vs personas ===")
-print("baseline: one group (everyone gets the same ranking), as in section 4")
-t2 = t
-print_assumptions()
-print(value_table({"Baseline (one group)": t2.loc["baseline: one group", "top_liked"],
-                   "Personas": t2.loc["personas", "top_liked"]}).to_string())
-
-print("\n=== 7. Sanity check: shuffle which quiz belongs to which training person, refit ===")
-perm = pd.Series(np.random.default_rng(1).permutation(lab_tr.to_numpy()), index=train_ids)
-S_sh = accord_scores(tr, perm, K)
-tt["shuffled"] = score(te, te.user_id.map(lab_te).to_numpy(), S_sh)
-t3, _, _ = ranking_table(tt, {"baseline: one group": "one_group", "shuffled personas": "shuffled"})
-print(t3.to_string()); print("(shuffled personas should be no better than one group)")
+if __name__ == "__main__":
+    for level in sys.argv[1:] or SYNTHETIC_LEVELS:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            run(level)
+        (HERE / f"output_{level}.txt").write_text(buf.getvalue())
+        print(buf.getvalue())

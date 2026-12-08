@@ -144,60 +144,6 @@ def centered_feature_names(top, scent=True):
     return base + [f"acc_{a}" for a in top] + [f"ctaste_{a}" for a in top] + [f"cmatch_{a}" for a in top] + ["cmatch_total"]
 
 
-# ---------------------------------------------------------------- SYNTHETIC (quiz + ratings)
-# The 9 everyday smells of the quiz (1-6 scale) and the short names models use for them.
-QUIZ_ITEMS = {"Fresh roses": "roses", "Christmas tree (Evergreen)": "evergreen",
-              "Air outside after summer rain": "rain", "Freshly baked cinnamon rolls": "cinnamon",
-              "Vanilla candle": "vanilla", "Freshly sliced ginger": "ginger", "Fresh peaches": "peaches",
-              "Clean laundry": "laundry", "Orange peel": "orange"}
-
-
-def quiz_features(quiz):
-    """Quiz answers -> features. quiz_<smell> is the raw 1-6 answer; qc_<smell> is the answer minus
-    the person's own average answer (removes "says 6 to everything"); quiz_mean is that average."""
-    q = quiz.rename(columns=QUIZ_ITEMS)
-    items = list(QUIZ_ITEMS.values())
-    out = pd.DataFrame(index=q.index)
-    out["quiz_mean"] = q[items].mean(axis=1)
-    for s in items:
-        out[f"quiz_{s}"] = q[s]
-        out[f"qc_{s}"] = q[s] - out.quiz_mean
-    if "user_id" in q:
-        out.insert(0, "user_id", q.user_id)
-    return out
-
-
-def load_synthetic(name="synthetic"):
-    """SYNTHETIC people (data/build_synthetic.py): quiz answers + 1-5 ratings of real perfumes.
-    One row per (person, perfume). `split` holds out 30% of PEOPLE: test people are new users,
-    the model sees only their quiz answers. Never reads the answer-key (truth) files.
-    name="reviewquiz": REAL Amazon people and stars with quiz answers inferred from their other
-    reviews (data/build_review_quiz.py)."""
-    df = pd.read_csv(DATA / f"{name}_ratings.csv")
-    df["fra_rating"] = df.fra_rating.fillna(df.fra_rating.median())
-    df["fra_log_count"] = np.log1p(df.fra_count.fillna(df.fra_count.median()))
-    df["liked"] = (df.rating >= 4).astype(int)
-    top = top_accords(df.drop_duplicates("parent_asin").accords)
-    quiz = quiz_features(pd.read_csv(DATA / f"{name}_quiz.csv"))
-    df = pd.concat([df, accord_matrix(df.accords, top)], axis=1).merge(quiz, on="user_id")
-    return df, top, quiz
-
-
-def add_quiz_matches(df, top):
-    """qmatch_<smell>_<accord> = centered quiz answer x perfume has accord: lets a linear model learn
-    which everyday smells go with which accords."""
-    new = {f"qmatch_{s}_{a}": df[f"qc_{s}"] * df[f"acc_{a}"] for s in QUIZ_ITEMS.values() for a in top}
-    return pd.concat([df, pd.DataFrame(new, index=df.index)], axis=1)
-
-
-def synthetic_feature_names(top):
-    """Quiz-only inputs. A rating is predicted from the person's 9 answers and which scent family
-    is being rated (answer x accord). No product facts: no popularity, no Fragrantica rating,
-    no per-perfume or per-accord average, so everything the model knows comes from the quiz."""
-    q = ["quiz_mean"] + [f"qc_{s}" for s in QUIZ_ITEMS.values()]
-    m = [f"qmatch_{s}_{a}" for s in QUIZ_ITEMS.values() for a in top]
-    return q + m
-
 # ---------------------------------------------------------------- Amazon, persona (cluster) taste
 def person_taste_profiles(df, top, split="train"):
     """person x accord: average (stars - person's TRAINING average) over the person's perfumes
@@ -235,3 +181,102 @@ def cluster_match(df, top, profiles, km):
         out[f"pmatch_{a}"] = ptaste[:, j] * out[f"acc_{a}"]
     out["pmatch_total"] = out[[f"pmatch_{a}" for a in top]].sum(axis=1)
     return out
+
+
+# ---------------------------------------------------------------- SYNTHETIC survey takers
+# The "Find Your Scent" Google Form: three grids, each ranking one option per scent family 1-4.
+FAMILIES = ["fresh", "floral", "woody", "sweet"]
+GRIDS = {"smell": ["lemon", "rose", "cedarwood", "vanilla"],
+         "aroma": ["air_after_rain", "spring_garden", "cabin_wood_fire", "bakery"],
+         "perfume": ["bergamot_lemon", "rose_peony", "cedar_sandalwood", "vanilla_tonka"]}
+ABOUT_YOU = {"gender": ["Male", "Prefer not to say"], "age_range": ["Under 18", "18-20", "25-35", "Over 35"],
+             "employment": ["Professional", "Other"], "wear_frequency": ["Special occasions", "Never"]}
+SYNTHETIC_LEVELS = ["none", "amazon_max", "strong"]
+
+
+def survey_features(survey):
+    """Survey answers -> one row per person.
+      q_<grid>_<option>  points for that answer: 3 for ranked 1st ... 0 for ranked 4th
+      pref_<family>      average points for the family over the 3 grids, minus 1.5 (0 = middle)
+      about-you dummies  (first answer of each question is the reference)"""
+    out = pd.DataFrame({"user_id": survey.user_id})
+    for g, opts in GRIDS.items():
+        for o in opts:
+            out[f"q_{g}_{o}"] = 4 - survey[f"{g}_{o}"]
+    for j, f in enumerate(FAMILIES):
+        out[f"pref_{f}"] = np.mean([out[f"q_{g}_{opts[j]}"] for g, opts in GRIDS.items()], axis=0) - 1.5
+    for col, levels in ABOUT_YOU.items():
+        for lv in levels:
+            out[f"{col}={lv}"] = (survey[col] == lv).astype(int)
+    return out
+
+
+def load_synthetic_survey(level):
+    """SYNTHETIC: fake people who filled out the form (data/build_synthetic.py) and rated real
+    perfumes and candles. One row per (person, product). `split` holds out 30% of PEOPLE: test
+    people are new users seen only through their survey. Never reads the answer-key files.
+      share_<family>   the product's share of accords/tags in each family
+      match_<family>   pref_<family> x share_<family>;  match_total  their sum
+      male_x_<family>  gender=Male x share_<family> (lets a model personalise by gender alone)
+      candle           1 for candles, 0 for perfumes
+      liked            stars 4-5"""
+    assert level in SYNTHETIC_LEVELS
+    df = pd.read_csv(DATA / f"synthetic_{level}_ratings.csv").rename(columns={f: f"share_{f}" for f in FAMILIES})
+    survey = pd.read_csv(DATA / f"synthetic_{level}_survey.csv")
+    feats = survey_features(survey)
+    df = df.merge(feats, on="user_id")
+    for f in FAMILIES:
+        df[f"match_{f}"] = df[f"pref_{f}"] * df[f"share_{f}"]
+    df["match_total"] = df[[f"match_{f}" for f in FAMILIES]].sum(axis=1)
+    for f in FAMILIES:
+        df[f"male_x_{f}"] = df["gender=Male"] * df[f"share_{f}"]
+    df["candle"] = (df.category == "candle").astype(int)
+    df["liked"] = (df.rating >= 4).astype(int)
+    return df, survey, feats
+
+
+def survey_feature_names(feats, scent=True):
+    """Inputs a new user can give: the survey, plus facts about the product being rated.
+    scent=False keeps only the product facts and about-you answers (no ranking grids)."""
+    about = [c for c in feats.columns if "=" in c]
+    product = ["candle"] + [f"share_{f}" for f in FAMILIES]
+    about += [f"male_x_{f}" for f in FAMILIES]
+    if not scent:
+        return product + about
+    q = [c for c in feats.columns if c.startswith("q_") or c.startswith("pref_")]
+    return product + about + q + [f"match_{f}" for f in FAMILIES] + ["match_total"]
+
+
+def product_average(train, test):
+    """Best-rated baseline: each product's average stars among TRAINING people, shrunk toward its
+    category average by 3 pseudo-ratings (most products have few ratings)."""
+    cat = train.groupby("category").rating.mean()
+    g = train.groupby("product_id").agg(s=("rating", "sum"), n=("rating", "size"), c=("category", "first"))
+    avg = (g.s + 3 * g.c.map(cat)) / (g.n + 3)
+    return test.product_id.map(avg).fillna(test.category.map(cat)).to_numpy()
+
+
+# Example new user for the decision step: a woman, 18-20, who ranks the fresh option first in
+# every grid and the woody option last.
+NEW_USER = {"user_id": "NEW", "gender": "Female", "age_range": "18-20", "employment": "Student",
+            "wear_frequency": "Everyday",
+            "smell_lemon": 1, "smell_rose": 3, "smell_cedarwood": 4, "smell_vanilla": 2,
+            "aroma_air_after_rain": 1, "aroma_spring_garden": 2, "aroma_cabin_wood_fire": 4, "aroma_bakery": 3,
+            "perfume_bergamot_lemon": 1, "perfume_rose_peony": 3, "perfume_cedar_sandalwood": 4,
+            "perfume_vanilla_tonka": 2}
+
+
+def new_user_rows(df, answers=NEW_USER):
+    """Every product in `df` (one row per product name and category) paired with one new user's
+    survey answers, with the same columns load_synthetic_survey builds."""
+    nf = survey_features(pd.DataFrame([answers])).iloc[0]
+    cat = (df.drop_duplicates(["category", "product"])
+           [["product_id", "category", "product", "tags", *[f"share_{f}" for f in FAMILIES]]].copy())
+    for c in nf.index.drop("user_id"):
+        cat[c] = nf[c]
+    for f in FAMILIES:
+        cat[f"match_{f}"] = cat[f"pref_{f}"] * cat[f"share_{f}"]
+        cat[f"male_x_{f}"] = cat["gender=Male"] * cat[f"share_{f}"]
+    cat["match_total"] = cat[[f"match_{f}" for f in FAMILIES]].sum(axis=1)
+    cat["candle"] = (cat.category == "candle").astype(int)
+    return cat

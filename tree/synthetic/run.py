@@ -1,97 +1,103 @@
-"""SYNTHETIC: decision tree predicting whether a quiz taker will like a perfume (4-5 stars).
+"""SYNTHETIC decision tree: will a new user like (4-5 stars) a product, from their survey answers.
 
-Pipeline test on fake people (data/build_synthetic.py), not validation; the course needs real data.
-Business question: should we show this perfume to this new quiz taker?
-Model: classification tree on quiz answers only (each answer, and each answer x the scent family being rated).
-No product facts. Baseline: the most common class; for ranking, the same score for everything (coin flip).
-Run from the repo root:  python tree/synthetic/run.py   (add "reviewquiz" for real reviewers with inferred quiz answers)
+Same data and split as regression/synthetic/run.py: 30% of PEOPLE held out as new users.
+Run from the repo root:
+    python tree/synthetic/run.py [none|amazon_max|strong]   (default: all three)
+Writes output_<level>.txt and tree_<level>.png next to this script.
 """
-import sys
+import sys, io, contextlib
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]; sys.path.insert(0, str(ROOT))
 import numpy as np, pandas as pd
 import matplotlib; matplotlib.use("Agg"); import matplotlib.pyplot as plt
-from sklearn.model_selection import GridSearchCV, GroupKFold
-from sklearn.tree import DecisionTreeClassifier, export_text, plot_tree
-from shared.data import load_synthetic, add_quiz_matches, synthetic_feature_names, quiz_features
+from sklearn.tree import DecisionTreeClassifier, plot_tree, export_text
+from sklearn.model_selection import GroupKFold, GridSearchCV
+from shared.data import (load_synthetic_survey, survey_feature_names, product_average, new_user_rows,
+                         SYNTHETIC_LEVELS)
 from shared.evaluate import classification_table, confusion, ranking_table, value_table, print_assumptions
 
 HERE = Path(__file__).parent
-DATASET = sys.argv[1] if len(sys.argv) > 1 else "synthetic"   # or "reviewquiz"
-SUFFIX = "" if DATASET == "synthetic" else "_reviews"
-HEADLINE = ("SYNTHETIC DATA: fake people for demo and development, not validation (see synthetic/README.md)"
-            if DATASET == "synthetic" else
-            "REAL Amazon people and stars; quiz answers INFERRED from their other reviews (see data/README.md)")
-SOURCE = ("source: data/build_synthetic.py (fake people, real perfumes, calibrated on real Amazon ratings)."
-          if DATASET == "synthetic" else
-          "source: data/build_review_quiz.py. Real Amazon perfume and candle reviewers and their real stars.\n"
-          "Quiz answers are INFERRED from half of each person's reviews; the other half are the ratings predicted.")
-NEW_USER = {"Fresh roses": 2, "Christmas tree (Evergreen)": 5, "Air outside after summer rain": 6,
-            "Freshly baked cinnamon rolls": 3, "Vanilla candle": 2, "Freshly sliced ginger": 4,
-            "Fresh peaches": 3, "Clean laundry": 6, "Orange peel": 5}
-df, top, _ = load_synthetic(DATASET)
-df = add_quiz_matches(df, top)
-X = synthetic_feature_names(top)
-tr, te = df[df.split == "train"], df[df.split == "test"]
 
-print(HEADLINE)
-print("=== 1. Data ===")
-print(SOURCE)
-print(f"one row per (person, perfume): {len(df):,} ratings, {df.user_id.nunique()} people, {df.parent_asin.nunique():,} perfumes")
-print(f"outcome: liked = rating 4 or 5  <- OUTCOME   (share liked {df.liked.mean():.3f})")
-print(f"features ({len(X)}), QUIZ ONLY, same as the regression: quiz_mean, qc_*, qmatch_* (no popularity or Fragrantica rating)")
-print("  (a tree without the qmatch_* interactions mostly splits on quiz_mean and ranks perfumes little better than the baseline)")
 
-print("\n=== 2. Split ===")
-print(f"30% of PEOPLE held out (seed 0): {tr.user_id.nunique()} train people ({len(tr):,} rows) / "
-      f"{te.user_id.nunique()} test people ({len(te):,} rows)")
+def fit_tree(X, y, groups):
+    grid = GridSearchCV(DecisionTreeClassifier(class_weight="balanced", min_samples_leaf=50, random_state=0),
+                        {"max_depth": [2, 3, 4, 5, 6, 8]}, scoring="balanced_accuracy",
+                        cv=list(GroupKFold(5).split(X, y, groups)))
+    return grid.fit(X, y).best_estimator_
 
-print("\n=== 3. Fit (depth and leaf size by 5-fold CV grouped by person, scored on balanced accuracy) ===")
-grid = GridSearchCV(DecisionTreeClassifier(class_weight="balanced", random_state=0),
-                    {"max_depth": [2, 3, 4, 5, 6], "min_samples_leaf": [25, 50, 100, 200]},
-                    cv=GroupKFold(5), scoring="balanced_accuracy").fit(tr[X], tr.liked, groups=tr.user_id)
-tree = grid.best_estimator_
-print(f"chosen: depth {tree.max_depth}, min leaf {tree.min_samples_leaf} (classes weighted so 'not liked' counts as much as 'liked')")
-imp = pd.Series(tree.feature_importances_, index=X).sort_values(ascending=False)
-print("feature importance:"); print(imp[imp > 0].head(12).round(3).to_string())
-small = DecisionTreeClassifier(class_weight="balanced", max_depth=3, min_samples_leaf=tree.min_samples_leaf,
-                               random_state=0).fit(tr[X], tr.liked)
-print("depth-3 version (for the chart):"); print(export_text(small, feature_names=X, decimals=2))
-fig, ax = plt.subplots(figsize=(11, 5))
-plot_tree(small, feature_names=X, class_names=["not liked", "liked"], filled=True, impurity=False, fontsize=7, ax=ax)
-fig.tight_layout(); fig.savefig(HERE / f"tree{SUFFIX}.png", dpi=150)
 
-print("\n=== 4. Test people: baseline vs tree ===")
-y, p = te.liked.to_numpy(), tree.predict(te[X])
-majority = int(tr.liked.mean() >= 0.5)
-print(classification_table(y, {"baseline: most common class (liked)": np.full(len(y), majority), "tree": p}).to_string())
-print("tree confusion matrix (test):"); print(confusion(y, p).to_string())
-print(f"accuracy: training {(tree.predict(tr[X]) == tr.liked).mean():.3f} vs test {(p == y).mean():.3f}")
-print(f"The baseline is right {y.mean():.0%} of the time by always saying 'liked'; balanced accuracy shows")
-print("whether the tree tells the two classes apart (0.5 = coin).")
+def run(level):
+    df, survey, feats = load_synthetic_survey(level)
+    X, X0 = survey_feature_names(feats), survey_feature_names(feats, scent=False)
+    tr, te = df[df.split == "train"].copy(), df[df.split == "test"].copy()
 
-print("\n=== 5. Decision: recommend(answers) -> the 3 perfumes with the highest P(liked) ===")
-catalog = df.drop_duplicates(["brand", "perfume"])[["parent_asin", "brand", "perfume", "accords"] + [f"acc_{a}" for a in top]]
-def recommend(answers, k=3):
-    q = quiz_features(pd.DataFrame([answers]))
-    cand = add_quiz_matches(catalog.assign(**{c: q[c].iloc[0] for c in q.columns}), top)
-    cand["P(liked)"] = tree.predict_proba(cand[X])[:, 1].round(2)
-    # many perfumes share a leaf: break ties at random (no product facts)
-    return cand.sample(frac=1, random_state=0).sort_values("P(liked)", ascending=False, kind="stable").head(k)[["brand", "perfume", "accords", "P(liked)"]]
-print("new input (same as v1):", NEW_USER)
-print(recommend(NEW_USER).to_string(index=False))
+    print(f"SYNTHETIC DATA ({level}): fake survey takers. Demo and development only, NOT validation.")
+    print("\n=== 1. Data ===")
+    print(f"source: data/synthetic_{level}_*.csv; {len(df):,} ratings, one row per (person, product), "
+          f"{df.user_id.nunique()} people")
+    print(f"outcome: liked = 4-5 stars  <- OUTCOME  ({df.liked.mean():.0%} of ratings are liked)")
+    print(f"inputs ({len(X)}): survey answers, about-you answers, product family shares and category, matches")
 
-print("\n=== 6. Value per month, baseline vs tree ===")
-te = te.assign(prob=tree.predict_proba(te[X])[:, 1], base_score=0.0)
-t, ci, n = ranking_table(te, {"baseline: same score for all": "base_score", "tree": "prob"})
-print(t.to_string()); print(f"({n} test people with 2+ rated perfumes of different stars; ties broken at random)")
-print("tree minus baseline, top pick liked: %.3f (95%% CI %.3f to %.3f)" % ci["top_liked"])
-print_assumptions()
-print(value_table({"Baseline (coin flip)": t.loc["baseline: same score for all", "top_liked"],
-                   "Tree": t.loc["tree", "top_liked"]}).to_string())
+    print("\n=== 2. Split ===")
+    print(f"30% of PEOPLE held out (seed 0): {tr.user_id.nunique()} train / {te.user_id.nunique()} test people")
 
-print("\n=== 7. Sanity check: shuffled outcome ===")
-sh = DecisionTreeClassifier(class_weight="balanced", max_depth=tree.max_depth, min_samples_leaf=tree.min_samples_leaf,
-                            random_state=0).fit(tr[X], np.random.default_rng(1).permutation(tr.liked.to_numpy()))
-print(classification_table(y, {"shuffled-outcome tree": sh.predict(te[X])}).to_string())
-print("(balanced accuracy should be about 0.5)")
+    print("\n=== 3. Fit (classification tree, depth by 5-fold CV grouped by person, balanced classes, 50+ rows per leaf) ===")
+    tree, tree0 = fit_tree(tr[X], tr.liked, tr.user_id), fit_tree(tr[X0], tr.liked, tr.user_id)
+    print(f"chosen depth {tree.get_depth()}, {tree.get_n_leaves()} leaves")
+    imp = pd.Series(tree.feature_importances_, index=X).sort_values(ascending=False)
+    print("most used inputs (share of the tree's improvement):")
+    print(imp[imp > 0].head(8).round(3).to_string())
+    print("top of the tree:")
+    print("\n".join(export_text(tree, feature_names=X, max_depth=2).splitlines()[:16]))
+    fig, ax = plt.subplots(figsize=(14, 6))
+    plot_tree(tree, feature_names=X, class_names=["not liked", "liked"], max_depth=3, filled=True,
+              impurity=False, proportion=True, fontsize=7, ax=ax)
+    ax.set_title(f"SYNTHETIC ({level}): will a new user like this product? (top 3 levels)")
+    fig.tight_layout(); fig.savefig(HERE / f"tree_{level}.png", dpi=130); plt.close(fig)
+
+    print("\n=== 4. Test people ===")
+    y = te.liked.to_numpy()
+    te["p"], te["p0"] = tree.predict_proba(te[X])[:, 1], tree0.predict_proba(te[X0])[:, 1]
+    te["base_best"] = product_average(tr, te)
+    print("(a) liked or not:")
+    print(classification_table(y, {"baseline: always 'liked' (most common)": np.ones_like(y),
+                                   "tree without survey grids": tree0.predict(te[X0]),
+                                   "tree with survey": tree.predict(te[X])}).to_string())
+    print("confusion matrix, tree with survey:")
+    print(confusion(y, tree.predict(te[X])).to_string())
+    print("(b) ranking each test person's 20 held-out products by P(liked):")
+    t, ci, n = ranking_table(te, {"baseline: best-rated product": "base_best",
+                                  "tree without survey grids": "p0", "tree with survey": "p"})
+    print(t.to_string()); print(f"people scored: {n}")
+    for m, (d, lo, hi) in ci.items():
+        print(f"  {m}: tree with survey minus best-rated baseline {d:+.3f} (95% CI {lo:+.3f} to {hi:+.3f})")
+    print("(the tree gives many products the same P(liked); ties are broken at random, averaged)")
+
+    print("\n=== 5. Decision: show a product if P(liked) > 0.5 ===")
+    cat = new_user_rows(df)
+    cat["p"] = tree.predict_proba(cat[X])[:, 1]
+    print("new input: woman, 18-20, ranks the fresh option first in every grid, woody last")
+    for c in ["perfume", "candle"]:
+        sub = cat[cat.category == c]
+        print(f"  {c}s: shows {(sub.p > 0.5).mean():.0%} of {len(sub):,}; highest P(liked) {sub.p.max():.2f} for e.g.:")
+        for _, r in sub.sort_values("p", ascending=False).head(3).iterrows():
+            print(f"    {r['product'][:60]:60s} ({r.tags})")
+
+    print("\n=== 6. Value per month (top pick liked), best-rated baseline vs tree ===")
+    b, m = t.loc["baseline: best-rated product", "top_liked"], t.loc["tree with survey", "top_liked"]
+    print_assumptions()
+    print(value_table({"Baseline (best-rated)": b, "Tree with survey": m}).to_string())
+
+    print("\n=== 7. Sanity check: shuffled outcome ===")
+    sh = fit_tree(tr[X], np.random.default_rng(1).permutation(tr.liked.to_numpy()), tr.user_id)
+    print(classification_table(y, {"shuffled-outcome tree": sh.predict(te[X])}).to_string())
+    print("(balanced accuracy near 0.5 = it learned nothing, as it should)")
+
+
+if __name__ == "__main__":
+    for level in sys.argv[1:] or SYNTHETIC_LEVELS:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            run(level)
+        (HERE / f"output_{level}.txt").write_text(buf.getvalue())
+        print(buf.getvalue())

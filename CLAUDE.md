@@ -1,7 +1,7 @@
 # CLAUDE.md: scent-models
 
 Smell Optimizer v2 models for NYU Stern TECH-UB 24 (Group 2). Owner: Paul (pgue25).
-The full v2 plan, with open questions, is `docs/v2_plan.md`. Results so far: `RESULTS.md`.
+Results so far: `RESULTS.md`. Amazon data notes: `docs/amazon_findings.md`.
 
 ## Layout rules
 - One folder per model family (`regression/`, `tree/`, `clustering/`), one subfolder per
@@ -28,10 +28,11 @@ new input, 6 value vs baseline (assumptions labelled MADE UP), 7 a shuffled-outc
   (tree), one group (clustering). For value, the no-model product is "show the best-rated perfume".
 - Report results honestly, including when a model does not beat the baseline. Give a bootstrap
   interval for small differences.
-- Synthetic data (`data/build_synthetic.py`, `*/synthetic/`, `synthetic/`) is for demo and
-  development only. Every output says SYNTHETIC on its first line, the generator must not have
-  the same form as any model (see `docs/v2_plan.md`), and only `synthetic/check.py` may read
-  `data/synthetic_truth_*.csv`. Course validation stays on real held-out data.
+- Synthetic data (`data/build_synthetic.py`, `*/synthetic/`) is fake people filling out the
+  current "Find Your Scent" Google Form (the old 9-smell quiz and the survey drafts are retired).
+  It is for demo and development only. Every output says SYNTHETIC on its first line, the
+  generator must not have the same form as any model, and no model may read
+  `data/synthetic_*_truth.csv`. Course validation stays on real held-out data.
 
 ## Working style
 - Run a script after changing it and update its `output.txt` and `RESULTS.md`.

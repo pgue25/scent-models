@@ -1,0 +1,71 @@
+SYNTHETIC DATA (strong): fake survey takers. Demo and development only, NOT validation.
+
+=== 1. Data ===
+source: data/synthetic_strong_*.csv (build_synthetic.py); real products from Amazon
+20,000 ratings, one row per (person, product); 1000 people, 3,493 products (50% perfume rows, rest candles)
+outcome: rating, 1-5 stars  <- OUTCOME
+inputs (40): survey answers (12 rank points, 4 family preferences), about-you answers,
+        product family shares and category, preference x share matches
+
+=== 2. Split ===
+30% of PEOPLE held out (seed 0): 690 train people / 310 test people (13,800 / 6,200 ratings). Test people are new users: only their survey is known.
+
+=== 3. Fit (ridge, penalty chosen by 5-fold CV grouped by person) ===
+penalty 100; training R^2 0.283, adjusted 0.281
+biggest effects (stars per 1 sd of the input):
+match_total        0.495
+candle            -0.178
+match_fresh        0.116
+match_woody        0.078
+male_x_fresh       0.066
+q_smell_vanilla   -0.053
+male_x_floral     -0.048
+male_x_sweet      -0.043
+read: match_<family> > 0 means people who rank a family high on the survey rate products of
+that family higher. 'candle' < 0: candles get fewer stars than perfumes overall.
+
+=== 4. Test people ===
+(a) predicting stars:
+                                          MAE (stars)    R^2
+baseline: overall average                       1.057 -0.000
+baseline: product's average (best-rated)        1.081 -0.029
+model without survey grids                      0.985  0.124
+model with survey                               0.855  0.277
+(b) ranking each test person's 20 held-out products (what the app does):
+                              top_is_best  top_liked  spearman
+baseline: best-rated product        0.607      0.779     0.095
+model without survey grids          0.745      0.880     0.332
+model with survey                   0.892      0.967     0.500
+people scored: 310
+  top_is_best: model with survey minus best-rated baseline +0.285 (95% CI +0.223 to +0.346)
+  top_liked: model with survey minus best-rated baseline +0.187 (95% CI +0.143 to +0.232)
+  spearman: model with survey minus best-rated baseline +0.405 (95% CI +0.370 to +0.439)
+
+=== 5. Decision: a new user's top 3 products ===
+new input: woman, 18-20, ranks lemon / air after rain / bergamot first (fresh), cedar last
+  top 3 perfumes:
+    davidoff cool-water                                          predicted 5.00 stars  (aromatic;green;marine;fresh spicy;lavender)
+    ralph-lauren polo-blue                                       predicted 5.00 stars  (ozonic;aquatic;aromatic;fresh spicy;green)
+    prada luna-rossa                                             predicted 5.00 stars  (aromatic;lavender;green;fresh spicy;citrus)
+  top 3 candles:
+    Decorlife 22 oz Scented Candles, Large Beach Walk Candle Jar predicted 5.00 stars  (aquatic)
+    Lavender Chamomile Scented 13 Ounce Mason Jar Candle by Our  predicted 5.00 stars  (aromatic)
+    Root Candles 9941269 Seeking Balance Small Spa Candle, 6.5-O predicted 5.00 stars  (aromatic)
+
+=== 6. Value per month (top pick liked), best-rated baseline vs model ===
+  ASSUMPTIONS ARE MADE UP:
+    quiz users per month = 5000
+    products shown per user = 3
+    P(purchase | shown product is liked) = 0.05
+    P(purchase | not liked) = 0.005
+    commission per purchase ($) = 8.0
+                                                    products shown  liked products shown  purchases  commission ($)
+Baseline (best-rated)                                      15000.0               11685.0      600.8          4806.6
+Regression with survey                                     15000.0               14505.0      727.7          5821.8
+Regression with survey minus Baseline (best-rated)             0.0                2820.0      126.9          1015.2
+
+=== 7. Sanity check: shuffled outcome ===
+          top_is_best  top_liked  spearman
+baseline        0.607      0.779     0.095
+shuffled        0.570      0.726     0.029
+(a model fit to shuffled stars should do no better than the baseline)

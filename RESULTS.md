@@ -27,19 +27,16 @@ fresh spicy) but the gains are within noise.
 
 Accords linked to higher ratings: amber, vanilla, earthy, warm spicy. Lower: aquatic, fruity, musky.
 
-## What this means for the quiz
+## What this means for the survey
 
 Both datasets find the same main split, on different data: **fresh / green / aromatic / citrus
-vs sweet / powdery / musky / floral**. That is the first thing the quiz must measure. In the
-survey draft that maps to items like ocean breeze, fresh-cut grass, mint and orange peel on
-one side, and vanilla, caramel, baby powder and roses on the other, plus the forced-choice
-pairs that cross them.
+vs sweet / powdery / musky / floral**. That is the first thing the survey must measure.
 
 ## Honest caveats
 
 - Amazon stars mix scent with price, gifts and delivery; the text filter removes some of this.
 - 264 people is small. Differences under about 0.04 in "top pick liked" are noise.
-- None of these models uses quiz answers yet. They show which scent directions matter, which
+- None of these models uses survey answers yet. They show which scent directions matter, which
   is what the new survey has to measure; the app model needs real survey responses.
 
 ---
@@ -117,64 +114,6 @@ scent-based recommendations has to come from our own survey.
 
 ---
 
-# SYNTHETIC quiz takers (2026-11-27): demo and development only, NOT validation
-
-Fake people (1,000) with the 9-smell quiz and ratings of the real perfumes, from
-`data/build_synthetic.py`. Star shares, leniency spread, ratings per person, popularity and the
-weak link to Fragrantica rating are calibrated on the Amazon data; how much scent taste drives
-stars is MADE UP (taste weight 1.0). Split: 30% of people held out, who are seen only through
-their quiz answers. Details: `synthetic/README.md`.
-
-**Quiz only (2026-12-01).** The models now predict a rating from the 9 quiz answers alone: each
-answer, and each answer x the scent family being rated. No product facts (popularity, Fragrantica
-rating). Baselines are the plain ones: the average rating (regression), "always liked" (tree), one
-group (personas). For ranking, the average gives every perfume the same score, so its order is a
-coin flip.
-
-| test people (329; 294 with perfumes to rank) | error / accuracy | top pick liked | top pick is favourite |
-|---|---|---|---|
-| baseline: average rating | MAE 0.94 | 0.75 | 0.55 |
-| regression (quiz only) | MAE 0.85 (gain 0.07 to 0.10) | 0.83 (gain 0.04 to 0.11) | 0.67 |
-| baseline: always liked | accuracy 0.78, balanced 0.50 | | |
-| tree (quiz only) | accuracy 0.66, balanced 0.59 | 0.83 (gain 0.06 to 0.10) | 0.65 |
-| baseline: one group | | 0.78 | 0.61 |
-| quiz personas (k = 3) | | 0.84 (gain 0.00 to 0.11) | 0.67 |
-
-Ranges are 95% intervals on the gain over the baseline. The earlier version with product facts
-scored 0.85 / 0.83 / 0.84 top pick liked against a best-rated baseline of 0.75, so dropping the
-product facts costs almost nothing.
-
-- All three beat the baseline with 95% intervals above zero and stay well below the oracle.
-- With the taste weight set to 0 (closer to what the real Amazon data showed), all three fall to
-  or below the baseline (top pick liked 0.71 to 0.74 vs 0.79), so they are not inventing signal.
-- The elbow picks k = 3 on both train and test, but the generator has 4 personas: two with similar
-  quiz tastes (fresh & citrus, floral & powdery) merge. Adjusted Rand with the true personas 0.54.
-- What this shows: the quiz-to-perfume pipeline works end to end and can find taste when it is
-  there. Whether it is there for real people is still open; only the survey can answer that.
-
-# Real reviewers with quiz answers inferred from their reviews (2026-12-01)
-
-Instead of made-up personas, the quiz takers are 759 real Amazon reviewers (264 perfume, 495
-candle). Half of each person's reviews are read to infer how they would answer the 9 quiz
-questions; the models (unchanged, quiz only) predict their real stars on the other half.
-30% of people are held out. Outputs: `*/synthetic/output_reviews.txt`.
-
-| test people (228; 167 with products to rank) | error / accuracy | top pick liked |
-|---|---|---|
-| baseline: average rating | MAE 1.03 | 0.66 |
-| regression (quiz only) | MAE 1.03 (gain -0.01 to 0.00) | 0.68 (gain -0.05 to 0.07) |
-| baseline: always liked | accuracy 0.75, balanced 0.50 | |
-| tree (quiz only) | accuracy 0.41, balanced 0.56 | 0.67 (gain -0.02 to 0.04) |
-| baseline: one group | | 0.66 |
-| quiz personas (k = 2, silhouette 0.11) | | 0.66 (gain -0.06 to 0.06) |
-
-**No model beats its baseline.** The reason is in the data, not the models: even with the noise
-and answer style turned off, a person's taste read from one half of their reviews does not
-predict the other half (correlation -0.01 for perfumes, -0.02 for candles). This matches the
-earlier Amazon finding that scent taste adds nothing measurable to star ratings, and it matches
-the synthetic data run with taste set to 0. So the made-up personas (taste weight 1.0) are the
-optimistic case; real reviewing behaviour looks like the no-taste case.
-
 # Ordered logit: a star distribution per person (2026-11-26)
 
 Script: `ordinal/amazon/run.py` (output in `ordinal/amazon/output.txt`). Kaggle is not run:
@@ -244,3 +183,37 @@ predicts ratings on this data. Same conclusion as the regression rerun, reached 
     median star is the right prediction, which is why both MAE columns are shown.
 19. **`person_avg` is noisier for training rows** (leave-one-out, so one rating fewer, out of
     5 or so) than for test rows, so its fitted weight may be slightly off for test.
+
+---
+
+# SYNTHETIC survey takers (2026-12-07): demo and development only, NOT validation
+
+Fake people (1,000) fill out the "Find Your Scent" Google Form (about-you questions and the three
+1-4 ranking grids) and rate 10 real perfumes and 10 real candles (`data/build_synthetic.py`).
+Star shares, generosity, product quality, noise, family appeal and the gender difference are
+learned from Amazon. How much taste moves stars is not: Amazon is consistent with anything from 0
+to 0.6, so there are three versions (taste explains this share of liking, perfume / candle):
+`none` 0% / 0%, `amazon_max` 9% / 13%, `strong` (MADE UP) 38% / 48%.
+
+Split: 30% of PEOPLE held out; they are new users, seen only through their survey. Scored by
+ranking each test person's 20 held-out products (310 people). Outputs: `*/synthetic/output_<version>.txt`.
+
+| top pick liked (4-5 stars) | none | amazon_max | strong |
+|---|---|---|---|
+| baseline: best-rated product | 0.74 | 0.76 | 0.78 |
+| regression (ridge) | 0.75 (gain -0.05 to +0.07) | **0.91** (+0.09 to +0.20) | **0.97** (+0.14 to +0.23) |
+| decision tree | 0.76 (-0.02 to +0.07) | 0.84 (+0.03 to +0.12) | 0.93 (+0.11 to +0.20) |
+| personas (k-means, k = 2) | 0.74 (-0.07 to +0.06) | 0.86 (+0.04 to +0.15) | 0.91 (+0.08 to +0.18) |
+
+Ranges are 95% bootstrap intervals on the gain over the best-rated baseline.
+
+- With no taste in the data, nothing beats the baseline: the models do not invent signal.
+- At the most taste Amazon allows, all three beat the baseline; the regression by the most.
+  The survey grids add to what gender alone gives (regression without the grids: 0.83).
+- Regression is the best model for "how much will this person like this product" at every
+  taste level. The tree is close behind and easier to explain. Personas split people in two
+  (fresh + woody, mostly men; floral + sweet, mostly women), stable across resamples
+  (adjusted Rand 0.90, silhouette 0.29), and are the simplest to show in the app.
+- Shuffled-outcome checks fall to or below the baseline in every run.
+- None of this is validation. It shows the pipeline works and how big the gain is IF real
+  survey takers' taste is this strong. Real responses with product ratings are needed to know.

@@ -34,6 +34,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python data/build_synthetic.py
 .venv/bin/python regression/synthetic/run.py   # takes none|amazon_max|strong, default all three
 .venv/bin/python export/export_model.py       # writes the app's model files (export/INTEGRATION.md)
+# REAL ratings saved by the app: pull them, then retrain by hand (replaces the model only if it wins)
+.venv/bin/python data/build_app_ratings.py --env-file ../pipai-group-2/.env
+.venv/bin/python export/retrain.py
 
 # ordered logit: P(1..5 stars) from generosity, scent match and popularity
 .venv/bin/python ordinal/amazon/run.py
@@ -50,7 +53,8 @@ shared/          data.py (loading + features), evaluate.py (metrics, value), clu
 regression/      amazon/run.py, kaggle/run.py, synthetic/run.py
 tree/            amazon/run.py, kaggle/run.py
 clustering/      amazon/run.py, kaggle/run.py
-export/          export_model.py -> survey_model.py, recommender.py, INTEGRATION.md for the app (pipai-group-2)
+export/          export_model.py -> survey_model.py, recommender.py, INTEGRATION.md for the app (pipai-group-2);
+                 retrain.py refits on the app's real ratings and exports only if it beats the current model
 ordinal/         amazon/run.py (ordered logit; Kaggle skipped: it has only per-perfume averages)
 docs/            Amazon data findings
 ```

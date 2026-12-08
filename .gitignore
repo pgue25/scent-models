@@ -224,3 +224,6 @@ __marimo__/
 
 # local raw downloads (Amazon Reviews 2023, Kaggle archive)
 data/raw/
+
+# real answers and ratings pulled from the app database (data/build_app_ratings.py)
+data/app_*.csv

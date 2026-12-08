@@ -221,8 +221,15 @@ def load_synthetic_survey(level):
       candle           1 for candles, 0 for perfumes
       liked            stars 4-5"""
     assert level in SYNTHETIC_LEVELS
-    df = pd.read_csv(DATA / f"synthetic_{level}_ratings.csv").rename(columns={f: f"share_{f}" for f in FAMILIES})
+    df = pd.read_csv(DATA / f"synthetic_{level}_ratings.csv")
     survey = pd.read_csv(DATA / f"synthetic_{level}_survey.csv")
+    return add_survey_features(df, survey)
+
+
+def add_survey_features(df, survey):
+    """Ratings (one row per person and product, with family shares) + survey answers -> the
+    model's columns (see load_synthetic_survey). Returns (df, survey, feats)."""
+    df = df.rename(columns={f: f"share_{f}" for f in FAMILIES})
     feats = survey_features(survey)
     df = df.merge(feats, on="user_id")
     for f in FAMILIES:
@@ -233,6 +240,18 @@ def load_synthetic_survey(level):
     df["candle"] = (df.category == "candle").astype(int)
     df["liked"] = (df.rating >= 4).astype(int)
     return df, survey, feats
+
+
+def load_app_ratings(folder=DATA):
+    """REAL app users (data/build_app_ratings.py): survey answers + the stars they gave products the
+    app showed them. Same columns as load_synthetic_survey plus `created_at` (when they took the
+    survey) and `smelled`. Returns (df, survey, feats), or None if the files do not exist yet."""
+    folder = Path(folder)
+    if not (folder / "app_survey.csv").exists():
+        return None
+    survey = pd.read_csv(folder / "app_survey.csv", parse_dates=["created_at"])
+    df = pd.read_csv(folder / "app_ratings.csv")
+    return add_survey_features(df.merge(survey[["user_id", "created_at"]], on="user_id"), survey.drop(columns="created_at"))
 
 
 def survey_feature_names(feats, scent=True):

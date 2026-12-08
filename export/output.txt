@@ -3,28 +3,29 @@ catalog: 3,274 real products (1,311 perfumes, 1,963 candles)
 check: largest difference between exported and fitted predictions over 20,000 rows: 8.88e-16
 
 example new user (woman, 18-20, fresh first in every grid, woody last):
-{'products': [{'category': 'perfume',
-               'name': 'Bath Body Works Pink Grapefruit',
-               'predicted_rating': 4.79,
-               'product_id': 'B001D0KVIW'},
-              {'category': 'candle',
+{'products': [{'category': 'candle',
                'name': '3 Wick Tin Candle - Goji Tarocco Orange by Voluspa for '
                        'Unisex - 12 oz Candle',
-               'predicted_rating': 4.46,
+               'predicted_rating': 4.51,
                'product_id': 'B0079NVH7G'},
               {'category': 'perfume',
-               'name': 'Caswell Massey Lavender',
-               'predicted_rating': 4.79,
-               'product_id': 'B082BF1LLC'},
+               'name': 'Bath Body Works Pink Grapefruit',
+               'predicted_rating': 4.84,
+               'product_id': 'B001D0KVIW'},
               {'category': 'candle',
                'name': "Hosley's Set of 50, Highly Scented Citronella, Sage, "
                        'Lemongrass & Rosemary Mint',
-               'predicted_rating': 4.46,
+               'predicted_rating': 4.51,
                'product_id': 'B014RR1DKM'},
               {'category': 'perfume',
-               'name': 'Acqua Di Parma Colonia Club',
-               'predicted_rating': 4.79,
-               'product_id': 'B09HZVX11C'}],
+               'name': 'Caswell Massey Lavender',
+               'predicted_rating': 4.84,
+               'product_id': 'B082BF1LLC'},
+              {'category': 'candle',
+               'name': 'My Lumina Purification Sage Lavender Candle - Smudging '
+                       'Chakra Balancing Healing',
+               'predicted_rating': 4.51,
+               'product_id': 'B07NZ91PC3'}],
  'top_family': 'fresh'}
 a man who ranks sweet first and fresh last:
 {'products': [{'category': 'perfume',

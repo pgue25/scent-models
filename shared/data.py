@@ -186,7 +186,7 @@ def cluster_match(df, top, profiles, km):
 # ---------------------------------------------------------------- SYNTHETIC survey takers
 # The "Find Your Scent" Google Form: three grids, each ranking one option per scent family 1-4.
 FAMILIES = ["fresh", "floral", "woody", "sweet"]
-GRIDS = {"smell": ["lemon", "rose", "cedarwood", "vanilla"],
+GRIDS = {"scent": ["clean_linen", "fresh_flowers", "leather", "coconut"],
          "aroma": ["air_after_rain", "spring_garden", "cabin_wood_fire", "bakery"],
          "perfume": ["bergamot_lemon", "rose_peony", "cedar_sandalwood", "vanilla_tonka"]}
 ABOUT_YOU = {"gender": ["Male", "Prefer not to say"], "age_range": ["Under 18", "18-20", "25-35", "Over 35"],
@@ -260,7 +260,7 @@ def product_average(train, test):
 # every grid and the woody option last.
 NEW_USER = {"user_id": "NEW", "gender": "Female", "age_range": "18-20", "employment": "Student",
             "wear_frequency": "Everyday",
-            "smell_lemon": 1, "smell_rose": 3, "smell_cedarwood": 4, "smell_vanilla": 2,
+            "scent_clean_linen": 1, "scent_fresh_flowers": 2, "scent_leather": 4, "scent_coconut": 3,
             "aroma_air_after_rain": 1, "aroma_spring_garden": 2, "aroma_cabin_wood_fire": 4, "aroma_bakery": 3,
             "perfume_bergamot_lemon": 1, "perfume_rose_peony": 3, "perfume_cedar_sandalwood": 4,
             "perfume_vanilla_tonka": 2}

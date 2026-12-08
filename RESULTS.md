@@ -196,24 +196,24 @@ to 0.6, so there are three versions (taste explains this share of liking, perfum
 `none` 0% / 0%, `amazon_max` 9% / 13%, `strong` (MADE UP) 38% / 48%.
 
 Split: 30% of PEOPLE held out; they are new users, seen only through their survey. Scored by
-ranking each test person's 20 held-out products (310 people). Outputs: `*/synthetic/output_<version>.txt`.
+ranking each test person's 20 held-out products (310 people). Outputs: `regression/synthetic/output_<version>.txt`.
 
 | top pick liked (4-5 stars) | none | amazon_max | strong |
 |---|---|---|---|
 | baseline: best-rated product | 0.74 | 0.76 | 0.78 |
 | regression (ridge) | 0.75 (gain -0.05 to +0.07) | **0.91** (+0.09 to +0.20) | **0.97** (+0.14 to +0.23) |
-| decision tree | 0.76 (-0.02 to +0.07) | 0.84 (+0.03 to +0.12) | 0.93 (+0.11 to +0.20) |
-| personas (k-means, k = 2) | 0.74 (-0.07 to +0.06) | 0.86 (+0.04 to +0.15) | 0.91 (+0.08 to +0.18) |
 
 Ranges are 95% bootstrap intervals on the gain over the best-rated baseline.
 
-- With no taste in the data, nothing beats the baseline: the models do not invent signal.
-- At the most taste Amazon allows, all three beat the baseline; the regression by the most.
-  The survey grids add to what gender alone gives (regression without the grids: 0.83).
-- Regression is the best model for "how much will this person like this product" at every
-  taste level. The tree is close behind and easier to explain. Personas split people in two
-  (fresh + woody, mostly men; floral + sweet, mostly women), stable across resamples
-  (adjusted Rand 0.90, silhouette 0.29), and are the simplest to show in the app.
-- Shuffled-outcome checks fall to or below the baseline in every run.
+- With no taste in the data, the regression does not beat the baseline: it does not invent signal.
+- At the most taste Amazon allows, it beats the baseline clearly. The survey grids add to what
+  gender alone gives (regression without the grids: 0.83). Average real stars of its top 3 picks:
+  4.47 vs 4.15 for the best-rated products.
+- A decision tree and k-means personas were also tried and did worse at every taste level
+  (top pick liked 0.84 and 0.86 at amazon_max), so v2 uses the regression only.
+- The survey's first grid (Clean linen / Fresh flowers / Leather / Coconut) replaced a Lemon /
+  Rose / Cedarwood / Vanilla grid that repeated the perfume grid. On the same people the two
+  versions score the same within noise (new minus old top pick liked -0.02, interval -0.05 to 0.00).
+- Shuffled-outcome check falls below the baseline in every run.
 - None of this is validation. It shows the pipeline works and how big the gain is IF real
   survey takers' taste is this strong. Real responses with product ratings are needed to know.

@@ -93,7 +93,7 @@ def write_model(X, coef, intercept, alpha, n_people, n_rows):
         "",
         "def person_features(answers):",
         '    """The person part of the inputs: rank points (3 for ranked 1st ... 0 for 4th), family',
-        '    preferences (average points over the 3 grids minus 1.5) and about-you indicators."""',
+        '    preferences (average points over the grids minus 1.5) and about-you indicators."""',
         "    check_answers(answers)",
         "    x = {}",
         "    for grid, options in GRIDS.items():",
@@ -156,7 +156,7 @@ SKIP_GENDER = {{"Female": "for men", "Male": "for women"}}
 
 
 def top_family(answers):
-    """The family the person ranked highest on average over the 3 grids."""
+    """The family the person ranked highest on average over the grids."""
     p = person_features(answers)
     return max(FAMILIES, key=lambda f: p[f"pref_{{f}}"])
 

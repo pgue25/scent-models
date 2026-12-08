@@ -32,9 +32,7 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python clustering/amazon/run_centered.py
 # SYNTHETIC survey takers (demo and development only)
 .venv/bin/python data/build_synthetic.py
-.venv/bin/python regression/synthetic/run.py   # each takes none|amazon_max|strong, default all three
-.venv/bin/python tree/synthetic/run.py
-.venv/bin/python clustering/synthetic/run.py
+.venv/bin/python regression/synthetic/run.py   # takes none|amazon_max|strong, default all three
 .venv/bin/python export/export_model.py       # writes the app's model files (export/INTEGRATION.md)
 
 # ordered logit: P(1..5 stars) from generosity, scent match and popularity
@@ -50,8 +48,8 @@ committed; `data/build_*.py` rebuild them from the public sources (see `data/REA
 data/            amazon_clean.csv, kaggle_products.csv, build scripts, README (sources and counts)
 shared/          data.py (loading + features), evaluate.py (metrics, value), clustering.py (elbow)
 regression/      amazon/run.py, kaggle/run.py, synthetic/run.py
-tree/            amazon/run.py, kaggle/run.py, synthetic/run.py
-clustering/      amazon/run.py, kaggle/run.py, synthetic/run.py
+tree/            amazon/run.py, kaggle/run.py
+clustering/      amazon/run.py, kaggle/run.py
 export/          export_model.py -> survey_model.py, recommender.py, INTEGRATION.md for the app (pipai-group-2)
 ordinal/         amazon/run.py (ordered logit; Kaggle skipped: it has only per-perfume averages)
 docs/            Amazon data findings

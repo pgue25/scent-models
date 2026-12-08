@@ -5,11 +5,14 @@ The form (Section 1: gender, age range, employment, how often you wear scent; Se
 grids, each ranking 4 options 1-4 with one rank per option). Each grid has one option per
 scent family:
 
-    family   smells grid   aromas grid            perfumes grid
-    fresh    Lemon         Air after rain         Bergamot, lemon...
-    floral   Rose          Spring garden          Rose, peony, soft...
-    woody    Cedarwood     Cabin with wood fire   Cedar, sandalwood...
-    sweet    Vanilla       Bakery                 Vanilla, tonka bean...
+    family   scents grid     aromas grid            perfumes grid
+    fresh    Clean linen     Air after rain         Bergamot, lemon...
+    floral   Fresh flowers   Spring garden          Rose, peony, soft...
+    woody    Leather         Cabin with wood fire   Cedar, sandalwood...
+    sweet    Coconut         Bakery                 Vanilla, tonka bean...
+
+(The first grid replaced an earlier Lemon / Rose / Cedarwood / Vanilla grid that repeated the
+perfume grid.)
 
 How a fake person is made (LEARNED = measured on the real Amazon data, MADE UP = a choice):
   taste      z_f for the 4 families, standard normal, shifted by gender. The gender shift is
@@ -67,7 +70,7 @@ FAMILY_OF = {
 WORD_TO_FAMILY = {w: f for f, ws in FAMILY_OF.items() for w in ws}
 
 GRIDS = {  # column prefix: option per family, in FAMILIES order
-    "smell": ["lemon", "rose", "cedarwood", "vanilla"],
+    "scent": ["clean_linen", "fresh_flowers", "leather", "coconut"],
     "aroma": ["air_after_rain", "spring_garden", "cabin_wood_fire", "bakery"],
     "perfume": ["bergamot_lemon", "rose_peony", "cedar_sandalwood", "vanilla_tonka"],
 }
@@ -281,9 +284,9 @@ def build(level, strength, L, shift, gshares, log):
     # how well does each person's survey track their true taste? (diagnostic, uses the answer key)
     fav = np.argmin(survey[[f"perfume_{o}" for o in GRIDS["perfume"]]].to_numpy(), 1)
     log(f"  perfume-grid #1 = truly favourite family: {(fav == z.argmax(1)).mean():.0%} (chance 25%)")
-    agree = np.mean([np.corrcoef(survey[f"smell_{GRIDS['smell'][j]}"], survey[f"perfume_{GRIDS['perfume'][j]}"])[0, 1]
+    agree = np.mean([np.corrcoef(survey[f"scent_{GRIDS['scent'][j]}"], survey[f"perfume_{GRIDS['perfume'][j]}"])[0, 1]
                      for j in range(4)])
-    log(f"  smell-grid vs perfume-grid rank correlation, same family: {agree:.2f}")
+    log(f"  scent-grid vs perfume-grid rank correlation, same family: {agree:.2f}")
 
 
 def main():

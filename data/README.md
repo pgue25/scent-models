@@ -88,3 +88,17 @@ allows: taste explains 9% of liking for perfumes, 13% for candles) and `strong` 
 | `synthetic_L_survey.csv` | person | 1,000 |
 | `synthetic_L_ratings.csv` (`split`: 30% of people are test) | (person, product) | 20,000 |
 | `synthetic_L_truth.csv` (ANSWER KEY: true taste and generosity; models must not read it) | person | 1,000 |
+
+## app_survey.csv, app_ratings.csv (REAL app users; git-ignored)
+
+Built by `build_app_ratings.py` from the app's database (pipai-group-2, `ratings_schema.sql`):
+everyone who took the survey in the app and saved at least one star rating. Visitor ids starting
+with `TEST` are skipped, as are ratings of products no longer in the catalog. `user_id` is
+`APP` + the survey response id; `created_at` is when the survey was taken (`export/retrain.py`
+holds out the newest 30% of people as test). Family shares come from the same catalog as the
+app's `recommender.py`. Not committed: they are answers from real people.
+
+| file | one row per |
+|---|---|
+| `app_survey.csv` | survey response (16 answers + `created_at`) |
+| `app_ratings.csv` | (response, product rated): stars as `rating`, `smelled`, `shown_rank`, `wildcard`, `predicted_rating`, `model_version` |

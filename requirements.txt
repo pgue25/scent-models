@@ -3,3 +3,4 @@ pandas>=2.2
 scikit-learn>=1.5
 matplotlib>=3.8
 statsmodels>=0.14
+psycopg[binary]>=3.1  # only for data/build_app_ratings.py

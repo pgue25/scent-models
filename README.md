@@ -12,6 +12,10 @@ each dataset where it makes sense, with shared data loading and scoring.
 
 Kaggle has no per-user data, so its models are about products, not people.
 
+**The live app's model has two steps.** Step 1 is the quiz model (`export/`): it guesses a person's
+stars from their quiz answers. Step 2 is the rating correction (`feedback/amazon/`, by Jing Lam): it
+adjusts that guess using the person's own ratings, and was fitted on 4,842 real Amazon reviews.
+
 **Synthetic survey takers** (`*/synthetic/`): fake people who fill out the "Find Your Scent"
 Google Form and rate real perfumes and candles, learned from the Amazon data where it can be
 (see `data/README.md`). For demo and development only; validation needs real responses.
@@ -40,6 +44,9 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 # ordered logit: P(1..5 stars) from generosity, scent match and popularity
 .venv/bin/python ordinal/amazon/run.py
+
+# Step 2, the rating correction: refit, test, and check the weights against shared.json
+.venv/bin/python feedback/amazon/run.py
 ```
 
 Each folder keeps the script's printed output (`output.txt`) and charts. The data files are
@@ -55,6 +62,8 @@ tree/            amazon/run.py, kaggle/run.py
 clustering/      amazon/run.py, kaggle/run.py
 export/          export_model.py -> survey_model.py, recommender.py, INTEGRATION.md for the app (pipai-group-2);
                  retrain.py refits on the app's real ratings and exports only if it beats the current model
+feedback/        amazon/run.py -> shared.json (Step 2 weights); feedback.py and personalization.py are
+                 the app's scoring code (pipai-group-2)
 ordinal/         amazon/run.py (ordered logit; Kaggle skipped: it has only per-perfume averages)
 docs/            Amazon data findings
 ```

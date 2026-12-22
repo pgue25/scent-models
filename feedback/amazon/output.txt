@@ -1,0 +1,37 @@
+perfume 1527 training rows, 604 unmatched rows
+candle 3315 training rows, 68 unmatched rows
+Reviewer IDs in both training sets: 5
+shared [-0.00905099845678464, 0.17394564119073355, 0.6995861049047949, 0.3411923762195018] separate [[0.013532599085946347, -0.12420687312941306, 0.8880092903006962, 0.542566519251325], [-0.031362713811938406, 0.36909296864105035, 0.4058694490027338, 0.14943906948179042]]
+perfume 4.144728225278324
+Notes all, history up to 40: 629/658 (95.6%)
+Notes 1, history up to 40: 308/658 (46.8%)
+Notes all, history up to 2: 434/658 (66.0%)
+Notes 1, history up to 2: 112/658 (17.0%)
+123 people with comparable pairs
+App estimates without quiz: 629 of 658 held-out items
+On scored pairs only (116 people) popularity 50.8%, app 53.0%
+popularity: 51.3%, delta +0.0% (paired 95% interval +0.0% to +0.0%)
+notes: 48.9%, delta -2.4% (paired 95% interval -12.0% to +7.0%)
+shared: 52.7%, delta +1.4% (paired 95% interval -4.9% to +8.1%)
+category only: 44.1%, delta -7.2% (paired 95% interval -18.1% to +3.2%)
+transfer only: 54.1%, delta +2.8% (paired 95% interval -1.5% to +7.6%)
+candle 3.818401206636501
+Notes all, history up to 40: 893/1538 (58.1%)
+Notes 1, history up to 40: 570/1538 (37.1%)
+Notes all, history up to 2: 740/1538 (48.1%)
+Notes 1, history up to 2: 418/1538 (27.2%)
+165 people with comparable pairs
+App estimates without quiz: 893 of 1538 held-out items
+On scored pairs only (92 people) popularity 59.9%, app 52.4%
+popularity: 54.0%, delta +0.0% (paired 95% interval +0.0% to +0.0%)
+notes: 53.1%, delta -0.9% (paired 95% interval -9.5% to +7.9%)
+shared: 52.4%, delta -1.5% (paired 95% interval -8.1% to +5.0%)
+category only: 54.3%, delta +0.3% (paired 95% interval -3.9% to +4.5%)
+transfer only: 49.2%, delta -4.7% (paired 95% interval -15.5% to +6.2%)
+
+Check against shared.json (the live app's weights)
+intercept: refitted -0.009, shared.json -0.009
+item effect: refitted 0.174, shared.json 0.174
+rating tendency: refitted 0.700, shared.json 0.700
+note match: refitted 0.341, shared.json 0.341
+weights, category averages and item effects match: True

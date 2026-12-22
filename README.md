@@ -8,8 +8,13 @@ each dataset where it makes sense, with shared data loading and scoring.
 | regression | predict a person's stars for a perfume | predict a perfume's average rating from its accords |
 | decision tree | will this person like (4-5) this perfume | will a perfume average 4.0+ |
 | clustering | taste personas of shoppers | scent families of perfumes |
+| ordered logit | full 1-5 star distribution per person and perfume | not run (no individual star ratings) |
 
 Kaggle has no per-user data, so its models are about products, not people.
+
+**Synthetic survey takers** (`*/synthetic/`): fake people who fill out the "Find Your Scent"
+Google Form and rate real perfumes and candles, learned from the Amazon data where it can be
+(see `data/README.md`). For demo and development only; validation needs real responses.
 
 ## Run
 
@@ -25,6 +30,16 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/python regression/amazon/run_centered.py
 .venv/bin/python tree/amazon/run_centered.py
 .venv/bin/python clustering/amazon/run_centered.py
+# SYNTHETIC survey takers (demo and development only)
+.venv/bin/python data/build_synthetic.py
+.venv/bin/python regression/synthetic/run.py   # takes none|amazon_max|strong, default all three
+.venv/bin/python export/export_model.py       # writes the app's model files (export/INTEGRATION.md)
+# REAL ratings saved by the app: pull them, then retrain by hand (replaces the model only if it wins)
+.venv/bin/python data/build_app_ratings.py --env-file ../pipai-group-2/.env
+.venv/bin/python export/retrain.py
+
+# ordered logit: P(1..5 stars) from generosity, scent match and popularity
+.venv/bin/python ordinal/amazon/run.py
 ```
 
 Each folder keeps the script's printed output (`output.txt`) and charts. The data files are
@@ -35,12 +50,15 @@ committed; `data/build_*.py` rebuild them from the public sources (see `data/REA
 ```
 data/            amazon_clean.csv, kaggle_products.csv, build scripts, README (sources and counts)
 shared/          data.py (loading + features), evaluate.py (metrics, value), clustering.py (elbow)
-regression/      amazon/run.py, kaggle/run.py
+regression/      amazon/run.py, kaggle/run.py, synthetic/run.py
 tree/            amazon/run.py, kaggle/run.py
 clustering/      amazon/run.py, kaggle/run.py
-docs/            v2 plan, survey draft, Amazon data findings
+export/          export_model.py -> survey_model.py, recommender.py, INTEGRATION.md for the app (pipai-group-2);
+                 retrain.py refits on the app's real ratings and exports only if it beats the current model
+ordinal/         amazon/run.py (ordered logit; Kaggle skipped: it has only per-perfume averages)
+docs/            Amazon data findings
 ```
 
-## Results so far (all on real data)
+## Results so far
 
 See `RESULTS.md`.
